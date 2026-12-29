@@ -302,13 +302,12 @@ pub fn rapprocher(config: &mut Config) -> bool {
             config.espaces.push(Espace { id, nom: nom.to_string(), chemin, distant: None, icone: declare.icone.clone().filter(|i| icone_valide(i)) });
         }
     }
-    // L'espace affiché le reste s'il existe encore, même remplacé par son homonyme déclaré.
-    if avant.espace_actif.as_ref().is_some_and(|actif| config.espaces.iter().any(|e| e.id == *actif)) {
-        config.espace_actif = avant.espace_actif.clone();
-    }
-    if config.espace_actif.as_ref().is_none_or(|actif| !config.espaces.iter().any(|e| e.id == *actif)) {
-        config.espace_actif = config.espaces.first().map(|e| e.id.clone());
-    }
+    // L'espace affiché le reste s'il existe encore, même remplacé par son homonyme déclaré. Posé sur
+    // la racine d'un dépôt, il laisse la place au premier des espaces qu'elle contient.
+    let affiche = avant.espace_actif.as_ref().and_then(|id| avant.espace(id).ok());
+    let reste = affiche.and_then(|a| config.espaces.iter().find(|e| e.id == a.id));
+    let dedans = affiche.and_then(|a| config.espaces.iter().find(|e| e.chemin.starts_with(&a.chemin)));
+    config.espace_actif = reste.or(dedans).or(config.espaces.first()).map(|e| e.id.clone());
     *config != avant
 }
 
@@ -565,6 +564,20 @@ mod tests {
         declarer(&mac_a, &racine).unwrap();
         assert!(rapprocher(&mut mac_b));
         assert_eq!(mac_b.espace("pro").unwrap().icone, None);
+    }
+
+    #[test]
+    fn un_depot_recupere_ouvre_un_de_ses_espaces() {
+        let (_d, racine, origine) = depot_partage_essai(&[("Altima", "Personnel"), ("pro", "Adoria")]);
+        declarer(&origine, &racine).unwrap();
+        let ailleurs = tempfile::tempdir().unwrap();
+        let espace = |id: &str, chemin: &Path| Espace { id: id.into(), nom: id.into(), chemin: chemin.into(), distant: None, icone: None };
+        let mut appareil = Config { espaces: vec![espace("pro", ailleurs.path()), espace("notes", &racine)], ..Config::default() };
+        appareil.espace_actif = Some("notes".into());
+        assert!(rapprocher(&mut appareil));
+        let actif = appareil.espace(appareil.espace_actif.as_ref().unwrap()).unwrap();
+        assert_eq!(actif.nom, "Personnel");
+        assert_eq!(appareil.espaces.len(), 3);
     }
 
     #[test]
