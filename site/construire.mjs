@@ -252,7 +252,7 @@ ${t.obsidianVue ? image(t.obsidianVue, "(min-width: 900px) 550px, 92vw") : ""}
 </section>
 
 <section class="bloc cote" id="${langue === "fr" ? "installer" : "install"}">
-<div><h2>${t.installerTitre}</h2><ul>${t.etapes.map((e) => `<li>${ech(e)}</li>`).join("")}</ul><p>${t.installerSuite}</p></div>
+<div><h2>${t.installerTitre}</h2><ul>${t.etapes.map((e) => `<li>${enLigne(e)}</li>`).join("")}</ul><p>${t.installerSuite}</p></div>
 <div class="fichiers">
 <a class="bouton" href="${archiveMac(langue)}">${t.telecharger}</a>
 <p id="windows">${t.windows}</p>

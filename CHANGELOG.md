@@ -7,6 +7,7 @@
 - iPhone, iPad et Android : le menu de l'espace et la palette ouvrent la politique de confidentialité de l'application.
 - Téléphone : la liste des actions ouvertes montre le texte entier de chaque action, et ses filtres ne sortent plus de l'écran.
 - iPad et tablette : le bouton « Partager » n'est plus affiché, le partage par un lien étant réservé aux ordinateurs.
+- Mac : Carnet s'installe aussi avec Homebrew, par `brew install --cask cchopin/carnet/carnet`.
 - Documentation : la synchronisation est expliquée pas à pas pour Mac, Windows, Linux et téléphone.
 - Images : une image ajoutée devant un titre ou un paragraphe ne se colle plus à lui.
 

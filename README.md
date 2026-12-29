@@ -116,6 +116,12 @@ Il faut un Mac Apple Silicon sous macOS 12 ou plus récent.
 2. Décompressez-la et glissez `Carnet.app` dans Applications.
 3. Au premier lancement, macOS rappelle que l'application vient d'internet : cliquez « Ouvrir ». Carnet est signé et vérifié par Apple (notarisation).
 
+Ou avec [Homebrew](https://brew.sh), en une ligne :
+
+```sh
+brew install --cask cchopin/carnet/carnet
+```
+
 Carnet propose ensuite de créer vos premiers espaces, d'ouvrir un dossier de notes existant, d'importer un coffre Obsidian ou de découvrir l'application dans l'espace d'exemple. Quand une nouvelle version paraît, Carnet la signale et l'installe si vous le demandez.
 
 ### Windows

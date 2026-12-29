@@ -7,6 +7,7 @@
 - iPhone, iPad and Android: the space menu and the palette open the app's privacy policy.
 - Phones: the list of open actions shows the full text of each action, and its filters no longer run off the screen.
 - iPad and tablets: the "Share" button is no longer shown, since sharing by link is for computers only.
+- Mac: Carnet can also be installed with Homebrew, with `brew install --cask cchopin/carnet/carnet`.
 - Documentation: syncing is explained step by step for Mac, Windows, Linux and phones.
 - Images: an image added before a heading or a paragraph no longer sticks to it.
 
