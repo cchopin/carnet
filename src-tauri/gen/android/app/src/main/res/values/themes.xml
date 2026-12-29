@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- La couleur de la barre latérale de Carnet, visible derrière les barres du système. -->
+    <style name="Theme.carnet" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+    </style>
+</resources>

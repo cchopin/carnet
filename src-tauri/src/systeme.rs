@@ -281,7 +281,40 @@ pub mod coffre {
         }
     }
 
-    #[cfg(not(any(target_os = "macos", target_os = "ios", windows, target_os = "linux")))]
+    /// Le secret est chiffré par une clé du Keystore, qui ne sort pas de l'appareil.
+    #[cfg(target_os = "android")]
+    mod natif {
+        use super::*;
+        use keyring_core::{api::CredentialStoreApi, Entry, Error};
+
+        fn entree(service: &str, compte: &str) -> Resultat<Entry> {
+            android_native_keyring_store::Store::new()
+                .and_then(|coffre| coffre.build(service, compte, None))
+                .map_err(|e| Erreur::message(format!("{NOM} inaccessible : {e}")))
+        }
+
+        pub fn lire(service: &str, compte: &str) -> Resultat<Option<String>> {
+            match entree(service, compte)?.get_password() {
+                Ok(secret) => Ok(Some(secret.trim().to_string())),
+                Err(Error::NoEntry) => Ok(None),
+                Err(e) => Err(Erreur::message(format!("lecture du {NOM} refusée : {e}"))),
+            }
+        }
+
+        pub fn ecrire(service: &str, compte: &str, secret: &str) -> Resultat<()> {
+            entree(service, compte)?
+                .set_password(secret)
+                .map_err(|e| Erreur::message(format!("écriture dans le {NOM} refusée : {e}")))
+        }
+
+        pub fn supprimer(service: &str, compte: &str) {
+            if let Ok(entree) = entree(service, compte) {
+                let _ = entree.delete_credential();
+            }
+        }
+    }
+
+    #[cfg(not(any(target_os = "macos", target_os = "ios", target_os = "android", windows, target_os = "linux")))]
     mod natif {
         use super::*;
 

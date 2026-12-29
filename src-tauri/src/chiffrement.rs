@@ -641,7 +641,7 @@ pub mod filtre {
 
         // Les versions en clair ne quittent pas un dossier temporaire réservé à l'utilisateur.
         let horloge = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
-        let dossier = std::env::temp_dir().join(format!("carnet-fusion-{}-{horloge}", std::process::id()));
+        let dossier = tempfile::env::temp_dir().join(format!("carnet-fusion-{}-{horloge}", std::process::id()));
         {
             crate::systeme::creer_dossier_prive(&dossier)?;
         }

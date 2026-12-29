@@ -149,7 +149,7 @@ struct DossierTemporaire(PathBuf);
 impl DossierTemporaire {
     fn creer() -> Resultat<Self> {
         let unique = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
-        let dossier = std::env::temp_dir().join(format!("carnet-gist-{}-{unique}", std::process::id()));
+        let dossier = tempfile::env::temp_dir().join(format!("carnet-gist-{}-{unique}", std::process::id()));
         crate::systeme::creer_dossier_prive(&dossier)?;
         Ok(DossierTemporaire(dossier))
     }
@@ -399,7 +399,7 @@ struct Temporaire(PathBuf);
 impl Temporaire {
     fn creer(contenu: &[u8]) -> Resultat<Self> {
         let instant = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
-        let chemin = std::env::temp_dir().join(format!("carnet-partage-{}-{instant}.json", std::process::id()));
+        let chemin = tempfile::env::temp_dir().join(format!("carnet-partage-{}-{instant}.json", std::process::id()));
         let mut fichier = crate::systeme::reserver(fs::OpenOptions::new().write(true).create_new(true)).open(&chemin)?;
         let garde = Temporaire(chemin);
         fichier.write_all(contenu)?;

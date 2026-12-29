@@ -43,6 +43,12 @@ icu_normalizer = { version = "2", optional = true }
 tauri-plugin-global-shortcut = "2"
 trash = "5"
 
+# Le Keystore d'Android, et les autorités de certification, que l'application y emporte.
+[target.'cfg(target_os = "android")'.dependencies]
+android-native-keyring-store = "2"
+keyring-core = "1"
+ureq = { version = "3.6", default-features = false, features = ["rustls-webpki-roots"] }
+
 # Le Trousseau de l'iPhone.
 [target.'cfg(target_os = "ios")'.dependencies]
 keyring = { version = "3", default-features = false, features = ["apple-native"] }

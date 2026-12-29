@@ -68,8 +68,10 @@ fn base64(octets: &[u8]) -> String {
 
 static AGENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
     use ureq::tls::{RootCerts, TlsConfig};
+    // Le vérificateur d'Android demande du code Java : l'application emporte les autorités de Mozilla.
+    let racines = if cfg!(target_os = "android") { RootCerts::WebPki } else { RootCerts::PlatformVerifier };
     let tls = TlsConfig::builder()
-        .root_certs(RootCerts::PlatformVerifier)
+        .root_certs(racines)
         .unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
         .build();
     ureq::Agent::config_builder()

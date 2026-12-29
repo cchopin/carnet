@@ -3,6 +3,7 @@
 
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
@@ -127,7 +128,20 @@ fn suivre_les_documents(chemin: &Path, documents: &Path) -> PathBuf {
     }
 }
 
+/// Dossier privé de l'application sous Android, où aucune variable d'environnement ne le donne.
+static DOSSIER_ANDROID: OnceLock<PathBuf> = OnceLock::new();
+
+/// À appeler au lancement sous Android, avant toute lecture de la configuration.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub fn situer(dossier: PathBuf) {
+    // Déjà situé : l'activité a été recréée dans le même processus, le dossier n'a pas changé.
+    let _ = DOSSIER_ANDROID.set(dossier);
+}
+
 fn dossier_du_compte() -> Resultat<PathBuf> {
+    if let Some(dossier) = DOSSIER_ANDROID.get() {
+        return Ok(dossier.clone());
+    }
     std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" })
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)

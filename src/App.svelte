@@ -37,11 +37,12 @@
   import { creerEspacesParDefaut, etat, initialiser, ouvrirEspaceExemple } from "./lib/etat.svelte";
   import { garderLeClavier } from "./lib/modales";
   import { mobile } from "./lib/plateforme";
+  import { suivreRetour } from "./lib/retour";
   import { demarrer, synchro } from "./lib/synchro.svelte";
 
   onMount(() => {
     void initialiser().then(demarrer);
-    const arreter = [garderLeClavier(), suivreEcran(), ...(mobile ? [suivreAppuisLongs("aside")] : [])];
+    const arreter = [garderLeClavier(), suivreEcran(), ...(mobile ? [suivreAppuisLongs("aside"), suivreRetour()] : [])];
     return () => arreter.forEach((a) => a());
   });
 </script>

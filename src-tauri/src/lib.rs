@@ -51,6 +51,8 @@ use commandes::Etat;
 
 /// Prépare l'application au lancement : configuration, langue, espaces, raccourci, menus.
 fn preparer(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
+    #[cfg(target_os = "android")]
+    situer_l_application(app)?;
     let dossier_config = config::dossier_config()?;
     let (mut config, ecartee) = config::charger_ou_ecarter(&dossier_config);
     // Le réglage déduit est retenu : il sera écrit avec la prochaine modification.
@@ -67,6 +69,19 @@ fn preparer(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     preparer_bureau(app)?;
     #[cfg(target_os = "ios")]
     ouvrir_la_page(app)?;
+    Ok(())
+}
+
+/// Donne à Carnet ses dossiers sous Android : ceux que le système réserve à l'application.
+#[cfg(target_os = "android")]
+fn situer_l_application(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
+    let notes = app.path().app_data_dir()?.join("files");
+    let temporaires = app.path().app_cache_dir()?;
+    std::fs::create_dir_all(&notes)?;
+    std::fs::create_dir_all(&temporaires)?;
+    config::situer(notes);
+    // Déjà choisi si l'activité a été recréée dans le même processus.
+    let _ = tempfile::env::override_temp_dir(&temporaires);
     Ok(())
 }
 
