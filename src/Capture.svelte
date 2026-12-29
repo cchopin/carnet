@@ -5,6 +5,9 @@
   import { onMount } from "svelte";
   import * as api from "./lib/api";
 
+  /** Fourni quand la capture s'affiche dans la page (téléphone) et non dans sa propre fenêtre. */
+  let { dansLaPage }: { dansLaPage?: () => void } = $props();
+
   const CLE_ESPACE = "capture-espace";
   const CLE_BROUILLON = "capture-brouillon";
 
@@ -30,7 +33,8 @@
     champ?.focus();
   }
 
-  const fermer = () => void api.fermerCapture();
+  const fermer = () => (dansLaPage ? dansLaPage() : void api.fermerCapture());
+  const garderLeBrouillon = () => sessionStorage.setItem(CLE_BROUILLON, texte);
 
   async function ajouter() {
     if (envoi || texte.trim() === "" || espace === "") return;
@@ -60,10 +64,11 @@
 
   onMount(() => {
     void preparer();
+    if (dansLaPage) return garderLeBrouillon;
     const ecoutes = [
       listen("capture-ouverte", () => void preparer()),
       listen("langue-changee", () => {
-        sessionStorage.setItem(CLE_BROUILLON, texte);
+        garderLeBrouillon();
         location.reload();
       }),
       // Un clic ailleurs referme la fenêtre ; le texte en cours est gardé pour la prochaine fois.
@@ -91,7 +96,7 @@
         </select>
       </label>
     {/if}
-    <span class="aide">{tr("Cmd Entrée")}</span>
+    {#if !dansLaPage}<span class="aide">{tr("Cmd Entrée")}</span>{/if}
     <button class="principal" disabled={envoi || texte.trim() === "" || espace === ""} onclick={() => void ajouter()}>{tr("Ajouter")}</button>
   </div>
 </div>
@@ -104,7 +109,7 @@
     overflow: hidden;
   }
   .capture {
-    height: 100vh;
+    height: 100%;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;

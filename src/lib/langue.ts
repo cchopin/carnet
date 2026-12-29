@@ -30,7 +30,8 @@ export function remplir(modele: string, valeurs: unknown[]): string {
  */
 export function tr(texte: string, ...valeurs: unknown[]): string {
   const modele = langue === "en" ? (EN[texte] ?? texte) : texte;
-  return s(remplir(modele, valeurs));
+  // Le vocabulaire ne s'applique qu'au texte de Carnet, pas aux noms de notes qu'on y place.
+  return remplir(s(modele), valeurs);
 }
 
 /** Format régional des nombres et des dates. */

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { tr } from "../langue";
+  import { mobile } from "../plateforme";
   import { open, save } from "@tauri-apps/plugin-dialog";
   import { onMount, untrack } from "svelte";
   import * as api from "../api";
@@ -101,7 +102,9 @@
   >
     <h2 id="titre-dialogue-chiffrement">{tr("Chiffrement de l'espace {0}", nom)}</h2>
 
-    {#if info?.etat === "clair"}
+    {#if info?.etat === "clair" && mobile}
+      <p>{tr("Cet espace n'est pas chiffré. Le chiffrement s'active depuis Carnet sur un ordinateur ; cet appareil saura ensuite lire l'espace avec sa clé.")}</p>
+    {:else if info?.etat === "clair"}
       <p>
         {tr("Une fois le chiffrement activé, le contenu de vos notes et de vos images est chiffré avant d'être envoyé sur le dépôt distant. Sur ce Mac, rien ne change : les notes restent des fichiers Markdown lisibles.")}
       </p>
@@ -142,7 +145,7 @@
       <div class="actions">
         <button type="button" onclick={afficher} disabled={enCours}>{cle ? tr("Masquer la clé") : tr("Afficher la clé")}</button>
         <button type="button" onclick={copier} disabled={enCours}>{tr("Copier la clé")}</button>
-        <button type="button" onclick={enregistrer} disabled={enCours}>{tr("Enregistrer dans un fichier...")}</button>
+        {#if !mobile}<button type="button" onclick={enregistrer} disabled={enCours}>{tr("Enregistrer dans un fichier...")}</button>{/if}
       </div>
       <p>
         {tr("Pour ouvrir cet espace sur un autre Mac, ajoutez-le dans Carnet à partir de son dépôt distant, puis donnez cette clé quand Carnet la demande.")}
@@ -167,12 +170,12 @@
     {#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 
     <div class="boutons">
-      {#if info?.etat === "verrouille"}
+      {#if info?.etat === "verrouille" && !mobile}
         <button type="button" onclick={importer} disabled={enCours}>{tr("Lire un fichier de clé...")}</button>
       {/if}
       <span class="ressort"></span>
       <button type="button" onclick={fermer}>{info?.etat === "actif" ? tr("Fermer") : tr("Annuler")}</button>
-      {#if info?.etat === "clair"}
+      {#if info?.etat === "clair" && !mobile}
         <button type="button" class="principal" onclick={activer} disabled={enCours || (info.deja_envoye && !compris)}>
           {tr("Activer le chiffrement")}
         </button>

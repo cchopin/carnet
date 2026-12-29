@@ -108,7 +108,26 @@ impl Config {
     }
 }
 
+/// Dossier personnel. Sur iPhone, les documents de l'application : le seul endroit où elle peut
+/// ranger des notes.
 pub fn domicile() -> Resultat<PathBuf> {
+    let dossier = dossier_du_compte()?;
+    Ok(if cfg!(target_os = "ios") { dossier.join(DOCUMENTS) } else { dossier })
+}
+
+const DOCUMENTS: &str = "Documents";
+
+/// Nouvelle adresse d'un espace enregistrée sur iPhone : le dossier de l'application change de nom
+/// à chaque mise à jour (`.../Application/<identifiant>/Documents/...`).
+fn suivre_les_documents(chemin: &Path, documents: &Path) -> PathBuf {
+    let mut composants = chemin.components();
+    match composants.by_ref().find(|c| c.as_os_str() == DOCUMENTS) {
+        Some(_) => documents.join(composants.as_path()),
+        None => chemin.to_path_buf(),
+    }
+}
+
+fn dossier_du_compte() -> Resultat<PathBuf> {
     std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" })
         .filter(|v| !v.is_empty())
         .map(PathBuf::from)
@@ -127,8 +146,8 @@ pub fn dossier_config() -> Resultat<PathBuf> {
             None => domicile()?.join("AppData").join("Roaming").join("Carnet"),
         });
     }
-    if cfg!(target_os = "macos") {
-        return Ok(domicile()?.join("Library/Application Support/Carnet"));
+    if cfg!(any(target_os = "macos", target_os = "ios")) {
+        return Ok(dossier_du_compte()?.join("Library/Application Support/Carnet"));
     }
     // Linux : `$XDG_CONFIG_HOME/carnet`, à défaut `~/.config/carnet`.
     Ok(dossier_xdg("XDG_CONFIG_HOME", ".config")?.join("carnet"))
@@ -146,7 +165,14 @@ pub fn dossier_xdg(variable: &str, defaut: &str) -> Resultat<PathBuf> {
 pub fn charger(dossier: &Path) -> Resultat<Config> {
     let fichier = dossier.join("config.json");
     match fs::read_to_string(&fichier) {
-        Ok(texte) => Ok(serde_json::from_str(&texte)?),
+        Ok(texte) => {
+            let mut config: Config = serde_json::from_str(&texte)?;
+            if cfg!(target_os = "ios") {
+                let documents = domicile()?;
+                config.espaces.iter_mut().for_each(|e| e.chemin = suivre_les_documents(&e.chemin, &documents));
+            }
+            Ok(config)
+        }
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(Config::default()),
         Err(e) => Err(e.into()),
     }
@@ -245,5 +271,14 @@ mod tests {
         let d = tempfile::tempdir().unwrap();
         fs::write(d.path().join("config.json"), "{pas du json").unwrap();
         assert!(charger(d.path()).is_err());
+    }
+
+    #[test]
+    fn espaces_retrouves_apres_une_mise_a_jour_sur_iphone() {
+        let documents = Path::new("/var/Application/NEUF/Documents");
+        let suivi = |chemin: &str| suivre_les_documents(Path::new(chemin), documents);
+        assert_eq!(suivi("/var/Application/VIEUX/Documents/Carnet/pro"), documents.join("Carnet/pro"));
+        assert_eq!(suivi("/var/Application/VIEUX/Documents/Carnet/Documents"), documents.join("Carnet/Documents"));
+        assert_eq!(suivi("/ailleurs/pro"), Path::new("/ailleurs/pro"));
     }
 }

@@ -5,7 +5,9 @@ import { nomDeBase, titre } from "./chemins";
 import { crochets, enregistrerTout, etat, informer, ouvrirNote, pont, rapprocherEspaces } from "./etat.svelte";
 import { titreDocument } from "./export";
 import { preparerPartage } from "./partage-note";
+import { tr } from "./langue";
 import { actualiserPartages } from "./partage-auto";
+import { mobile } from "./plateforme";
 import { aEnvoyer, suiviVide, type Suivi } from "./synchro";
 
 export const synchro = $state({
@@ -44,6 +46,9 @@ export function appliquerBilan(espace: string, bilan: api.Bilan, ouvrir: boolean
   s.etat = bilan.etat;
   s.erreur = null;
   s.secrets = bilan.secrets;
+  if (bilan.copies.length > 0) {
+    informer(tr("Note modifiée des deux côtés : la version de cet appareil est dans « {0} »", bilan.copies.map((c) => titre(nomDeBase(c))).join(", ")));
+  }
   if (!ouvrir) return;
   if (bilan.issue === "conflit") synchro.conflits = espace;
   else if (bilan.issue === "secrets") synchro.secrets = espace;
@@ -211,6 +216,16 @@ async function masquer() {
   }
 }
 
+/**
+ * Un téléphone suspend l'application dès qu'elle quitte l'écran : ce qui est écrit est enregistré
+ * et envoyé à ce moment-là, et les notes sont remises à jour au retour.
+ */
+function suivreLaPresence() {
+  document.addEventListener("visibilitychange", () => {
+    if (etat.espaceActif) void synchroniser(etat.espaceActif);
+  });
+}
+
 // --- Démarrage ---
 
 /** À appeler une fois l'application prête : branche les déclencheurs et synchronise chaque espace. */
@@ -227,6 +242,7 @@ export async function demarrer() {
     else if (identifiant === "depot-distant" && actif) synchro.dialogueDistant = true;
     else if (identifiant === "chiffrement" && actif) synchro.chiffrement = actif;
   };
+  if (mobile) suivreLaPresence();
   await getCurrentWindow().onCloseRequested((evenement) => {
     evenement.preventDefault();
     if (etat.lancementSession) void masquer();

@@ -24,7 +24,7 @@ use crate::erreur::{Erreur, Resultat};
 use crate::espaces;
 use crate::exemple;
 use crate::fichiers::{self, Noeud};
-use crate::git::{self, Bilan, Choix, Conflit, Depot, EtatSynchro, Version};
+use crate::moteur::{self as git, Bilan, Choix, Conflit, Depot, EtatSynchro, Version};
 use crate::obsidian;
 use crate::partage::{self, Inscrit, Partage, Publication};
 use crate::secrets;
@@ -133,7 +133,10 @@ pub fn definir_langue(app: AppHandle, etat: State<'_, Etat>, reglage: String) ->
         Ok(())
     })?;
     crate::langue::definir(crate::langue::voulue(&reglage));
+    #[cfg(mobile)]
+    let _ = app;
     // Même sans changement de langue : la coche du menu doit revenir sur le bon choix.
+    #[cfg(not(mobile))]
     if let Err(e) = crate::menu::installer(&app).and_then(|()| crate::barre_menus::traduire(&app)) {
         eprintln!("menus non traduits : {e}");
     }
@@ -662,11 +665,35 @@ pub struct Reglages {
     verifier_versions: bool,
 }
 
+/// Branche le raccourci global et le lancement à l'ouverture de session.
+#[cfg(not(mobile))]
+fn appliquer_au_bureau(app: &AppHandle, ancien: &str, nouveau: &str, lancement_session: bool) -> Resultat<()> {
+    use tauri_plugin_global_shortcut::GlobalShortcutExt;
+    if nouveau != ancien {
+        let raccourcis = app.global_shortcut();
+        let _ = raccourcis.unregister_all();
+        if !nouveau.is_empty() {
+            if let Err(e) = raccourcis.register(nouveau) {
+                if !ancien.trim().is_empty() {
+                    let _ = raccourcis.register(ancien);
+                }
+                return Err(Erreur::message(format!("raccourci refusé ({nouveau}) : {e}")));
+            }
+        }
+    }
+    crate::lancement::appliquer(lancement_session)
+}
+
+/// Un téléphone n'a ni raccourci global ni ouverture de session.
+#[cfg(mobile)]
+fn appliquer_au_bureau(_: &AppHandle, _: &str, _: &str, _: bool) -> Resultat<()> {
+    Ok(())
+}
+
 /// Enregistre les réglages généraux. Le raccourci global est rebranché tout de suite ; s'il est
 /// refusé par le système, l'ancien est remis et rien n'est enregistré.
 #[tauri::command(async)]
 pub fn definir_reglages(app: AppHandle, etat: State<'_, Etat>, reglages: Reglages) -> Resultat<Config> {
-    use tauri_plugin_global_shortcut::GlobalShortcutExt;
     let Reglages {
         inactivite_minutes,
         raccourci_reunion,
@@ -684,19 +711,7 @@ pub fn definir_reglages(app: AppHandle, etat: State<'_, Etat>, reglages: Reglage
     }
     let nouveau = raccourci_reunion.trim().to_string();
     let ancien = etat.config.lock().unwrap().raccourci_reunion.clone();
-    if nouveau != ancien {
-        let raccourcis = app.global_shortcut();
-        let _ = raccourcis.unregister_all();
-        if !nouveau.is_empty() {
-            if let Err(e) = raccourcis.register(nouveau.as_str()) {
-                if !ancien.trim().is_empty() {
-                    let _ = raccourcis.register(ancien.as_str());
-                }
-                return Err(Erreur::message(format!("raccourci refusé ({nouveau}) : {e}")));
-            }
-        }
-    }
-    crate::lancement::appliquer(lancement_session)?;
+    appliquer_au_bureau(&app, &ancien, &nouveau, lancement_session)?;
     etat.modifier(|c| {
         if let Some(id) = &espace_reunions {
             c.espace(id)?;
@@ -716,7 +731,7 @@ pub fn definir_reglages(app: AppHandle, etat: State<'_, Etat>, reglages: Reglage
 /// Version plus récente publiée sur GitHub, s'il y en a une.
 #[tauri::command(async)]
 pub fn chercher_mise_a_jour() -> Resultat<Option<crate::maj::Disponible>> {
-    crate::maj::chercher()
+    if cfg!(mobile) { Ok(None) } else { crate::maj::chercher() }
 }
 
 /// Télécharge, vérifie et met en place la version. Elle prend effet au prochain lancement.
@@ -736,8 +751,17 @@ pub fn rouvrir_apres_arret() -> Resultat<()> {
 /// Ouvre, sous le pointeur, le menu du clic droit dans le texte d'une note.
 #[tauri::command]
 pub fn menu_editeur(app: AppHandle, fenetre: tauri::WebviewWindow) -> Resultat<()> {
-    let ouverture = crate::menu::editeur(&app).and_then(|menu| fenetre.popup_menu(&menu));
-    ouverture.map_err(|e| Erreur::message(format!("ouverture impossible : {e}")))
+    #[cfg(not(mobile))]
+    {
+        let ouverture = crate::menu::editeur(&app).and_then(|menu| fenetre.popup_menu(&menu));
+        ouverture.map_err(|e| Erreur::message(format!("ouverture impossible : {e}")))
+    }
+    // Un téléphone affiche déjà son propre menu sur le texte sélectionné.
+    #[cfg(mobile)]
+    {
+        let _ = (app, fenetre);
+        Ok(())
+    }
 }
 
 /// Cache la fenêtre principale sans quitter : Carnet reste dans la barre de menus.
@@ -984,6 +1008,7 @@ pub fn quitter(app: AppHandle) {
 // --- Notes de réunion et actions ---
 
 /// Appelé par le raccourci global : montre la fenêtre et demande une note de réunion à l'interface.
+#[cfg(not(mobile))]
 pub fn note_reunion_demandee(app: &AppHandle) {
     if let Some(fenetre) = app.get_webview_window("main") {
         let _ = fenetre.unminimize();
@@ -1056,12 +1081,19 @@ pub fn capturer(etat: State<'_, Etat>, espace: String, texte: String) -> Resulta
 
 #[tauri::command]
 pub fn ouvrir_capture(app: AppHandle) {
+    #[cfg(not(mobile))]
     crate::barre_menus::montrer_capture(&app, None);
+    // Sur téléphone, la capture s'affiche dans la fenêtre : l'interface s'en charge.
+    #[cfg(mobile)]
+    let _ = app;
 }
 
 #[tauri::command]
 pub fn fermer_capture(app: AppHandle) {
+    #[cfg(not(mobile))]
     crate::barre_menus::masquer_capture(&app);
+    #[cfg(mobile)]
+    let _ = app;
 }
 
 // --- Liens internes, tags et modèles ---

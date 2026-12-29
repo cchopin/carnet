@@ -117,8 +117,8 @@ describe("sécurité du code Rust", () => {
     expect(fautifs(RUST, /Command::new/, ["systeme.rs"])).toEqual([]);
   });
 
-  it("réserve le code `unsafe` aux deux ponts vers macOS", () => {
-    expect(fautifs(RUST, /\bunsafe\b/, ["calendrier.rs", "pdf.rs"])).toEqual([]);
+  it("réserve le code `unsafe` aux ponts vers macOS et libgit2", () => {
+    expect(fautifs(RUST, /\bunsafe\b/, ["calendrier.rs", "pdf.rs", "transport_git.rs"])).toEqual([]);
   });
 
   it("ne contacte que GitHub", () => {

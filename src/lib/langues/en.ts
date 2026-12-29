@@ -3,6 +3,13 @@
 
 export const EN: Record<string, string> = {
   // --- Téléphone ---
+  "Récupérer mes notes": "Get my notes",
+  "Commencer sans dépôt": "Start without a repository",
+  "Vos notes sont déjà sur un ordinateur ? Récupérez-les avec l'adresse https:// de leur dépôt GitHub et un token.": "Are your notes already on a computer? Get them with the https:// address of their GitHub repository and a token.",
+  "Avec une adresse, les notes du dépôt sont récupérées sur cet appareil. Sans adresse, elles restent ici seulement.": "With an address, the notes in the repository are downloaded to this device. Without one, they stay here only.",
+  "L'adresse commence par https://. Laissez le champ vide pour ne garder les versions que sur cet appareil.": "The address starts with https://. Leave the field empty to keep versions on this device only.",
+  "Cet espace n'est pas chiffré. Le chiffrement s'active depuis Carnet sur un ordinateur ; cet appareil saura ensuite lire l'espace avec sa clé.": "This space is not encrypted. Encryption is turned on from Carnet on a computer; this device can then read the space with its key.",
+  "Note modifiée des deux côtés : la version de cet appareil est dans « {0} »": "Note changed on both sides: this device's version is in “{0}”",
   "Toutes les commandes": "All commands",
   "Case à cocher": "Checkbox",
   "Liste": "List",

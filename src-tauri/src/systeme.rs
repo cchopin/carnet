@@ -69,7 +69,7 @@ pub enum Systeme {
     Linux,
 }
 
-pub const ICI: Systeme = if cfg!(target_os = "macos") {
+pub const ICI: Systeme = if cfg!(any(target_os = "macos", target_os = "ios")) {
     Systeme::Mac
 } else if cfg!(windows) {
     Systeme::Windows
@@ -85,7 +85,13 @@ pub fn appimage() -> Option<PathBuf> {
 }
 
 /// L'ordinateur de l'utilisateur, dans les messages.
-pub const CET_ORDINATEUR: &str = if cfg!(target_os = "macos") { "ce Mac" } else { "ce PC" };
+pub const CET_ORDINATEUR: &str = if cfg!(target_os = "macos") {
+    "ce Mac"
+} else if cfg!(any(target_os = "ios", target_os = "android")) {
+    "cet appareil"
+} else {
+    "ce PC"
+};
 
 /// Assistant d'identification de Git : il range les identifiants https dans le coffre du système.
 /// macOS et Git pour Windows fournissent le leur. Sous Linux aucun n'est installé partout :
@@ -208,27 +214,27 @@ pub mod coffre {
         }
     }
 
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "ios"))]
     mod natif {
         use super::*;
 
         fn entree(service: &str, compte: &str) -> Resultat<keyring::Entry> {
             keyring::Entry::new(service, compte)
-                .map_err(|e| Erreur::message(format!("Gestionnaire d'identification inaccessible : {e}")))
+                .map_err(|e| Erreur::message(format!("{NOM} inaccessible : {e}")))
         }
 
         pub fn lire(service: &str, compte: &str) -> Resultat<Option<String>> {
             match entree(service, compte)?.get_password() {
                 Ok(secret) => Ok(Some(secret.trim().to_string())),
                 Err(keyring::Error::NoEntry) => Ok(None),
-                Err(e) => Err(Erreur::message(format!("lecture du Gestionnaire d'identification refusée : {e}"))),
+                Err(e) => Err(Erreur::message(format!("lecture du {NOM} refusée : {e}"))),
             }
         }
 
         pub fn ecrire(service: &str, compte: &str, secret: &str) -> Resultat<()> {
             entree(service, compte)?
                 .set_password(secret)
-                .map_err(|e| Erreur::message(format!("écriture dans le Gestionnaire d'identification refusée : {e}")))
+                .map_err(|e| Erreur::message(format!("écriture dans le {NOM} refusée : {e}")))
         }
 
         pub fn supprimer(service: &str, compte: &str) {
@@ -275,7 +281,7 @@ pub mod coffre {
         }
     }
 
-    #[cfg(not(any(target_os = "macos", windows, target_os = "linux")))]
+    #[cfg(not(any(target_os = "macos", target_os = "ios", windows, target_os = "linux")))]
     mod natif {
         use super::*;
 

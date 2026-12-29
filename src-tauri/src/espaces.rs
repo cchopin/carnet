@@ -197,7 +197,7 @@ fn locaux(config: &Config, racine: &Path) -> Vec<Declare> {
         .espaces
         .iter()
         .filter_map(|e| {
-            let depot = crate::git::depot_de(&e.chemin);
+            let depot = crate::moteur::depot_de(&e.chemin);
             (depot.racine == *racine && !depot.prefixe.is_empty())
                 .then(|| Declare { id: e.id.clone(), nom: e.nom.clone(), dossier: depot.prefixe, icone: e.icone.clone() })
         })
@@ -208,7 +208,7 @@ fn locaux(config: &Config, racine: &Path) -> Vec<Declare> {
 
 /// Racine du dépôt partagé qui contient cet espace, s'il est dans un dossier d'un tel dépôt.
 pub fn depot_partage(chemin: &Path) -> Option<PathBuf> {
-    let depot = crate::git::depot_de(chemin);
+    let depot = crate::moteur::depot_de(chemin);
     (!depot.prefixe.is_empty()).then_some(depot.racine)
 }
 
@@ -257,7 +257,7 @@ fn meme_dossier(a: &Path, b: &Path) -> bool {
 pub fn rapprocher(config: &mut Config) -> bool {
     let avant = config.clone();
     let racines: std::collections::BTreeSet<PathBuf> =
-        config.espaces.iter().map(|e| crate::git::depot_de(&e.chemin).racine).collect();
+        config.espaces.iter().map(|e| crate::moteur::depot_de(&e.chemin).racine).collect();
     for racine in racines {
         let Some(declares) = declares(&racine).filter(|d| !d.is_empty()) else { continue };
         // Seuls les dossiers présents comptent : la déclaration peut précéder le reste du dépôt.
@@ -274,7 +274,7 @@ pub fn rapprocher(config: &mut Config) -> bool {
         let a_retirer: Vec<String> = config
             .espaces
             .iter()
-            .filter(|e| crate::git::depot_de(&e.chemin).racine == racine && !voulu(&e.chemin))
+            .filter(|e| crate::moteur::depot_de(&e.chemin).racine == racine && !voulu(&e.chemin))
             .map(|e| e.id.clone())
             .collect();
         for id in a_retirer {

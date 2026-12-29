@@ -87,6 +87,8 @@ export interface Trouvaille {
 export interface Bilan {
   issue: "a-jour" | "local" | "conflit" | "secrets" | "verrouille";
   secrets: Trouvaille[];
+  /** Copies faites sur téléphone pour les notes modifiées des deux côtés. */
+  copies: string[];
   etat: EtatSynchro;
 }
 

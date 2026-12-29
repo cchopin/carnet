@@ -9,6 +9,7 @@ use std::sync::Once;
 
 use carnet_lib::chiffrement;
 use carnet_lib::git;
+use carnet_lib::git_appareil as appareil;
 use carnet_lib::git_integre::{self as integre, Bilan, Issue};
 
 const HEURE: &str = "2026-12-29 14h30";
@@ -298,7 +299,9 @@ fn sans_la_cle_rien_n_est_ecrit() {
     let autre = banc.dossier.path().join("autre");
     let bilan = integre::cloner(banc.distant().to_str().unwrap(), &autre, None, HEURE).unwrap();
     assert_eq!(bilan.issue, Issue::Verrouille(cle.clone()));
-    assert!(contenu(&autre).is_empty());
+    // Seul le réglage de chiffrement arrive : il dit quelle clé demander.
+    let presents: Vec<String> = contenu(&autre).into_iter().map(|(chemin, _)| chemin).collect();
+    assert_eq!(presents, [chiffrement::FICHIER]);
     // La clé arrive : la même synchronisation reprend.
     chiffrement::trousseau::ecrire(&cle, &secret).unwrap();
     assert_eq!(integre::synchroniser(&autre, None, "x", HEURE).unwrap(), a_jour());
@@ -367,4 +370,115 @@ fn aucune_ligne_ne_se_perd_au_hasard() {
         let perdues: Vec<_> = lignes.iter().filter(|l| !tout.contains(*l)).collect();
         assert!(perdues.is_empty(), "graine {graine:x} : {perdues:?} sur {}", lignes.len());
     });
+}
+
+// --- Ce que l'interface du téléphone appelle ---
+
+#[test]
+fn l_etat_et_l_historique_sont_ceux_de_l_ordinateur() {
+    dans_les_deux_cas(|banc| {
+        let tel = banc.tel();
+        assert_eq!(appareil::etat(&tel).unwrap(), git::etat(&tel).unwrap());
+        fs::write(tel.join("Accueil.md"), "# Accueil\n\nneuf\n").unwrap();
+        fs::write(tel.join("Courses.md"), "- [ ] pain\n").unwrap();
+        fs::remove_file(tel.join("Projets/Été.md")).unwrap();
+        assert_eq!(appareil::etat(&tel).unwrap().modifications, 3);
+
+        assert_eq!(appareil::committer(&tel, "notes: sur place").unwrap(), git::Commit::Fait);
+        assert_eq!(appareil::committer(&tel, "notes: sur place").unwrap(), git::Commit::Rien);
+        let etat = appareil::etat(&tel).unwrap();
+        assert_eq!((etat.modifications, etat.a_envoyer), (0, 1));
+
+        let bilan = appareil::synchroniser(&tel, "notes: téléphone").unwrap();
+        assert_eq!((bilan.issue, bilan.etat.a_envoyer), (git::Issue::AJour, 0));
+        banc.verifier();
+
+        let (ici, ailleurs) = (appareil::historique(&tel, "Accueil.md").unwrap(), git::historique(&banc.mac(), "Accueil.md").unwrap());
+        assert_eq!(ici, ailleurs);
+        assert_eq!(ici.len(), 2);
+        assert_eq!(appareil::contenu_version(&tel, &ici[0].commit, &ici[0].chemin).unwrap(), "# Accueil\n\nneuf\n");
+        assert_eq!(appareil::contenu_version(&tel, &ici[1].commit, &ici[1].chemin).unwrap(), "# Accueil\n\nun\n\ndeux\n\ntrois\n");
+        assert!(appareil::contenu_version(&tel, &ici[1].commit, "Courses.md").is_err());
+    });
+}
+
+#[test]
+fn l_historique_suit_une_note_deplacee() {
+    let banc = Banc::nouveau(false);
+    let tel = banc.tel();
+    fs::rename(tel.join("Accueil.md"), tel.join("Projets/Départ.md")).unwrap();
+    appareil::synchroniser(&tel, "notes: déplacée").unwrap();
+    let chemins: Vec<String> = appareil::historique(&tel, "Projets/Départ.md").unwrap().into_iter().map(|v| v.chemin).collect();
+    assert_eq!(chemins, ["Projets/Départ.md", "Accueil.md"]);
+}
+
+#[test]
+fn un_conflit_devient_une_copie_annoncee() {
+    let banc = Banc::nouveau(false);
+    fs::write(banc.mac().join("Accueil.md"), "du mac\n").unwrap();
+    banc.synchro_mac();
+    fs::write(banc.tel().join("Accueil.md"), "du téléphone\n").unwrap();
+    let bilan = appareil::synchroniser(&banc.tel(), "notes: téléphone").unwrap();
+    assert_eq!((bilan.issue, bilan.copies.len(), bilan.etat.conflit), (git::Issue::AJour, 1, false));
+    assert_eq!(fs::read_to_string(banc.tel().join(&bilan.copies[0])).unwrap(), "du téléphone\n");
+}
+
+#[test]
+fn un_espace_verrouille_s_ouvre_avec_sa_cle() {
+    let banc = Banc::nouveau(true);
+    let destinataire = chiffrement::destinataire(&banc.mac()).unwrap();
+    let secret = chiffrement::trousseau::lire(&destinataire).unwrap().unwrap();
+    chiffrement::trousseau::supprimer(&destinataire).unwrap();
+    let neuf = banc.dossier.path().join("neuf");
+    appareil::cloner(banc.distant().to_str().unwrap(), &neuf).unwrap();
+    assert_eq!(appareil::etat(&neuf).unwrap().chiffrement, chiffrement::Etat::Verrouille);
+    assert_eq!(appareil::synchroniser(&neuf, "notes").unwrap().issue, git::Issue::Verrouille);
+    assert!(!neuf.join("Accueil.md").exists());
+
+    assert!(appareil::deverrouiller(&neuf, &chiffrement::generer().0).is_err());
+    appareil::deverrouiller(&neuf, &secret).unwrap();
+    assert_eq!(appareil::synchroniser(&neuf, "notes").unwrap().issue, git::Issue::AJour);
+    assert_eq!(contenu(&neuf), contenu(&banc.mac()));
+    banc.verifier();
+}
+
+#[test]
+fn un_espace_local_garde_son_historique() {
+    preparer();
+    let dossier = tempfile::tempdir().unwrap();
+    let racine = dossier.path().join("perso");
+    fs::create_dir(&racine).unwrap();
+    fs::write(racine.join("a.md"), "a\n").unwrap();
+    let bilan = appareil::synchroniser(&racine, "notes: local").unwrap();
+    assert_eq!((bilan.issue, bilan.etat.distant, bilan.etat.modifications), (git::Issue::Local, None, 0));
+    assert_eq!(appareil::historique(&racine, "a.md").unwrap().len(), 1);
+    fs::write(racine.join("a.md"), format!("ghp_{}\n", "a1B2".repeat(9))).unwrap();
+    assert_eq!(appareil::synchroniser(&racine, "notes: local").unwrap().issue, git::Issue::Secrets);
+    assert_eq!(texte(&racine, &["rev-list", "--count", "HEAD"]), "1");
+
+    appareil::definir_distant(&racine, Some("https://github.com/a/b.git")).unwrap();
+    assert_eq!(appareil::distant(&racine).unwrap().as_deref(), Some("https://github.com/a/b.git"));
+    assert!(appareil::definir_distant(&racine, Some("https://moi:secret@github.com/a/b.git")).is_err());
+    appareil::definir_distant(&racine, None).unwrap();
+    assert_eq!(appareil::distant(&racine).unwrap(), None);
+}
+
+#[test]
+fn un_espace_dans_un_depot_partage() {
+    let banc = Banc::nouveau(false);
+    fs::create_dir(banc.tel().join(".carnet")).unwrap();
+    for (chemin, prefixe) in [(banc.tel(), ""), (banc.tel().join("Projets"), "Projets")] {
+        let (ici, ailleurs) = (appareil::depot_de(&chemin), git::depot_de(&chemin));
+        assert_eq!(ici.prefixe, prefixe);
+        assert_eq!((ici.racine.canonicalize().unwrap(), ici.prefixe), (ailleurs.racine.canonicalize().unwrap(), ailleurs.prefixe));
+    }
+}
+
+#[test]
+fn un_clonage_echoue_ne_laisse_rien() {
+    preparer();
+    let dossier = tempfile::tempdir().unwrap();
+    let cible = dossier.path().join("espace");
+    assert!(appareil::cloner(dossier.path().join("absent.git").to_str().unwrap(), &cible).is_err());
+    assert!(!cible.join(".git").exists());
 }

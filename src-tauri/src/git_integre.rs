@@ -13,13 +13,13 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use git2::{Commit, Cred, CredentialType, FetchOptions, Oid, PushOptions, RemoteCallbacks, Repository, Signature};
+use git2::{Commit, FetchOptions, Oid, PushOptions, RemoteCallbacks, Repository, Signature};
 use sha2::{Digest, Sha256};
 
 use crate::chiffrement::{self, filtre::Memoire};
 use crate::erreur::{Erreur, Resultat};
 use crate::secrets::{self, Trouvaille};
-use crate::{fichiers, git};
+use crate::{fichiers, git, transport_git};
 
 const FICHIER_ORDINAIRE: i32 = 0o100644;
 const FICHIER_EXECUTABLE: i32 = 0o100755;
@@ -28,14 +28,13 @@ const ESSAIS: usize = 4;
 
 impl From<git2::Error> for Erreur {
     fn from(e: git2::Error) -> Self {
-        use git2::{ErrorClass, ErrorCode};
-        Erreur::message(match (e.code(), e.class()) {
-            (ErrorCode::Auth, _) => "accès refusé par le dépôt distant : vérifiez le token".to_string(),
-            (ErrorCode::Certificate, _) => "le certificat du dépôt distant n'est pas valide".to_string(),
-            (_, ErrorClass::Net | ErrorClass::Http | ErrorClass::Ssl) => {
-                format!("dépôt distant injoignable : {}", e.message())
-            }
-            _ => format!("dépôt Git : {}", e.message()),
+        let message = e.message();
+        Erreur::message(if message.contains(transport_git::REFUS) {
+            "accès refusé par le dépôt distant : vérifiez le token".to_string()
+        } else if let Some((_, cause)) = message.split_once(transport_git::INJOIGNABLE) {
+            format!("dépôt distant injoignable : {}", cause.trim_start_matches([' ', ':']))
+        } else {
+            format!("dépôt Git : {message}")
         })
     }
 }
@@ -110,8 +109,7 @@ pub fn cloner(url: &str, racine: &Path, jeton: Option<&str>, horodatage: &str) -
 /// Enregistre les modifications du disque, reçoit celles du dépôt distant et envoie le tout.
 /// `horodatage` nomme les copies faites en cas de conflit. L'appelant tient `git::verrouiller`.
 pub fn synchroniser(racine: &Path, jeton: Option<&str>, message: &str, horodatage: &str) -> Resultat<Bilan> {
-    let depot = Repository::open_ext(racine, git2::RepositoryOpenFlags::NO_SEARCH, [] as [&Path; 0])?;
-    let mut espace = Depot { racine, depot, jeton, cle: None };
+    let mut espace = Depot { jeton, ..Depot::ouvrir(racine)? };
     let mut copies = Vec::new();
     for _ in 0..ESSAIS {
         if let Some(issue) = espace.passer(message, horodatage, &mut copies)? {
@@ -122,9 +120,27 @@ pub fn synchroniser(racine: &Path, jeton: Option<&str>, message: &str, horodatag
     Err(Erreur::message("l'espace change sans arrêt pendant la synchronisation : réessayez dans un instant"))
 }
 
+/// Enregistre l'état du disque dans l'historique de l'appareil, sans réseau.
+pub fn enregistrer(racine: &Path, message: &str) -> Resultat<Issue> {
+    Depot::ouvrir(racine)?.enregistrer_sur_place(message)
+}
+
+/// Nombre de fichiers ajoutés, modifiés ou supprimés depuis le dernier enregistrement.
+pub fn modifications(racine: &Path) -> Resultat<usize> {
+    let mut espace = Depot::ouvrir(racine)?;
+    let local = espace.commit("HEAD")?;
+    if espace.ouvrir_la_cle(local, None)?.is_some() {
+        return Ok(0);
+    }
+    let connu = espace.arbre(local)?;
+    let disque = espace.lire_disque(&connu)?.arbre;
+    let supprimes = connu.keys().filter(|c| !disque.contains_key(*c)).count();
+    Ok(supprimes + disque.iter().filter(|(c, e)| connu.get(*c) != Some(e)).count())
+}
+
 /// Adresse de dépôt que ce moteur sait joindre : pas de SSH.
-fn adresse(url: &str) -> Resultat<&str> {
-    let url = git::valider_url(url)?;
+pub(crate) fn adresse(url: &str) -> Resultat<&str> {
+    let url = git::sans_secret(git::valider_url(url)?)?;
     if url.starts_with("ssh://") || (!url.contains("://") && !Path::new(url).is_absolute()) {
         return Err(Erreur::message("sur cet appareil, l'adresse du dépôt doit commencer par https://"));
     }
@@ -135,7 +151,30 @@ fn empreinte(octets: &[u8]) -> [u8; 32] {
     Sha256::digest(octets).into()
 }
 
+impl<'a> Depot<'a> {
+    fn ouvrir(racine: &'a Path) -> Resultat<Self> {
+        let depot = Repository::open_ext(racine, git2::RepositoryOpenFlags::NO_SEARCH, [] as [&Path; 0])?;
+        Ok(Depot { racine, depot, jeton: None, cle: None })
+    }
+}
+
 impl Depot<'_> {
+    fn enregistrer_sur_place(&mut self, message: &str) -> Resultat<Issue> {
+        let local = self.commit("HEAD")?;
+        if let Some(destinataire) = self.ouvrir_la_cle(local, None)? {
+            return Ok(Issue::Verrouille(destinataire));
+        }
+        let connu = self.arbre(local)?;
+        let disque = self.lire_disque(&connu)?;
+        if !disque.secrets.is_empty() {
+            return Ok(Issue::Secrets(disque.secrets));
+        }
+        if let Some(commit) = self.enregistrer(&disque.arbre, &connu, &Arbre::new(), local, None, message)? {
+            self.avancer(&self.branche()?, commit)?;
+        }
+        Ok(Issue::AJour)
+    }
+
     /// Un tour complet. `None` : le disque ou le dépôt distant a changé entre-temps, à refaire.
     fn passer(&mut self, message: &str, horodatage: &str, copies: &mut Vec<String>) -> Resultat<Option<Issue>> {
         let branche = self.recevoir()?;
@@ -151,6 +190,7 @@ impl Depot<'_> {
             _ => None,
         };
         if let Some(destinataire) = self.ouvrir_la_cle(commun.or(local), distant)? {
+            self.poser_reglage(distant)?;
             return Ok(Some(Issue::Verrouille(destinataire)));
         }
 
@@ -180,41 +220,25 @@ impl Depot<'_> {
 
     // --- Dépôt distant ---
 
-    /// Répond aux demandes d'identification avec le token, une seule fois (libgit2 redemande sans
-    /// fin quand il est refusé), en https et au seul hôte du dépôt : une redirection vers un autre
-    /// ne le reçoit pas.
-    fn identification(&self, adresse: &str) -> RemoteCallbacks<'_> {
-        let hote = git::hote_https(adresse).map(str::to_string).ok();
-        let mut rappels = RemoteCallbacks::new();
-        let mut deja = false;
-        rappels.credentials(move |url, _, admis| {
-            let attendu = hote.is_some() && git::hote_https(url).ok() == hote.as_deref();
-            match self.jeton {
-                Some(jeton) if !deja && attendu && admis.contains(CredentialType::USER_PASS_PLAINTEXT) => {
-                    deja = true;
-                    Cred::userpass_plaintext("x-access-token", jeton)
-                }
-                _ => Err(git2::Error::new(git2::ErrorCode::Auth, git2::ErrorClass::Http, "identification refusée")),
-            }
-        });
-        rappels
-    }
-
     /// Récupère le dépôt distant et renvoie le nom de la branche de l'espace.
     fn recevoir(&self) -> Resultat<String> {
         let mut origine = self.depot.find_remote("origin")?;
-        let url = adresse(origine.url()?)?.to_string();
+        let _acces = transport_git::ouvrir(adresse(origine.url()?)?, self.jeton);
         if self.commit("HEAD")?.is_none() {
             // Premier passage : la branche est celle que le dépôt distant présente. Un dépôt
             // distant vide n'en a pas.
-            let connexion = origine.connect_auth(git2::Direction::Fetch, Some(self.identification(&url)), None)?;
+            let connexion = origine.connect_auth(git2::Direction::Fetch, None, None)?;
             if let Ok(defaut) = connexion.default_branch() {
                 self.depot.set_head(defaut.as_str()?)?;
             }
         }
         let mut options = FetchOptions::new();
-        options.remote_callbacks(self.identification(&url)).download_tags(git2::AutotagOption::None);
+        options.download_tags(git2::AutotagOption::None);
         origine.fetch(&["+refs/heads/*:refs/remotes/origin/*"], Some(&mut options), None)?;
+        self.branche()
+    }
+
+    fn branche(&self) -> Resultat<String> {
         let tete = self.depot.find_reference("HEAD")?;
         let cible = tete.symbolic_target()?.and_then(|t| t.strip_prefix("refs/heads/")).map(str::to_string);
         cible.ok_or_else(|| Erreur::message("l'espace n'est sur aucune branche"))
@@ -224,7 +248,8 @@ impl Depot<'_> {
     fn envoyer(&self, branche: &str) -> Resultat<bool> {
         let refus = std::cell::RefCell::new(None);
         let mut origine = self.depot.find_remote("origin")?;
-        let mut rappels = self.identification(adresse(origine.url()?)?);
+        let _acces = transport_git::ouvrir(adresse(origine.url()?)?, self.jeton);
+        let mut rappels = RemoteCallbacks::new();
         rappels.push_update_reference(|_, etat| {
             *refus.borrow_mut() = etat.map(str::to_string);
             Ok(())
@@ -340,6 +365,18 @@ impl Depot<'_> {
         let Some(secret) = chiffrement::trousseau::lire(&destinataire)? else { return Ok(Some(destinataire)) };
         self.cle = Some(Cle { memoire: Memoire::ouvrir_dans(self.depot.path(), false), destinataire, secret });
         Ok(None)
+    }
+
+    /// Espace récupéré sans sa clé : seul son réglage de chiffrement est mis sur le disque, pour
+    /// que l'interface dise qu'il est verrouillé et sache quelle clé demander.
+    fn poser_reglage(&self, distant: Option<Oid>) -> Resultat<()> {
+        let Some(distant) = distant.filter(|_| chiffrement::reglage(self.racine).is_none()) else { return Ok(()) };
+        let arbre = self.depot.find_commit(distant)?.tree()?;
+        let reglage = self.depot.find_blob(arbre.get_path(Path::new(chiffrement::FICHIER))?.id())?;
+        if let Some((dossier, _)) = chiffrement::FICHIER.rsplit_once('/') {
+            fichiers::creer_dossiers(self.racine, dossier)?;
+        }
+        fichiers::ecrire_octets(self.racine, chiffrement::FICHIER, reglage.content())
     }
 
     /// Contenu en clair d'un fichier du dépôt.

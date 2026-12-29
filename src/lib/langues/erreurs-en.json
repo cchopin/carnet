@@ -5,7 +5,8 @@
       ["Trousseau","Keychain"],
       ["Gestionnaire d'identification","Credential Manager"],
       ["ce Mac","this Mac"],
-      ["ce PC","this PC"]
+      ["ce PC","this PC"],
+      ["cet appareil","this device"]
     ]
   },
   {
@@ -179,9 +180,11 @@
     "messages": [
       ["Trousseau inaccessible : {0}","the Keychain cannot be reached: {0}"],
       ["lecture du Trousseau refusée : {0}","reading the Keychain was refused: {0}"],
-      ["Gestionnaire d'identification inaccessible : {0}","Credential Manager cannot be reached: {0}"],
-      ["lecture du Gestionnaire d'identification refusée : {0}","reading Credential Manager was refused: {0}"],
-      ["écriture dans le Gestionnaire d'identification refusée : {0}","writing to Credential Manager was refused: {0}"],
+      ["{0} inaccessible : {1}","the {0} cannot be reached: {1}"],
+      ["lecture du {0} refusée : {1}","reading the {0} was refused: {1}"],
+      ["écriture dans le {0} refusée : {1}","writing to the {0} was refused: {1}"],
+      ["la clé de cet espace manque sur cet appareil","the key of this space is missing on this device"],
+      ["activez le chiffrement de cet espace depuis un ordinateur : cet appareil saura ensuite le lire","turn on encryption for this space from a computer: this device will then be able to read it"],
       ["trousseau du bureau inaccessible (GNOME Keyring ou KWallet doit être ouvert) : {0}","the desktop keyring cannot be reached (GNOME Keyring or KWallet must be open): {0}"],
       ["lecture du trousseau du bureau refusée (GNOME Keyring ou KWallet doit être ouvert) : {0}","reading the desktop keyring was refused (GNOME Keyring or KWallet must be open): {0}"],
       ["écriture dans le trousseau du bureau refusée (GNOME Keyring ou KWallet doit être ouvert) : {0}","writing to the desktop keyring was refused (GNOME Keyring or KWallet must be open): {0}"],
@@ -291,7 +294,6 @@
     "messages": [
       ["le dossier de destination n'est pas vide","the destination folder is not empty"],
       ["accès refusé par le dépôt distant : vérifiez le token","access denied by the remote repository: check the token"],
-      ["le certificat du dépôt distant n'est pas valide","the certificate of the remote repository is not valid"],
       ["dépôt distant injoignable : {0}","the remote repository cannot be reached: {0}"],
       ["dépôt Git : {0}","Git repository: {0}"],
       ["l'espace change sans arrêt pendant la synchronisation : réessayez dans un instant","the space keeps changing during the sync: try again in a moment"],

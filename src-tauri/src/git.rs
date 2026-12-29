@@ -276,7 +276,7 @@ pub fn valider_url(url: &str) -> Resultat<&str> {
 
 /// Refuse une adresse qui contient un mot de passe ou un token : elle serait écrite en clair dans
 /// la configuration de Git et dans celle de Carnet.
-fn sans_secret(url: &str) -> Resultat<&str> {
+pub(crate) fn sans_secret(url: &str) -> Resultat<&str> {
     static SECRET: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"(?i)^[a-z]+://(?:[^/@\s]*:[^/@\s]+|gh[pousr]_[^/@\s]*|github_pat_[^/@\s]*)@").unwrap());
     if SECRET.is_match(url) {
@@ -658,6 +658,9 @@ impl Depot {
         for secret in &mut bilan.secrets {
             secret.chemin = self.sortant(&secret.chemin);
         }
+        for copie in &mut bilan.copies {
+            *copie = self.sortant(copie);
+        }
         bilan
     }
 }
@@ -666,11 +669,14 @@ impl Depot {
 pub struct Bilan {
     pub issue: Issue,
     pub secrets: Vec<Trouvaille>,
+    /// Notes modifiées des deux côtés, dont la version de l'appareil est gardée dans une copie.
+    /// Le `git` du système s'arrête sur un conflit à la place : la liste est alors vide.
+    pub copies: Vec<String>,
     pub etat: EtatSynchro,
 }
 
 fn bilan(racine: &Path, issue: Issue, secrets: Vec<Trouvaille>) -> Resultat<Bilan> {
-    Ok(Bilan { issue, secrets, etat: etat(racine)? })
+    Ok(Bilan { issue, secrets, copies: vec![], etat: etat(racine)? })
 }
 
 fn pousser(racine: &Path) -> Resultat<()> {

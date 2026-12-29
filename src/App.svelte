@@ -10,6 +10,7 @@
   import DialoguePartage from "./lib/composants/DialoguePartage.svelte";
   import DialogueDistant from "./lib/composants/DialogueDistant.svelte";
   import DialogueHistorique from "./lib/composants/DialogueHistorique.svelte";
+  import DialogueCapture from "./lib/composants/DialogueCapture.svelte";
   import DialogueEspace from "./lib/composants/DialogueEspace.svelte";
   import DialogueMiseAJour from "./lib/composants/DialogueMiseAJour.svelte";
   import DialogueObsidian from "./lib/composants/DialogueObsidian.svelte";
@@ -31,14 +32,16 @@
   import Retroliens from "./lib/composants/Retroliens.svelte";
   import VueTags from "./lib/composants/VueTags.svelte";
   import VueActions from "./lib/composants/VueActions.svelte";
+  import { suivreAppuisLongs } from "./lib/appui-long";
   import { ecran, suivreEcran } from "./lib/ecran.svelte";
   import { creerEspacesParDefaut, etat, initialiser, ouvrirEspaceExemple } from "./lib/etat.svelte";
   import { garderLeClavier } from "./lib/modales";
+  import { mobile } from "./lib/plateforme";
   import { demarrer, synchro } from "./lib/synchro.svelte";
 
   onMount(() => {
     void initialiser().then(demarrer);
-    const arreter = [garderLeClavier(), suivreEcran()];
+    const arreter = [garderLeClavier(), suivreEcran(), ...(mobile ? [suivreAppuisLongs("aside")] : [])];
     return () => arreter.forEach((a) => a());
   });
 </script>
@@ -53,11 +56,20 @@
         {tr("Vos notes sont de simples fichiers Markdown, rangés dans des espaces. Un espace est un dossier de votre Mac, par exemple un pour le travail et un pour le reste.")}
       </p>
       <div class="boutons">
-        <button class="principal" onclick={() => void creerEspacesParDefaut()}>{tr("Créer les espaces par défaut")}</button>
-        <button onclick={() => (etat.dialogueEspace = true)}>{tr("Choisir un dossier")}</button>
-        <button onclick={() => (etat.dialogueObsidian = true)}>{tr("Importer un coffre Obsidian")}</button>
+        {#if mobile}
+          <button class="principal" onclick={() => (etat.dialogueEspace = true)}>{tr("Récupérer mes notes")}</button>
+          <button onclick={() => void creerEspacesParDefaut()}>{tr("Commencer sans dépôt")}</button>
+        {:else}
+          <button class="principal" onclick={() => void creerEspacesParDefaut()}>{tr("Créer les espaces par défaut")}</button>
+          <button onclick={() => (etat.dialogueEspace = true)}>{tr("Choisir un dossier")}</button>
+          <button onclick={() => (etat.dialogueObsidian = true)}>{tr("Importer un coffre Obsidian")}</button>
+        {/if}
       </div>
-      <p class="precision">{tr("Les espaces par défaut sont pro, perso et autres, rangés dans ~/Carnet.")}</p>
+      {#if mobile}
+        <p class="precision">{tr("Vos notes sont déjà sur un ordinateur ? Récupérez-les avec l'adresse https:// de leur dépôt GitHub et un token.")}</p>
+      {:else}
+        <p class="precision">{tr("Les espaces par défaut sont pro, perso et autres, rangés dans ~/Carnet.")}</p>
+      {/if}
       <p class="precision">
         {tr("Pour découvrir l'application :")}
         <button class="lien" onclick={() => void ouvrirEspaceExemple()}>{tr("ouvrir l'espace d'exemple")}</button>{tr(", un mode d'emploi fait de notes.")}
@@ -85,6 +97,7 @@
 
 {#if etat.menu}<MenuContextuel />{/if}
 {#if etat.dialogueEspace}<DialogueEspace />{/if}
+{#if etat.dialogueCapture}<DialogueCapture />{/if}
 {#if etat.dialogueObsidian}<DialogueObsidian />{/if}
 {#if etat.dialogueTableau}<DialogueTableau />{/if}
 {#if etat.dialogueRenommerEspace}<DialogueRenommerEspace />{/if}

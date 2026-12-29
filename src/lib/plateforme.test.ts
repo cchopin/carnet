@@ -45,6 +45,18 @@ describe("sous Linux", () => {
   });
 });
 
+describe("sur téléphone", () => {
+  it("parle d'appareil et de suppression", () => {
+    expect(s("Ce Mac et vos autres Mac", "mobile")).toBe("Cet appareil et vos autres appareils");
+    expect(s("un dossier de votre Mac, sur un autre Mac", "mobile")).toBe("un dossier de votre appareil, sur un autre appareil");
+    expect(s("Le token est rangé dans le Trousseau de macOS.", "mobile")).toBe("Le token est rangé dans le Trousseau de cet appareil.");
+    expect(s("Mettre à la corbeille", "mobile")).toBe("Supprimer");
+    expect(s("Mettre la note « {0} » à la corbeille ?", "mobile")).toBe("Supprimer définitivement la note « {0} » ?");
+    expect(s("Move the note “{0}” to the trash?", "mobile")).toBe("Permanently delete the note “{0}”?");
+    expect(s("on this Mac and your other Macs", "mobile")).toBe("on this device and your other devices");
+  });
+});
+
 describe("touche principale", () => {
   it("est Cmd sur un Mac et Ctrl sous Windows", () => {
     expect(touchePrincipale({ metaKey: true, ctrlKey: false }, false)).toBe(true);

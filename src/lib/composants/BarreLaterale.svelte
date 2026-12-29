@@ -121,6 +121,12 @@
       <Icone nom="calendrier" taille={14} />
     </button>
   </div>
+  {#if ecran.etroit}
+    <button class="raccourci" onclick={() => (etat.dialogueCapture = true)}>
+      <Icone nom="plus" taille={15} />
+      {tr("Capture rapide")}
+    </button>
+  {/if}
   <button
     class="raccourci"
     class:actif={etat.vue === "actions"}

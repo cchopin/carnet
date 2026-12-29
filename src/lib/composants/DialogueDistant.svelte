@@ -2,6 +2,7 @@
   import { tr } from "../langue";
   import * as api from "../api";
   import { etat } from "../etat.svelte";
+  import { mobile } from "../plateforme";
   import { synchro, synchroniser } from "../synchro.svelte";
 
   const espace = etat.espaces.find((e) => e.id === etat.espaceActif);
@@ -55,7 +56,8 @@
       <input
         type="text"
         bind:value={url}
-        placeholder={tr("git@github.com:compte/notes.git")}
+        placeholder={mobile ? "https://github.com/compte/notes.git" : tr("git@github.com:compte/notes.git")}
+        autocapitalize="off"
         autofocus
         autocomplete="off"
         spellcheck="false"
@@ -69,7 +71,7 @@
       <p>{tr("Le token est rangé dans le Trousseau de macOS. Carnet ne l'écrit dans aucun fichier.")}</p>
     {:else}
       <p>
-        {tr("Une adresse SSH utilise vos clés habituelles, par l'agent SSH. Une adresse https:// permet d'utiliser un token GitHub. Laissez le champ vide pour ne garder les versions que sur ce Mac.")}
+        {#if mobile}{tr("L'adresse commence par https://. Laissez le champ vide pour ne garder les versions que sur cet appareil.")}{:else}{tr("Une adresse SSH utilise vos clés habituelles, par l'agent SSH. Une adresse https:// permet d'utiliser un token GitHub. Laissez le champ vide pour ne garder les versions que sur ce Mac.")}{/if}
       </p>
     {/if}
     {#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}

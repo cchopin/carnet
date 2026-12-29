@@ -2,6 +2,7 @@ import { ecran } from "./ecran.svelte";
 import { listen } from "@tauri-apps/api/event";
 import { ask } from "@tauri-apps/plugin-dialog";
 import { tick, untrack } from "svelte";
+import { mobile } from "./plateforme";
 import * as api from "./api";
 import { arreterPartages } from "./partage-auto";
 import { dossierParent, estDansDossier, partagesOrphelins, remplacerPrefixe, titre } from "./chemins";
@@ -84,6 +85,8 @@ export const etat = $state({
   edition: null as string | null,
   menu: null as Menu | null,
   dialogueEspace: false,
+  /** Capture rapide affichée dans la page, sur téléphone. */
+  dialogueCapture: false,
   dialogueObsidian: false,
   dialogueTableau: false,
   dialogueRenommerEspace: false,
@@ -108,7 +111,7 @@ export const etat = $state({
   mentions: [] as api.Mention[],
   /** Modèles de l'espace affiché, pour la barre latérale et les menus. */
   modeles: [] as api.Modele[],
-  sectionModeles: localStorage.getItem(CLE_MODELES) !== "non",
+  sectionModeles: (localStorage.getItem(CLE_MODELES) ?? (mobile ? "non" : "oui")) !== "non",
   sectionFavoris: localStorage.getItem(CLE_FAVORIS) !== "non",
   modePalette: { genre: "tout" } as ModePalette,
   /** Réunions parmi lesquelles choisir pour la note de réunion. */

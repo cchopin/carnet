@@ -1,9 +1,10 @@
 // Disposition pour téléphone : la liste des notes et la note occupent chacune tout l'écran.
 
-import { appareilMobile } from "./plateforme";
+import { mobile } from "./plateforme";
 
 const ETROIT = "(max-width: 700px)";
-const mobile = typeof navigator !== "undefined" && appareilMobile(navigator.userAgent, navigator.maxTouchPoints);
+/** Hauteur, en pixels, au-delà de laquelle ce qui recouvre la page est un clavier. */
+const CLAVIER = 120;
 
 export const ecran = $state({
   /** Téléphone, ou tablette dans une fenêtre étroite. Jamais sur un ordinateur, même zoomé. */
@@ -24,13 +25,19 @@ export function suivreEcran(): () => void {
   const mesurer = () => {
     ecran.etroit = largeur.matches;
     racine.classList.toggle("etroit", largeur.matches);
-    if (zone) racine.style.setProperty("--hauteur-visible", `${zone.height}px`);
+    if (!zone) return;
+    racine.style.setProperty("--hauteur-visible", `${zone.height}px`);
+    racine.classList.toggle("clavier", window.innerHeight - zone.height > CLAVIER);
+    // iOS fait glisser la page pour montrer le champ : la hauteur est déjà ajustée, elle revient en haut.
+    if (zone.offsetTop > 0) window.scrollTo(0, 0);
   };
   mesurer();
   largeur.addEventListener("change", mesurer);
   zone?.addEventListener("resize", mesurer);
+  zone?.addEventListener("scroll", mesurer);
   return () => {
     largeur.removeEventListener("change", mesurer);
     zone?.removeEventListener("resize", mesurer);
+    zone?.removeEventListener("scroll", mesurer);
   };
 }

@@ -1,4 +1,5 @@
 pub mod actions;
+#[cfg(not(mobile))]
 mod barre_menus;
 pub mod calendrier;
 pub mod chiffrement;
@@ -15,18 +16,26 @@ pub mod fichiers;
 pub mod git;
 #[cfg(feature = "git-integre")]
 pub mod git_integre;
+#[cfg(feature = "git-integre")]
+mod transport_git;
+#[cfg(feature = "git-integre")]
+pub mod git_appareil;
+mod moteur;
 #[cfg(target_os = "linux")]
 pub mod identifiants;
 pub mod journal;
 pub mod langue;
 pub mod lancement;
 pub mod liens;
+// Un téléphone reçoit ses mises à jour de l'App Store ou du Play Store.
+#[cfg_attr(mobile, allow(dead_code))]
 pub mod maj;
 pub mod modeles;
 pub mod obsidian;
 pub mod partage;
 mod pdf;
 pub mod rappel;
+#[cfg(not(mobile))]
 mod menu;
 pub mod recherche;
 pub mod reunions;
@@ -37,7 +46,6 @@ pub mod surveillance;
 use std::sync::Mutex;
 
 use tauri::Manager;
-use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 use commandes::Etat;
 
@@ -54,7 +62,28 @@ fn preparer(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     }
     app.manage(Etat { dossier_config, config: Mutex::new(config), surveillance: Mutex::new(None), verrous: Mutex::default(), index: Default::default() });
     app.state::<Etat>().appliquer_espaces(app);
+    rappel::surveiller(app.clone());
+    #[cfg(not(mobile))]
+    preparer_bureau(app)?;
+    #[cfg(target_os = "ios")]
+    ouvrir_la_page(app)?;
+    Ok(())
+}
 
+/// Ouvre la page sans la barre qu'iOS pose au-dessus du clavier (flèches et coche) : elle
+/// recouvrirait les boutons de mise en forme et prendrait leurs appuis.
+#[cfg(target_os = "ios")]
+fn ouvrir_la_page(app: &tauri::AppHandle) -> tauri::Result<()> {
+    if let Some(fenetre) = app.config().app.windows.first() {
+        tauri::WebviewWindowBuilder::from_config(app, fenetre)?.with_input_accessory_view_builder(|_| None).build()?;
+    }
+    Ok(())
+}
+
+/// Ce qui n'existe que sur ordinateur : raccourci global, ouverture de session, menus.
+#[cfg(not(mobile))]
+fn preparer_bureau(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
+    use tauri_plugin_global_shortcut::GlobalShortcutExt;
     // Raccourci global de la note de réunion, actif même quand Carnet est en arrière-plan.
     let raccourci = app.state::<Etat>().config.lock().unwrap().raccourci_reunion.clone();
     if !raccourci.trim().is_empty() {
@@ -74,7 +103,6 @@ fn preparer(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
         barre_menus::montrer_principale(app);
     }
 
-    rappel::surveiller(app.clone());
     barre_menus::installer(app)?;
     menu::installer(app)?;
     app.on_menu_event(|app, evenement| menu::relayer(app, evenement.id().as_ref()));
@@ -100,20 +128,28 @@ fn annoncer_configuration_ecartee(app: &tauri::AppHandle, ecartee: &std::path::P
         .show(|_| {});
 }
 
+/// Raccourci global de la note de réunion.
+#[cfg(not(mobile))]
+fn raccourci_global() -> tauri::plugin::TauriPlugin<tauri::Wry> {
+    use tauri_plugin_global_shortcut::ShortcutState;
+    tauri_plugin_global_shortcut::Builder::new()
+        .with_handler(|app, _raccourci, evenement| {
+            if evenement.state() == ShortcutState::Pressed {
+                commandes::note_reunion_demandee(app);
+            }
+        })
+        .build()
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let application = tauri::Builder::default();
+    #[cfg(not(mobile))]
+    let application = application.plugin(raccourci_global());
+    application
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
-        .plugin(
-            tauri_plugin_global_shortcut::Builder::new()
-                .with_handler(|app, _raccourci, evenement| {
-                    if evenement.state() == ShortcutState::Pressed {
-                        commandes::note_reunion_demandee(app);
-                    }
-                })
-                .build(),
-        )
         .setup(|app| preparer(app.handle()))
         .invoke_handler(tauri::generate_handler![
             commandes::lire_config,

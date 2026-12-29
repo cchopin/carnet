@@ -1,6 +1,6 @@
 // Ce qui change d'un système à l'autre dans l'interface : nom des touches, vocabulaire.
 
-export type Systeme = "mac" | "windows" | "linux";
+export type Systeme = "mac" | "windows" | "linux" | "mobile";
 
 /** Système reconnu à la signature du navigateur. Ce qui n'est ni Windows ni Linux est un Mac. */
 export function systemeDe(signature: string): Systeme {
@@ -8,15 +8,23 @@ export function systemeDe(signature: string): Systeme {
   return /Linux|X11/.test(signature) ? "linux" : "mac";
 }
 
-export const SYSTEME: Systeme = typeof navigator === "undefined" ? "mac" : systemeDe(navigator.userAgent);
-
 /** Vrai sur un téléphone ou une tablette. Un iPad se présente comme un Mac, mais il est tactile. */
 export function appareilMobile(signature: string, contacts: number): boolean {
   return /iPhone|iPad|iPod|Android/.test(signature) || (/Macintosh/.test(signature) && contacts > 1);
 }
 
+export const SYSTEME: Systeme =
+  typeof navigator === "undefined"
+    ? "mac"
+    : appareilMobile(navigator.userAgent, navigator.maxTouchPoints)
+      ? "mobile"
+      : systemeDe(navigator.userAgent);
+
+/** Vrai dans l'application pour téléphone et tablette. */
+export const mobile = SYSTEME === "mobile";
+
 /** Hors d'un Mac, Ctrl tient le rôle de Cmd et le système dessine sa propre barre de titre. */
-export const horsMac = SYSTEME !== "mac";
+export const horsMac = SYSTEME === "windows" || SYSTEME === "linux";
 
 /** Vrai si la touche principale des raccourcis est enfoncée : Cmd sur un Mac, Ctrl ailleurs. */
 export function touchePrincipale(e: { metaKey: boolean; ctrlKey: boolean }, ctrl = horsMac): boolean {
@@ -52,6 +60,19 @@ const VOCABULAIRE: Record<Exclude<Systeme, "mac">, [RegExp, string][]> = {
     [/Keychain/g, "keyring"],
     [/macOS/g, "Linux"],
     ...HORS_MAC,
+  ],
+  // Un téléphone n'a pas de corbeille : ce qui y irait est supprimé.
+  mobile: [
+    [/^Mettre (.*) à la corbeille/, "Supprimer définitivement $1"],
+    [/^Mettre à la corbeille/, "Supprimer"],
+    [/^Move (.*) to the trash/, "Permanently delete $1"],
+    [/^Move to trash/, "Delete"],
+    [/macOS Keychain/g, "Keychain of this device"],
+    [/Trousseau de macOS/g, "Trousseau de cet appareil"],
+    [/\b([cC])e Mac\b/g, "$1et appareil"],
+    [/\b(votre|vos autres|un autre|aucun autre) Mac\b/g, "$1 appareil"],
+    [/vos autres appareil\b/g, "vos autres appareils"],
+    [/\bMac(s?)\b/g, "device$1"],
   ],
 };
 

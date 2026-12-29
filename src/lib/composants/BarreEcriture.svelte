@@ -21,7 +21,7 @@
 <div class="outils" role="toolbar" aria-label={tr("Mise en forme")}>
   {#each OUTILS as outil (outil.genre)}
     <!-- L'appui ne prend pas le focus : sinon le clavier se refermerait à chaque bouton. -->
-    <button class={outil.genre} aria-label={outil.nom} onpointerdown={(e) => e.preventDefault()} onclick={() => pont.formater(outil.genre)}>
+    <button class={outil.genre} aria-label={outil.nom} onmousedown={(e) => e.preventDefault()} onclick={() => pont.formater(outil.genre)}>
       {#if outil.icone}<Icone nom={outil.icone} taille={20} />{:else}{outil.signe}{/if}
     </button>
   {/each}

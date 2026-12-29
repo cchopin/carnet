@@ -17,6 +17,7 @@
     supprimer,
   } from "../etat.svelte";
   import { zoneDepot, type Depot } from "../depot";
+  import { mobile } from "../plateforme";
   import Icone from "./Icone.svelte";
   import Self from "./NoeudArbre.svelte";
 
@@ -68,7 +69,7 @@
   tabindex="0"
   aria-selected={actif}
   aria-expanded={noeud.dossier ? deplie : undefined}
-  draggable={!enEdition}
+  draggable={!enEdition && !mobile}
   onclick={(e) => {
     e.stopPropagation();
     if (!enEdition) activer();

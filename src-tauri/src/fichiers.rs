@@ -287,10 +287,18 @@ pub fn deplacer(racine: &Path, chemin: &str, destination: &str) -> Resultat<Stri
     deplacer_vers(racine, &source, &dossier.join(nom))
 }
 
-/// Envoie la note ou le dossier dans la corbeille macOS.
+/// Envoie la note ou le dossier dans la corbeille du système. Un téléphone n'en a pas : la
+/// suppression y est définitive, et l'interface le dit avant.
 pub fn supprimer(racine: &Path, chemin: &str) -> Resultat<()> {
     let source = source_existante(racine, chemin)?;
-    trash::delete(&source).map_err(|e| Erreur::message(format!("mise à la corbeille impossible : {e}")))
+    #[cfg(not(mobile))]
+    {
+        trash::delete(&source).map_err(|e| Erreur::message(format!("mise à la corbeille impossible : {e}")))
+    }
+    #[cfg(mobile)]
+    {
+        Ok(if source.is_dir() { fs::remove_dir_all(&source) } else { fs::remove_file(&source) }?)
+    }
 }
 
 const EXTENSIONS_IMAGE: [&str; 5] = ["png", "jpg", "jpeg", "gif", "webp"];

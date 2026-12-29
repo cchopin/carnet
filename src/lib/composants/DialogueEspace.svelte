@@ -3,6 +3,7 @@
   import { open } from "@tauri-apps/plugin-dialog";
   import * as api from "../api";
   import { ajouterEspace, etat, signaler } from "../etat.svelte";
+  import { mobile } from "../plateforme";
   import { synchroniser } from "../synchro.svelte";
 
   let nom = $state("");
@@ -70,6 +71,7 @@
       <!-- svelte-ignore a11y_autofocus -->
       <input type="text" bind:value={nom} placeholder={tr("pro")} autofocus autocomplete="off" spellcheck="false" />
     </label>
+    {#if !mobile}
     <label>
       {tr("Dossier")}
       <span class="dossier">
@@ -84,6 +86,7 @@
       </span>
     </label>
     <p>{tr("Le dossier est créé s'il n'existe pas. Un dossier contenant déjà des notes est repris tel quel.")}</p>
+    {/if}
     {#if dansLeDepot}
       <p>
         {tr("Cet espace est rangé dans le dépôt de vos notes")}{#if base.distant}{" "}(<span class="adresse">{base.distant}</span>){/if} {tr(": il est synchronisé avec les autres espaces et apparaîtra sur vos autres Mac. Aucune adresse à donner.")}
@@ -99,7 +102,8 @@
         <input
           type="text"
           bind:value={distant}
-          placeholder={tr("git@github.com:compte/notes.git")}
+          placeholder={mobile ? "https://github.com/compte/notes.git" : tr("git@github.com:compte/notes.git")}
+          autocapitalize="off"
           autocomplete="off"
           spellcheck="false"
         />
@@ -112,7 +116,7 @@
         <p>{tr("Le token est rangé dans le Trousseau de macOS. Carnet ne l'écrit dans aucun fichier.")}</p>
       {/if}
       <p>
-        {tr("Avec une adresse, le dépôt est cloné si le dossier est vide ; sinon le dossier est relié au dépôt et les notes des deux côtés sont réunies. Sans adresse, les versions restent sur ce Mac.")}
+        {#if mobile}{tr("Avec une adresse, les notes du dépôt sont récupérées sur cet appareil. Sans adresse, elles restent ici seulement.")}{:else}{tr("Avec une adresse, le dépôt est cloné si le dossier est vide ; sinon le dossier est relié au dépôt et les notes des deux côtés sont réunies. Sans adresse, les versions restent sur ce Mac.")}{/if}
       </p>
     {/if}
     <div class="boutons">

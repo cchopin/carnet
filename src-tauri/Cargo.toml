@@ -10,7 +10,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 [features]
 # Absent de l'application de bureau, qui garde le `git` du système.
-git-integre = ["dep:git2", "dep:icu_normalizer"]
+git-integre = ["dep:git2", "dep:icu_normalizer", "dep:ureq", "dep:rustls"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -19,13 +19,11 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2", features = ["protocol-asset", "tray-icon", "image-png"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
-tauri-plugin-global-shortcut = "2"
 tauri-plugin-notification = "2"
 percent-encoding = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
-trash = "5"
 notify = "8"
 regex = "1"
 chrono = "0.4"
@@ -35,8 +33,19 @@ sha1 = "0.11"
 tempfile = "3"
 sys-locale = "0.3.2"
 # Git intégré, pour les systèmes sans programme `git` (iOS, Android) : voir `git_integre.rs`.
-git2 = { version = "0.22", default-features = false, features = ["https", "vendored-libgit2"], optional = true }
+git2 = { version = "0.22", default-features = false, features = ["vendored-libgit2"], optional = true }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "platform-verifier"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "std", "tls12"], optional = true }
 icu_normalizer = { version = "2", optional = true }
+
+# Ce que les téléphones n'ont pas : corbeille, raccourci global.
+[target.'cfg(not(any(target_os = "ios", target_os = "android")))'.dependencies]
+tauri-plugin-global-shortcut = "2"
+trash = "5"
+
+# Le Trousseau de l'iPhone.
+[target.'cfg(target_os = "ios")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["apple-native"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6"

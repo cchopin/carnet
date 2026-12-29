@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mobile } from "../plateforme";
   import { touches, tr } from "../langue";
   import { onMount, tick } from "svelte";
   import * as api from "../api";
@@ -80,7 +81,17 @@
     return { cle: `c:${identifiant}`, genre: "Commande", libelle, raccourci, action: () => commande(identifiant) };
   }
 
-  const commandes = $derived.by((): Ligne[] => {
+  const capturer = () => (mobile ? void (etat.dialogueCapture = true) : void api.ouvrirCapture());
+
+  /** Commandes qui supposent un ordinateur : fichiers enregistrés ailleurs, clavier, fenêtre. */
+  const DU_BUREAU = new Set(
+    ["exporter-html", "exporter-pdf", "exporter-md", "partager", "volet-lateral", "raccourcis", "mise-a-jour", "reglages", "espace-exemple", "obsidian"].map(
+      (nom) => `c:${nom}`,
+    ),
+  );
+  const commandes = $derived(mobile ? toutes().filter((c) => !DU_BUREAU.has(c.cle)) : toutes());
+
+  function toutes(): Ligne[] {
     const ouverte = etat.actif !== null;
     return [
       simple(tr("Nouvelle note"), "nouvelle-note", "Cmd N"),
@@ -96,7 +107,7 @@
       simple(tr("Rechercher dans les notes"), "rechercher", "Cmd Maj F"),
       simple(tr("Actions ouvertes"), "actions-ouvertes", "Cmd Maj A"),
       simple(tr("Tags"), "tags", "Cmd Maj T"),
-      { cle: "c:capture", genre: "Commande", libelle: tr("Capture rapide"), action: () => void api.ouvrirCapture() },
+      { cle: "c:capture", genre: "Commande", libelle: tr("Capture rapide"), action: capturer },
       ...(ouverte
         ? [
             {
@@ -185,7 +196,7 @@
           }),
         ),
     ];
-  });
+  }
 
   const origine = (m: api.Modele) => (!m.fourni ? tr("personnel") : m.personnalise ? tr("fourni, modifié") : tr("fourni"));
 
