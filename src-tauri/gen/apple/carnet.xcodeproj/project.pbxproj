@@ -20,6 +20,7 @@
 		CA8D55F3E805E10E4A73BBCA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 346B73846FD3D155FA62A8CE /* LaunchScreen.storyboard */; };
 		DC325F1448A9650A0766E862 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 1005DB6E4454666BF5C334B4 /* assets */; };
 		F225444DD7A516CD3CFB4C7D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9DBDBC3FD0088781D7EE6A38 /* Assets.xcassets */; };
+		F691932379566E08B1D0BC19 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E1BD0E3ED81958C951B3EF4E /* PrivacyInfo.xcprivacy */; };
 		F6A1541B7D0ECB407A942672 /* libiconv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = DC6E6A7071937C4B985E8840 /* libiconv.tbd */; };
 /* End PBXBuildFile section */
 
@@ -73,6 +74,7 @@
 		D82372186E1DDE27A3C0670A /* systeme.rs */ = {isa = PBXFileReference; path = systeme.rs; sourceTree = "<group>"; };
 		DC6E6A7071937C4B985E8840 /* libiconv.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libiconv.tbd; path = usr/lib/libiconv.tbd; sourceTree = SDKROOT; };
 		E0EE1EB0B7E5132502A04DEC /* langue.rs */ = {isa = PBXFileReference; path = langue.rs; sourceTree = "<group>"; };
+		E1BD0E3ED81958C951B3EF4E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E5F53B9C045AB2E63AA2A81E /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		EA131AA727F0273C02708A2A /* carnet_iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = carnet_iOS.entitlements; sourceTree = "<group>"; };
 		F3DB2E8F83C0EE80B8570323 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
@@ -212,6 +214,7 @@
 				1005DB6E4454666BF5C334B4 /* assets */,
 				9DBDBC3FD0088781D7EE6A38 /* Assets.xcassets */,
 				346B73846FD3D155FA62A8CE /* LaunchScreen.storyboard */,
+				E1BD0E3ED81958C951B3EF4E /* PrivacyInfo.xcprivacy */,
 				FCEE7FFD8B112A766317E9EC /* carnet_iOS */,
 				6BA5B902680DCF0BC70F134E /* Externals */,
 				7FD80D36BE315468E00B85C4 /* Sources */,
@@ -230,14 +233,14 @@
 			path = carnet_iOS;
 			sourceTree = "<group>";
 		};
-		"TEMP_396D3E3E-37B2-4C96-B83A-F76595982A1C" /* arm64 */ = {
+		"TEMP_861676DF-C353-44A1-BCE7-F42B7E0F5527" /* arm64 */ = {
 			isa = PBXGroup;
 			children = (
 			);
 			path = arm64;
 			sourceTree = "<group>";
 		};
-		"TEMP_62C0E4D1-954E-4EDA-8D96-B4D3D9F9200A" /* x86_64 */ = {
+		"TEMP_9EC92598-FE4D-4EC4-BDB0-0008B006CDDE" /* x86_64 */ = {
 			isa = PBXGroup;
 			children = (
 			);
@@ -307,6 +310,7 @@
 			files = (
 				F225444DD7A516CD3CFB4C7D /* Assets.xcassets in Resources */,
 				CA8D55F3E805E10E4A73BBCA /* LaunchScreen.storyboard in Resources */,
+				F691932379566E08B1D0BC19 /* PrivacyInfo.xcprivacy in Resources */,
 				DC325F1448A9650A0766E862 /* assets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
