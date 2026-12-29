@@ -87,7 +87,8 @@
         {#if !ecran.etroit}<FilAriane />{/if}
         <Editeur />
         <Retroliens />
-        {#if !ecran.etroit}<BarreEtat />{:else if etat.actif !== null}<BarreEcriture />{/if}
+        {#if mobile && etat.actif !== null}<BarreEcriture />{/if}
+        {#if !ecran.etroit}<BarreEtat />{/if}
       </div>
       {#if etat.vue === "actions"}<VueActions />{/if}
       {#if etat.vue === "tags"}<VueTags />{/if}

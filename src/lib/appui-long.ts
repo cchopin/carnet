@@ -16,7 +16,7 @@ export function suivreAppuisLongs(zone: string): () => void {
     annuler();
     ouvert = false;
     const cible = e.target as Element;
-    if (e.touches.length !== 1 || !cible.closest(zone)) return;
+    if (e.touches.length !== 1 || !cible.closest(zone) || cible.closest("input")) return;
     const { clientX: x, clientY: y } = e.touches[0];
     depart = { x, y };
     minuterie = setTimeout(() => {

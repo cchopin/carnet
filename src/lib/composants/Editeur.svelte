@@ -14,6 +14,7 @@
   import * as api from "../api";
   import { dossierParent } from "../chemins";
   import { ecran } from "../ecran.svelte";
+  import { mobile } from "../plateforme";
   import { actualiserApercu, apercu } from "../editeur/apercu";
   import { completion } from "../editeur/completion";
   import { titreDe } from "../editeur/liens-internes";
@@ -434,8 +435,8 @@
     // La marge garde l'espace du haut de la page au-dessus de la première ligne.
     vue.dispatch({ effects: defilement ?? EditorView.scrollIntoView(0, { y: "start", yMargin: 200 }) });
     etat.stats = statistiques(vue.state.doc.toString());
-    // Sur un téléphone, le clavier cacherait la moitié d'une note qu'on veut d'abord lire.
-    if (!untrack(() => ecran.etroit)) vue.focus();
+    // Sur un écran tactile, le clavier cacherait la moitié d'une note qu'on veut d'abord lire.
+    if (!mobile) vue.focus();
   });
 </script>
 

@@ -22,6 +22,7 @@ export function suivreEcran(): () => void {
   const racine = document.documentElement;
   const largeur = window.matchMedia(ETROIT);
   const zone = window.visualViewport;
+  racine.classList.add("tactile");
   const mesurer = () => {
     ecran.etroit = largeur.matches;
     racine.classList.toggle("etroit", largeur.matches);

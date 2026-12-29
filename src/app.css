@@ -147,27 +147,29 @@ kbd {
   text-align: center;
 }
 
-/* Téléphone (`ecran.svelte.ts`). Rangées à la taille du doigt ; champs à 16 px au moins, en
-   dessous desquels iOS zoome sur la page à chaque saisie. */
-.etroit {
-  --hauteur-titre: 0px;
+/* `tactile` : téléphone et tablette ; `etroit` : téléphone (`ecran.svelte.ts`). Rangées à la taille
+   du doigt ; champs à 16 px au moins, en dessous desquels iOS zoome sur la page à chaque saisie. */
+.tactile {
   font-size: 16px;
 }
-.etroit body {
+.etroit {
+  --hauteur-titre: 0px;
+}
+.tactile body {
   --bas: env(safe-area-inset-bottom);
   box-sizing: border-box;
   width: 100%;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   background: var(--fond-lateral);
 }
-.etroit input,
-.etroit select {
+.tactile input,
+.tactile select {
   font-size: 16px !important;
 }
-.etroit.clavier body {
+.tactile.clavier body {
   --bas: 0px;
 }
-.etroit body .application {
+.tactile body .application {
   box-sizing: border-box;
   height: calc(var(--hauteur-visible, 100vh) - env(safe-area-inset-top));
   padding-bottom: var(--bas);
@@ -185,30 +187,30 @@ kbd {
   min-height: 44px;
   width: 100%;
 }
-.etroit aside .raccourci,
-.etroit aside .espace,
-.etroit aside .ligne {
+.tactile aside .raccourci,
+.tactile aside .espace,
+.tactile aside .ligne {
   min-height: 44px;
 }
-.etroit aside .section {
+.tactile aside .section {
   min-height: 40px;
 }
-.etroit aside .outil {
+.tactile aside .outil {
   width: 44px;
   height: 44px;
 }
 /* Au doigt, ces boutons de survol prendraient le premier appui. L'appui long ouvre le menu. */
-.etroit aside .ligne .outils,
-.etroit aside .modele .outils {
+.tactile aside .ligne .outils,
+.tactile aside .modele .outils {
   display: none !important;
 }
-.etroit aside {
+.tactile aside {
   -webkit-touch-callout: none;
 }
 .etroit .poignee {
   display: none;
 }
-.etroit .cm-editor {
+.tactile .cm-editor {
   font-size: 17px;
 }
 .etroit .cm-editor .cm-content {
