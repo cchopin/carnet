@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { s, systemeDe, touchePrincipale } from "./plateforme";
+import { appareilMobile, s, systemeDe, touchePrincipale } from "./plateforme";
 
 describe("textes selon le système", () => {
   it("laisse les textes tels quels sur un Mac", () => {
@@ -50,5 +50,17 @@ describe("touche principale", () => {
     expect(touchePrincipale({ metaKey: true, ctrlKey: false }, false)).toBe(true);
     expect(touchePrincipale({ metaKey: false, ctrlKey: true }, false)).toBe(false);
     expect(touchePrincipale({ metaKey: false, ctrlKey: true }, true)).toBe(true);
+  });
+});
+
+describe("appareil mobile", () => {
+  it("reconnaît téléphones et tablettes, jamais un ordinateur", () => {
+    const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15";
+    expect(appareilMobile("Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X)", 5)).toBe(true);
+    expect(appareilMobile("Mozilla/5.0 (Linux; Android 16; Pixel 9)", 5)).toBe(true);
+    // Un iPad se présente comme un Mac.
+    expect(appareilMobile(mac, 5)).toBe(true);
+    expect(appareilMobile(mac, 0)).toBe(false);
+    expect(appareilMobile("Mozilla/5.0 (Windows NT 10.0; Win64; x64)", 10)).toBe(false);
   });
 });

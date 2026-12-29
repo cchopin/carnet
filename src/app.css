@@ -191,6 +191,11 @@ kbd {
   overflow-y: auto;
 }
 
+/* Pas de clavier physique : les raccourcis ne disent rien. */
+.etroit .palette .raccourci {
+  display: none;
+}
+
 /* Export PDF : seule la note préparée dans #impression est imprimée. */
 #impression {
   display: none;
