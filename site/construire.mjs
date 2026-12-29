@@ -11,6 +11,7 @@ import { PAGES, TEXTES } from "./textes.mjs";
 
 const SITE = "https://carnet.tely.info";
 const DEPOT = "https://github.com/cchopin/carnet";
+const ANDROID = `${DEPOT}/releases/tag/android-v0.8.0-beta.1`;
 const ici = dirname(fileURLToPath(import.meta.url));
 const racine = join(ici, "..");
 const sortie = join(ici, "dist");
@@ -177,7 +178,7 @@ function accueilMarkdown(langue) {
   return [
     `# Carnet${fr ? " :" : ":"} ${t.h1}`,
     t.chapeau,
-    `${t.telechargerNote} [${t.telecharger}](${archiveMac(langue)}), [${t.windows}](${DEPOT}/releases/latest), [${t.linux}](${DEPOT}/releases/latest), [${t.code}](${DEPOT}).`,
+    `${t.telechargerNote} [${t.telecharger}](${archiveMac(langue)}), [${t.windows}](${DEPOT}/releases/latest), [${t.linux}](${DEPOT}/releases/latest), [${t.android}](${ANDROID}), [${t.code}](${DEPOT}).`,
     `## ${t.fichiersTitre}`, liste(t.fichiers),
     `## ${t.partageTitre}`, liste(t.partage),
     `## ${t.secretTitre}`, t.secret,
@@ -198,7 +199,7 @@ function accueil(langue) {
 <div class="pitch">
 <h1>${t.h1}</h1>
 <p class="chapeau">${t.chapeau}</p>
-<p class="gestes"><a class="bouton" href="${archiveMac(langue)}">${t.telecharger}</a><span class="second">${t.aussi[0]}<a href="#windows">Windows</a>${t.aussi[1]}<a href="#linux">Linux</a></span></p>
+<p class="gestes"><a class="bouton" href="${archiveMac(langue)}">${t.telecharger}</a><span class="second">${t.aussi[0]}<a href="#windows">Windows</a>, <a href="#linux">Linux</a>${t.aussi[1]}<a href="#android">Android</a>${t.aussi[2]}</span></p>
 <p class="mention">${t.telechargerNote}<br>${publiee(langue)}</p>
 </div>
 <div class="demo">
@@ -260,6 +261,8 @@ ${t.obsidianVue ? image(t.obsidianVue, "(min-width: 900px) 550px, 92vw") : ""}
 <p id="linux">${t.linux}</p>
 <a href="${fichier(`Carnet-${version}-linux-x64.deb`)}">${langue === "fr" ? "Paquet Debian et Ubuntu" : "Debian and Ubuntu package"} (.deb)</a>
 <a href="${fichier(`Carnet-${version}-linux-x64.AppImage`)}">AppImage (.AppImage)</a>
+<p id="android">${t.android}</p>
+<a href="${ANDROID}">${t.androidPage}</a>
 <a href="${DEPOT}/releases">${t.autresFichiers}</a>
 </div>
 </section>
