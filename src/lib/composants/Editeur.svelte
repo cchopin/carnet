@@ -1,7 +1,7 @@
 <script lang="ts">
   import { touches, tr } from "../langue";
   import { ecrireLargeurs, lireLargeurs } from "../tableaux/largeurs";
-  import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
+  import { defaultKeymap, history, historyKeymap, indentWithTab, undo } from "@codemirror/commands";
   import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
   import { yamlFrontmatter } from "@codemirror/lang-yaml";
   import { syntaxTree } from "@codemirror/language";
@@ -13,13 +13,14 @@
   import { onMount, untrack } from "svelte";
   import * as api from "../api";
   import { dossierParent } from "../chemins";
+  import { ecran } from "../ecran.svelte";
   import { actualiserApercu, apercu } from "../editeur/apercu";
   import { completion } from "../editeur/completion";
   import { titreDe } from "../editeur/liens-internes";
   import { imageCollee, nomImage, nomPiece, preparerImage } from "../editeur/images";
   import { langageDuBloc } from "../editeur/langages";
   import { suivreTheme } from "../editeur/mermaid";
-  import { basculerCase, basculerMarque, type Marque } from "../editeur/mise-en-forme";
+  import { basculerCase, basculerMarque, ouvrirLienNote, puceBasculee, titreBascule, transformerLignes, type Marque } from "../editeur/mise-en-forme";
   import { basculerSectionCourante, pliage, toutDeplier, toutReplier } from "../editeur/pliage";
   import { basculerRepliables, repliable } from "../editeur/repliable";
   import { secrets } from "../editeur/secrets";
@@ -374,8 +375,16 @@
       // Les raccourcis de menu valent pour toute l'application : seule la note au premier plan réagit.
       if (!vue || courant === null || !vue.hasFocus || !document.hasFocus()) return;
       if (genre === "case") vue.dispatch(basculerCase(vue.state));
+      else if (genre === "titre") vue.dispatch(transformerLignes(vue.state, titreBascule));
+      else if (genre === "puce") vue.dispatch(transformerLignes(vue.state, puceBasculee));
+      else if (genre === "lien") vue.dispatch(ouvrirLienNote(vue.state));
+      else if (genre === "annuler") undo(vue);
       else if (MARQUES[genre]) vue.dispatch(basculerMarque(vue.state, MARQUES[genre]));
     };
+    pont.joindre = (fichiers) => {
+      if (courant !== null) void insererFichiers(fichiers, courant);
+    };
+    pont.saisir = () => vue?.focus();
     pont.plier = (genre) => {
       if (!vue || courant === null) return;
       if (genre === "tout") {
@@ -425,7 +434,8 @@
     // La marge garde l'espace du haut de la page au-dessus de la première ligne.
     vue.dispatch({ effects: defilement ?? EditorView.scrollIntoView(0, { y: "start", yMargin: 200 }) });
     etat.stats = statistiques(vue.state.doc.toString());
-    vue.focus();
+    // Sur un téléphone, le clavier cacherait la moitié d'une note qu'on veut d'abord lire.
+    if (!untrack(() => ecran.etroit)) vue.focus();
   });
 </script>
 
@@ -437,7 +447,7 @@
     <h2>{tr("Aucune note ouverte")}</h2>
     <p>{tr("Choisissez une note dans la barre latérale ou commencez-en une nouvelle.")}</p>
     <button class="principal" onclick={() => void nouvelleNote()}>{tr("Nouvelle note")}</button>
-    <dl>
+    {#if !ecran.etroit}<dl>
       <dt><kbd>{touches("Cmd")}</kbd> <kbd>K</kbd></dt>
       <dd>{tr("Palette de commandes")}</dd>
       <dt><kbd>{touches("Cmd")}</kbd> <kbd>N</kbd></dt>
@@ -448,7 +458,7 @@
       <dd>{tr("Insérer un tableau")}</dd>
       <dt><kbd>{touches("Cmd")}</kbd> <kbd>W</kbd></dt>
       <dd>{tr("Fermer l'onglet")}</dd>
-    </dl>
+    </dl>{/if}
   </div>
 {/if}
 

@@ -100,8 +100,40 @@ export function caseBasculee(ligne: string): string {
   return ligne.replace(RETRAIT, "$1- [ ] ");
 }
 
+const TITRE = /^(#{1,6})\s+/;
+
+/** Ligne au niveau de titre suivant : texte, titre 1, 2, 3, puis texte de nouveau. */
+export function titreBascule(ligne: string): string {
+  const niveau = TITRE.exec(ligne)?.[1].length ?? 0;
+  const texte = ligne.replace(TITRE, "");
+  return niveau >= 3 ? texte : `${"#".repeat(niveau + 1)} ${texte}`;
+}
+
+/** Ligne qui devient un élément de liste, ou cesse de l'être, case comprise. */
+export function puceBasculee(ligne: string): string {
+  if (PUCE.test(ligne)) return ligne.replace(/^(\s*(?:>\s*)*)(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?/, "$1");
+  return ligne.replace(RETRAIT, "$1- ");
+}
+
+/** Entoure la sélection de `[[ ]]`, curseur au bout : la complétion propose alors les notes. */
+export function ouvrirLienNote(etat: EditorState): TransactionSpec {
+  const { from, to } = etat.selection.main;
+  return {
+    changes: [
+      { from, insert: "[[" },
+      { from: to, insert: "]]" },
+    ],
+    selection: { anchor: to + 2 },
+    scrollIntoView: true,
+    userEvent: "input.type",
+  };
+}
+
 /** Coche, décoche ou crée la case des lignes sélectionnées. */
-export function basculerCase(etat: EditorState): TransactionSpec {
+export const basculerCase = (etat: EditorState): TransactionSpec => transformerLignes(etat, caseBasculee);
+
+/** Applique `transformer` aux lignes sélectionnées. */
+export function transformerLignes(etat: EditorState, transformer: (ligne: string) => string): TransactionSpec {
   const vues = new Set<number>();
   const changes: { from: number; to: number; insert: string }[] = [];
   for (const plage of etat.selection.ranges) {
@@ -110,10 +142,10 @@ export function basculerCase(etat: EditorState): TransactionSpec {
       if (vues.has(numero)) continue;
       vues.add(numero);
       const ligne = etat.doc.line(numero);
-      // Une sélection de plusieurs lignes ne crée pas de case sur les lignes vides.
+      // Une sélection de plusieurs lignes laisse les lignes vides.
       if (ligne.text.trim() === "" && !plage.empty) continue;
       // Seul le début de la ligne change : le curseur et la sélection restent en place.
-      const nouvelle = caseBasculee(ligne.text);
+      const nouvelle = transformer(ligne.text);
       let debut = 0;
       while (debut < ligne.text.length && ligne.text[debut] === nouvelle[debut]) debut++;
       let fin = 0;

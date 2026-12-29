@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ecran } from "../ecran.svelte";
   import { tr } from "../langue";
   import { compterNotes, couleurEspace, iconeEspace, initiale } from "../espaces";
   import { LARGEUR_BARRE } from "../onglets";
@@ -69,9 +70,15 @@
     const cadre = (e.currentTarget as HTMLElement).getBoundingClientRect();
     menuEspaces(cadre.left, cadre.bottom + 4);
   }
+
+  function basculerVue(vue: "actions" | "tags") {
+    // Depuis la liste d'un téléphone, le bouton mène toujours à la vue.
+    etat.vue = etat.vue === vue && !ecran.etroit ? "notes" : vue;
+    ecran.liste = false;
+  }
 </script>
 
-<aside style:width="{etat.largeurBarre}px">
+<aside style:width={ecran.etroit ? "100%" : `${etat.largeurBarre}px`}>
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div
     class="poignee"
@@ -118,7 +125,7 @@
     class="raccourci"
     class:actif={etat.vue === "actions"}
     title={tr("Toutes les cases non cochées (Cmd+Maj+A)")}
-    onclick={() => (etat.vue = etat.vue === "actions" ? "notes" : "actions")}
+    onclick={() => basculerVue("actions")}
   >
     <Icone nom="coche" taille={15} />
     {tr("Actions ouvertes")}
@@ -132,7 +139,7 @@
     class="raccourci"
     class:actif={etat.vue === "tags"}
     title={tr("Notes par tag (Cmd+Maj+T)")}
-    onclick={() => (etat.vue = etat.vue === "tags" ? "notes" : "tags")}
+    onclick={() => basculerVue("tags")}
   >
     <Icone nom="tag" taille={15} />
     {tr("Tags")}

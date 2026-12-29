@@ -10,6 +10,11 @@ export function systemeDe(signature: string): Systeme {
 
 export const SYSTEME: Systeme = typeof navigator === "undefined" ? "mac" : systemeDe(navigator.userAgent);
 
+/** Vrai sur un téléphone ou une tablette. Un iPad se présente comme un Mac, mais il est tactile. */
+export function appareilMobile(signature: string, contacts: number): boolean {
+  return /iPhone|iPad|iPod|Android/.test(signature) || (/Macintosh/.test(signature) && contacts > 1);
+}
+
 /** Hors d'un Mac, Ctrl tient le rôle de Cmd et le système dessine sa propre barre de titre. */
 export const horsMac = SYSTEME !== "mac";
 

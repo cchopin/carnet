@@ -147,6 +147,50 @@ kbd {
   text-align: center;
 }
 
+/* Téléphone (`ecran.svelte.ts`). Rangées à la taille du doigt ; champs à 16 px au moins, en
+   dessous desquels iOS zoome sur la page à chaque saisie. */
+.etroit {
+  --hauteur-titre: 0px;
+  font-size: 16px;
+}
+.etroit body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--fond-lateral);
+}
+.etroit input,
+.etroit select {
+  font-size: 16px !important;
+}
+.etroit aside .raccourci,
+.etroit aside .espace,
+.etroit aside .ligne {
+  min-height: 44px;
+}
+.etroit aside .section {
+  min-height: 40px;
+}
+.etroit aside .outil {
+  width: 44px;
+  height: 44px;
+}
+.etroit .poignee {
+  display: none;
+}
+.etroit .cm-editor {
+  font-size: 17px;
+}
+.etroit .cm-editor .cm-content {
+  padding: 16px 16px 40vh;
+}
+.etroit .voile {
+  padding: 8px;
+}
+.etroit .voile > * {
+  max-width: 100%;
+  max-height: calc(var(--hauteur-visible, 100vh) - 32px);
+  overflow-y: auto;
+}
+
 /* Export PDF : seule la note préparée dans #impression est imprimée. */
 #impression {
   display: none;

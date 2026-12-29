@@ -1,3 +1,4 @@
+import { ecran } from "./ecran.svelte";
 import { listen } from "@tauri-apps/api/event";
 import { ask } from "@tauri-apps/plugin-dialog";
 import { tick, untrack } from "svelte";
@@ -151,6 +152,10 @@ export const pont = {
   chercher: (): void => {},
   /** Applique une mise en forme à la sélection de la note affichée. */
   formater: (_genre: string): void => {},
+  /** Joint des fichiers à la note affichée, au curseur. */
+  joindre: (_fichiers: File[]): void => {},
+  /** Donne le clavier à la note affichée. */
+  saisir: (): void => {},
   /** Replie ou déplie la section du curseur (« section »), toutes (« tout ») ou aucune (« rien »). */
   plier: (_genre: string): void => {},
 };
@@ -468,6 +473,7 @@ async function retirerEspaceActif() {
  */
 export async function ouvrirNote(espace: string, chemin: string, garder = false) {
   etat.vue = "notes";
+  ecran.liste = false;
   const existant = etat.onglets.find((o) => o.espace === espace && o.chemin === chemin);
   if (existant) {
     etat.actif = existant.id;
@@ -1008,7 +1014,9 @@ export async function nouvelleNote(dossier: string = etat.dossierCourant, modele
   deplier(dossier);
   await rafraichirArbre();
   await ouvrirNote(espace, chemin, true);
-  etat.edition = chemin;
+  // Sur un téléphone, la liste est cachée : le nom se donne en haut de la note.
+  if (ecran.etroit) etat.renommage = true;
+  else etat.edition = chemin;
 }
 
 export async function nouveauDossier(dossier: string = etat.dossierCourant) {

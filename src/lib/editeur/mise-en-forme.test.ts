@@ -1,6 +1,6 @@
 import { EditorSelection, EditorState } from "@codemirror/state";
 import { describe, expect, it } from "vitest";
-import { basculerCase, basculerMarque, caseBasculee, type Marque } from "./mise-en-forme";
+import { basculerCase, basculerMarque, caseBasculee, ouvrirLienNote, puceBasculee, titreBascule, type Marque } from "./mise-en-forme";
 
 /** Applique la marque à un texte où `[` et `]` bornent la sélection et `|` place le curseur. */
 function marquer(source: string, marque: Marque): string {
@@ -82,5 +82,22 @@ describe("cases à cocher", () => {
     etat = EditorState.create({ doc: "un mot", selection: EditorSelection.single(3, 6) });
     etat = etat.update(basculerCase(etat)).state;
     expect(etat.sliceDoc(etat.selection.main.from, etat.selection.main.to)).toBe("mot");
+  });
+});
+
+describe("barre d'écriture du téléphone", () => {
+  it("fait tourner le niveau de titre", () => {
+    expect(["Plan", "# Plan", "## Plan", "### Plan", "##### Plan", ""].map(titreBascule)).toEqual(["# Plan", "## Plan", "### Plan", "Plan", "Plan", "# "]);
+  });
+
+  it("pose et retire une puce, case comprise, sans toucher au retrait", () => {
+    expect(["a", "- a", "  * a", "> 1. a", "- [x] a", "> a"].map(puceBasculee)).toEqual(["- a", "a", "  a", "> a", "a", "> - a"]);
+  });
+
+  it("ouvre un lien autour de la sélection, curseur avant la fermeture", () => {
+    const etat = EditorState.create({ doc: "voir Atlas ici", selection: EditorSelection.single(5, 10) });
+    const apres = etat.update(ouvrirLienNote(etat)).state;
+    expect(apres.doc.toString()).toBe("voir [[Atlas]] ici");
+    expect(apres.selection.main.head).toBe(12);
   });
 });

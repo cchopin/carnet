@@ -2,6 +2,13 @@
 // Les textes sont écrits pour macOS ; `plateforme.ts` y remplace le vocabulaire sous Windows.
 
 export const EN: Record<string, string> = {
+  // --- Téléphone ---
+  "Toutes les commandes": "All commands",
+  "Case à cocher": "Checkbox",
+  "Liste": "List",
+  "Lien vers une note": "Link to a note",
+  "Joindre une image ou un fichier": "Attach an image or a file",
+  "Mise en forme": "Formatting",
   // --- Exemples de saisie ---
   "#projet": "#project",
   "- [ ] @personne tâche (AAAA-MM-JJ)": "- [ ] @person task (YYYY-MM-DD)",

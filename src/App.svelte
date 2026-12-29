@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tr } from "./lib/langue";
   import { onMount } from "svelte";
+  import BarreEcriture from "./lib/composants/BarreEcriture.svelte";
   import BarreEtat from "./lib/composants/BarreEtat.svelte";
   import BarreLaterale from "./lib/composants/BarreLaterale.svelte";
   import DialogueCompteRendu from "./lib/composants/DialogueCompteRendu.svelte";
@@ -19,6 +20,7 @@
   import DialogueReunion from "./lib/composants/DialogueReunion.svelte";
   import DialogueSecrets from "./lib/composants/DialogueSecrets.svelte";
   import DialogueTableau from "./lib/composants/DialogueTableau.svelte";
+  import EnTeteMobile from "./lib/composants/EnTeteMobile.svelte";
   import Editeur from "./lib/composants/Editeur.svelte";
   import FilAriane from "./lib/composants/FilAriane.svelte";
   import Icone from "./lib/composants/Icone.svelte";
@@ -29,13 +31,15 @@
   import Retroliens from "./lib/composants/Retroliens.svelte";
   import VueTags from "./lib/composants/VueTags.svelte";
   import VueActions from "./lib/composants/VueActions.svelte";
+  import { ecran, suivreEcran } from "./lib/ecran.svelte";
   import { creerEspacesParDefaut, etat, initialiser, ouvrirEspaceExemple } from "./lib/etat.svelte";
   import { garderLeClavier } from "./lib/modales";
   import { demarrer, synchro } from "./lib/synchro.svelte";
 
   onMount(() => {
     void initialiser().then(demarrer);
-    return garderLeClavier();
+    const arreter = [garderLeClavier(), suivreEcran()];
+    return () => arreter.forEach((a) => a());
   });
 </script>
 
@@ -62,15 +66,16 @@
   </div>
 {:else if etat.pret}
   <div class="application">
-    {#if etat.barreLaterale}<BarreLaterale />{/if}
-    <main>
-      <Onglets />
+    {#if ecran.etroit ? ecran.liste : etat.barreLaterale}<BarreLaterale />{/if}
+    <!-- La note reste montée sous la liste d'un téléphone : l'éditeur garde son état. -->
+    <main class:cache={ecran.etroit && ecran.liste}>
+      {#if ecran.etroit}<EnTeteMobile />{:else}<Onglets />{/if}
       <!-- L'éditeur reste monté sous la vue des actions : il garde l'état des onglets. -->
       <div class="notes" class:cache={etat.vue !== "notes"}>
-        <FilAriane />
+        {#if !ecran.etroit}<FilAriane />{/if}
         <Editeur />
         <Retroliens />
-        <BarreEtat />
+        {#if !ecran.etroit}<BarreEtat />{:else if etat.actif !== null}<BarreEcriture />{/if}
       </div>
       {#if etat.vue === "actions"}<VueActions />{/if}
       {#if etat.vue === "tags"}<VueTags />{/if}
@@ -135,7 +140,7 @@
   }
   .application {
     display: flex;
-    height: 100vh;
+    height: var(--hauteur-visible, 100vh);
   }
   main {
     flex: 1;
@@ -149,6 +154,7 @@
     display: flex;
     flex-direction: column;
   }
+  main.cache,
   .notes.cache {
     display: none;
   }
