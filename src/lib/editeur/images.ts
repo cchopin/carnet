@@ -65,3 +65,8 @@ export async function preparerImage(fichier: File): Promise<{ octets: Uint8Array
   if (!png) throw new Error(tr("format d'image non pris en charge"));
   return { octets: new Uint8Array(await png.arrayBuffer()), extension: "png" };
 }
+
+/** Sépare les liens insérés en début de ligne du texte qui suit : collé à une image, un titre n'en serait plus un. */
+export function separerDeLaSuite(liens: string, avant: string, apres: string): string {
+  return avant.trim() === "" && apres.trim() !== "" ? `${liens}\n\n` : liens;
+}

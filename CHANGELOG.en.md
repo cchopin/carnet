@@ -2,6 +2,13 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## Next version
+
+- iPhone, iPad and Android: the space menu and the palette open the app's privacy policy.
+- Phones: the list of open actions shows the full text of each action, and its filters no longer run off the screen.
+- iPad and tablets: the "Share" button is no longer shown, since sharing by link is for computers only.
+- Images: an image added before a heading or a paragraph no longer sticks to it.
+
 ## 0.8.0-beta.1 (Android) - 2026-12-29
 
 - Android: a first trial version, to download as an APK from [its page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1). Read, write, search, capture an idea and sync with an `https` repository, encrypted spaces included. It has been tried on an emulator, not yet on a real phone.

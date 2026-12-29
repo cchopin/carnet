@@ -237,6 +237,35 @@
   .aide {
     font-size: 12px;
   }
+  /* Écran de téléphone, ou fenêtre étroite : le texte entier, puis l'échéance et la note dessous. */
+  @media (max-width: 700px) {
+    header {
+      flex-wrap: wrap;
+      padding: 12px 16px;
+    }
+    header select {
+      max-width: 100%;
+    }
+    .action {
+      flex-wrap: wrap;
+      row-gap: 4px;
+      padding: 9px 6px;
+    }
+    .texte {
+      flex-basis: calc(100% - 24px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .echeance {
+      margin-left: 24px;
+    }
+    .source {
+      max-width: 100%;
+    }
+    .texte + .source {
+      margin-left: 24px;
+    }
+  }
   code {
     padding: 1px 5px;
     border-radius: 4px;

@@ -20,7 +20,7 @@ San Francisco, CA 94107, United States
 - **IP address**: GitHub, which hosts the site, logs the IP address of visitors for security purposes. The publisher of the site has no access to it. To exercise your rights over this data, see the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - **Downloads and issues**: they take place on GitHub, under its own rules.
 
-The Carnet app sends no data to the publisher. Its network accesses are described in the [guide](../../docs/guide.en.md#data).
+The Carnet app sends no data to the publisher. What it does with your data is described on [its privacy page](privacy.md).
 
 ## License
 

@@ -2,6 +2,13 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
+## Prochaine version
+
+- iPhone, iPad et Android : le menu de l'espace et la palette ouvrent la politique de confidentialité de l'application.
+- Téléphone : la liste des actions ouvertes montre le texte entier de chaque action, et ses filtres ne sortent plus de l'écran.
+- iPad et tablette : le bouton « Partager » n'est plus affiché, le partage par un lien étant réservé aux ordinateurs.
+- Images : une image ajoutée devant un titre ou un paragraphe ne se colle plus à lui.
+
 ## 0.8.0-beta.1 (Android) - 2026-12-29
 
 - Android : une première version d'essai, à télécharger en APK depuis [sa page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1). Lire, écrire, chercher, capturer une idée et synchroniser avec un dépôt en `https`, espaces chiffrés compris. Elle a été essayée sur un émulateur, pas encore sur un vrai téléphone.

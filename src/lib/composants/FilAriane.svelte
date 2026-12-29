@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mobile } from "../plateforme";
   import { tr } from "../langue";
   import { titre } from "../chemins";
   import { couleurEspace } from "../espaces";
@@ -98,17 +99,20 @@
         {tr("Compte rendu par mail")}
       </button>
     {/if}
-    <button
-      class="partage"
-      class:partagee
-      title={partagee
-        ? tr("Cette note est lisible par un lien : le copier, le mettre à jour ou arrêter le partage")
-        : tr("Partager cette note par un lien")}
-      onclick={() => (etat.dialoguePartage = true)}
-    >
-      <Icone nom="lien" taille={12} />
-      {partagee ? tr("Partagée") : tr("Partager")}
-    </button>
+    <!-- Le partage passe par `curl`, qu'un téléphone ou une tablette n'a pas. -->
+    {#if !mobile}
+      <button
+        class="partage"
+        class:partagee
+        title={partagee
+          ? tr("Cette note est lisible par un lien : le copier, le mettre à jour ou arrêter le partage")
+          : tr("Partager cette note par un lien")}
+        onclick={() => (etat.dialoguePartage = true)}
+      >
+        <Icone nom="lien" taille={12} />
+        {partagee ? tr("Partagée") : tr("Partager")}
+      </button>
+    {/if}
   </nav>
 {/if}
 

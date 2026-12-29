@@ -2,6 +2,7 @@ import { ecran } from "./ecran.svelte";
 import { listen } from "@tauri-apps/api/event";
 import { ask } from "@tauri-apps/plugin-dialog";
 import { tick, untrack } from "svelte";
+import { ouvrirConfidentialite } from "./confidentialite";
 import { mobile } from "./plateforme";
 import * as api from "./api";
 import { appelerLeClavier } from "./clavier";
@@ -975,11 +976,13 @@ export function menuEspaces(x: number, y: number) {
       action: () => void changerEspace(espace.id),
     })),
     { libelle: tr("Ajouter un espace..."), action: () => (etat.dialogueEspace = true), separateur: true },
-    { libelle: tr("Importer un coffre Obsidian..."), action: () => (etat.dialogueObsidian = true) },
+    // Un téléphone n'a pas de coffre à importer.
+    ...(mobile ? [] : [{ libelle: tr("Importer un coffre Obsidian..."), action: () => void (etat.dialogueObsidian = true) }]),
     { libelle: tr("Dépôt distant..."), action: () => crochets.menu("depot-distant") },
     { libelle: tr("Chiffrement de l'espace..."), action: () => crochets.menu("chiffrement") },
     { libelle: tr("Nom et icône de l'espace..."), action: () => (etat.dialogueRenommerEspace = true) },
     { libelle: tr("Retirer cet espace de Carnet"), action: () => void retirerEspaceActif() },
+    { libelle: tr("Confidentialité"), action: () => void ouvrirConfidentialite().catch(signaler), separateur: true },
   ]);
 }
 
@@ -1316,5 +1319,6 @@ export async function initialiser() {
   // L'index est construit en arrière-plan au lancement.
   await listen("index-pret", () => void rafraichirNotes());
   void rafraichirNotes();
-  if (etat.verifierVersions) void chercherMiseAJour();
+  // Sur un téléphone, les versions viennent de son magasin d'applications.
+  if (etat.verifierVersions && !mobile) void chercherMiseAJour();
 }

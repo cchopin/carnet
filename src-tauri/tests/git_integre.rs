@@ -394,7 +394,9 @@ fn l_etat_et_l_historique_sont_ceux_de_l_ordinateur() {
         banc.verifier();
 
         let (ici, ailleurs) = (appareil::historique(&tel, "Accueil.md").unwrap(), git::historique(&banc.mac(), "Accueil.md").unwrap());
-        assert_eq!(ici, ailleurs);
+        // À l'heure universelle, Git écrit « Z » et le Git intégré « +00:00 » : le même instant.
+        let en_z = |versions: &[git::Version]| versions.iter().cloned().map(|v| git::Version { date: v.date.replace("+00:00", "Z"), ..v }).collect::<Vec<_>>();
+        assert_eq!(en_z(&ici), en_z(&ailleurs));
         assert_eq!(ici.len(), 2);
         assert_eq!(appareil::contenu_version(&tel, &ici[0].commit, &ici[0].chemin).unwrap(), "# Accueil\n\nneuf\n");
         assert_eq!(appareil::contenu_version(&tel, &ici[1].commit, &ici[1].chemin).unwrap(), "# Accueil\n\nun\n\ndeux\n\ntrois\n");

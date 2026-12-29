@@ -20,7 +20,7 @@ San Francisco, CA 94107, États-Unis
 - **Adresse IP** : GitHub, qui héberge le site, enregistre l'adresse IP des visiteurs pour des raisons de sécurité. L'éditeur du site n'y a pas accès. Pour exercer vos droits sur ces données, voyez la [déclaration de confidentialité de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement).
 - **Téléchargements et tickets** : ils se font sur GitHub, selon ses propres règles.
 
-L'application Carnet n'envoie aucune donnée à l'éditeur. Ses accès au réseau sont décrits dans le [guide](../../docs/guide.md#données).
+L'application Carnet n'envoie aucune donnée à l'éditeur. Ce qu'elle fait de vos données est décrit dans [sa page de confidentialité](confidentialite.md).
 
 ## Licence
 

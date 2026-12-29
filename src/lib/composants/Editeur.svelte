@@ -18,7 +18,7 @@
   import { actualiserApercu, apercu } from "../editeur/apercu";
   import { completion } from "../editeur/completion";
   import { titreDe } from "../editeur/liens-internes";
-  import { imageCollee, nomImage, nomPiece, preparerImage } from "../editeur/images";
+  import { imageCollee, nomImage, nomPiece, preparerImage, separerDeLaSuite } from "../editeur/images";
   import { langageDuBloc } from "../editeur/langages";
   import { suivreTheme } from "../editeur/mermaid";
   import { basculerCase, basculerMarque, ouvrirLienNote, puceBasculee, titreBascule, transformerLignes, type Marque } from "../editeur/mise-en-forme";
@@ -128,17 +128,16 @@
         liens.push(`![](${encoderCible(chemin)})`);
       }
       if (!vue || courant !== id) return;
-      const texte = liens.join("\n\n");
-      if (position === undefined) {
-        vue.dispatch(vue.state.replaceSelection(texte), { scrollIntoView: true });
-      } else {
-        const ou = Math.min(position, vue.state.doc.length);
-        vue.dispatch({
-          changes: { from: ou, insert: texte },
-          selection: { anchor: ou + texte.length },
-          scrollIntoView: true,
-        });
-      }
+      const { doc, selection } = vue.state;
+      const ou = position === undefined ? selection.main : { from: Math.min(position, doc.length), to: Math.min(position, doc.length) };
+      const avant = doc.sliceString(doc.lineAt(ou.from).from, ou.from);
+      const apres = doc.sliceString(ou.to, doc.lineAt(ou.to).to);
+      const texte = separerDeLaSuite(liens.join("\n\n"), avant, apres);
+      vue.dispatch({
+        changes: { from: ou.from, to: ou.to, insert: texte },
+        selection: { anchor: ou.from + texte.length },
+        scrollIntoView: true,
+      });
       vue.focus();
     } catch (e) {
       signaler(e);

@@ -11,6 +11,7 @@ export const EN: Record<string, string> = {
   "Cet espace n'est pas chiffré. Le chiffrement s'active depuis Carnet sur un ordinateur ; cet appareil saura ensuite lire l'espace avec sa clé.": "This space is not encrypted. Encryption is turned on from Carnet on a computer; this device can then read the space with its key.",
   "Note modifiée des deux côtés : la version de cet appareil est dans « {0} »": "Note changed on both sides: this device's version is in “{0}”",
   "Toutes les commandes": "All commands",
+  Confidentialité: "Privacy",
   "Case à cocher": "Checkbox",
   "Liste": "List",
   "Lien vers une note": "Link to a note",

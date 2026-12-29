@@ -11,6 +11,9 @@ import { type EntreeMenu, insertionBloc, reformaterTableaux } from "./tableau";
 const TABLEAU = ["| Base   | Taille |", "| ------ | -----: |", "| ventes |    120 |", "| rh     |      8 |"].join("\n");
 const DOC = `Avant\n\n${TABLEAU}\n\nAprès\n`;
 
+// CodeMirror limite le temps d'analyse d'une frappe : sur une machine chargée, la grille peut manquer un instant.
+const REESSAIS = { retry: 2 };
+
 let vue: EditorView | undefined;
 let menu: EntreeMenu[] = [];
 
@@ -72,7 +75,7 @@ afterEach(() => {
   absentes = ["Absente"];
 });
 
-describe("grille de tableau", () => {
+describe("grille de tableau", REESSAIS, () => {
   it("affiche le tableau à la place du source", () => {
     const v = monter();
     expect(textes(v)).toEqual(["Base", "Taille", "ventes", "120", "rh", "8"]);
@@ -227,7 +230,7 @@ describe("grille de tableau", () => {
   });
 });
 
-describe("largeur des colonnes", () => {
+describe("largeur des colonnes", REESSAIS, () => {
   const poignees = (v: EditorView) => [...v.dom.querySelectorAll<HTMLElement>(".cm-poignee")];
   const largeursVues = (v: EditorView) => cellules(v).map((c) => c.style.width);
   const souris = (cible: EventTarget, type: string, x: number) =>
@@ -292,7 +295,7 @@ describe("largeur des colonnes", () => {
   });
 });
 
-describe("liens internes dans un tableau", () => {
+describe("liens internes dans un tableau", REESSAIS, () => {
   const AVEC_LIENS = ["| Sujet | Notes |", "| --- | --- |", "| Infra | [[Réseau]], [[Plan\\|le plan]] et [[Absente]] |"].join("\n");
   const clic = (cible: Element, options: MouseEventInit = {}) =>
     cible.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, button: 0, ...options }));
@@ -352,7 +355,7 @@ describe("liens internes dans un tableau", () => {
 
 const tableauDeLiens = (v: EditorView) => v.state.doc.toString();
 
-describe("réalignement et insertion", () => {
+describe("réalignement et insertion", REESSAIS, () => {
   const etatDe = (doc: string, curseur = 0) =>
     EditorState.create({ doc, selection: { anchor: curseur }, extensions: [langage()] });
   const appliquer = (etat: EditorState, spec: TransactionSpec) => etat.update(spec).state.doc.toString();

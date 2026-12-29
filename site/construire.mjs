@@ -129,6 +129,7 @@ ${corps}
 <a href="${DEPOT}">${t.code}</a>
 <a href="${DEPOT}/blob/main/LICENSE">${p.licence}</a>
 <a href="${pageDe(langue, "legal").url}">${p.legal}</a>
+<a href="${pageDe(langue, "confidentialite").url}">${p.confidentialite}</a>
 <a href="${DEPOT}/issues">${p.contact}</a>
 </nav>
 <p>${p.traceur}</p>

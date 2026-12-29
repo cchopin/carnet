@@ -3,6 +3,7 @@
   import { touches, tr } from "../langue";
   import { onMount, tick } from "svelte";
   import * as api from "../api";
+  import { ouvrirConfidentialite } from "../confidentialite";
   import { dossierParent, nomDeBase, titre } from "../chemins";
   import {
     associerModele,
@@ -186,6 +187,7 @@
         libelle: tr("Importer un coffre Obsidian..."),
         action: () => void (etat.dialogueObsidian = true),
       },
+      { cle: "c:confidentialite", genre: "Commande", libelle: tr("Confidentialité"), action: () => void ouvrirConfidentialite().catch(signaler) },
       ...etat.espaces
         .filter((e) => e.id !== etat.espaceActif)
         .map(
