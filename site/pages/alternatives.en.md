@@ -28,19 +28,18 @@ To read or write notes from a script, a shortcut or an AI assistant:
 
 ## Which one to choose
 
-- **Obsidian**, if you want your notes on your phone or plugins for almost everything. It is the closest to Carnet, which can [import a copy of your vault](../../docs/guide.en.md#importing-an-obsidian-vault).
+- **Obsidian**, if you want a well-tried phone app or plugins for almost everything. It is the closest to Carnet, which can [import a copy of your vault](../../docs/guide.en.md#importing-an-obsidian-vault).
 - **Notion**, if you work with others or with databases. The free plan limits the number of blocks and keeps 7 days of history.
 - **Capacities**, if you would rather connect people, books and projects than sort folders. The free plan includes sync; AI and history are in the Pro plan, at $9.99 per month (billed yearly).
 - **Logseq**, if you write in bullets and linked blocks. Make backups with version 2: the project warns that data loss is possible.
-- **Joplin**, if you want open source software that also runs on Linux and phones.
+- **Joplin**, if you want open source software with well-tried phone apps.
 - **Carnet**, if you want Markdown files at home, with Git, encryption of the repository, password detection and a command line for your scripts, ready to use.
 
 ## What Carnet does not do
 
 - phone apps still being tested (Android as an APK, iPhone and iPad not available yet), and no web version;
 - no plugins, and no real-time writing with others;
-- a young project, with Windows and Linux versions newer than the Mac one;
-- on a Mac, a first launch you have to allow by hand.
+- a young project, with Windows and Linux versions less proven than the Mac one.
 
 ## Sources
 

@@ -89,7 +89,7 @@
     {/if}
     {#if dansLeDepot}
       <p>
-        {tr("Cet espace est rangé dans le dépôt de vos notes")}{#if base.distant}{" "}(<span class="adresse">{base.distant}</span>){/if} {tr(": il est synchronisé avec les autres espaces et apparaîtra sur vos autres Mac. Aucune adresse à donner.")}
+        {tr("Cet espace est rangé dans le dépôt de vos notes")}{#if base.distant}{" "}(<span class="adresse">{base.distant}</span>){/if} {tr(": il est synchronisé avec les autres espaces et apparaîtra sur vos autres appareils. Aucune adresse à donner.")}
       </p>
     {:else}
       {#if base.partage && chemin.trim() !== ""}

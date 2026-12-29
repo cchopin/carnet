@@ -125,7 +125,7 @@
     {:else if info?.etat === "actif"}
       {#if nouvelle}
         <p class="succes" role="status">
-          {tr("Chiffrement activé. Sauvegardez la clé maintenant : sans elle, la copie de vos notes sur le dépôt distant est illisible, et aucun autre Mac ne pourra ouvrir cet espace.")}
+          {tr("Chiffrement activé. Sauvegardez la clé maintenant : sans elle, la copie de vos notes sur le dépôt distant est illisible, et aucun autre appareil ne pourra ouvrir cet espace.")}
         </p>
       {:else}
         <p>
@@ -148,7 +148,7 @@
         {#if !mobile}<button type="button" onclick={enregistrer} disabled={enCours}>{tr("Enregistrer dans un fichier...")}</button>{/if}
       </div>
       <p>
-        {tr("Pour ouvrir cet espace sur un autre Mac, ajoutez-le dans Carnet à partir de son dépôt distant, puis donnez cette clé quand Carnet la demande.")}
+        {tr("Pour ouvrir cet espace sur un autre appareil, ajoutez-le dans Carnet à partir de son dépôt distant, puis donnez cette clé quand Carnet la demande.")}
       </p>
     {:else if info?.etat === "verrouille"}
       <p>

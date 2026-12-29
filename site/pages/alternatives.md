@@ -28,19 +28,18 @@ Pour lire ou écrire des notes depuis un script, un raccourci ou un assistant IA
 
 ## Lequel choisir
 
-- **Obsidian**, si vous voulez vos notes sur votre téléphone ou des extensions pour presque tout. C'est le plus proche de Carnet, qui peut [importer une copie de votre coffre](../../docs/guide.md#importer-un-coffre-obsidian).
+- **Obsidian**, si vous voulez une application pour téléphone déjà bien rodée ou des extensions pour presque tout. C'est le plus proche de Carnet, qui peut [importer une copie de votre coffre](../../docs/guide.md#importer-un-coffre-obsidian).
 - **Notion**, si vous travaillez à plusieurs ou avec des bases de données. L'offre gratuite limite le nombre de blocs et garde 7 jours d'historique.
 - **Capacities**, si vous préférez relier des personnes, des livres et des projets plutôt que ranger des dossiers. L'offre gratuite comprend la synchronisation ; l'IA et l'historique sont dans l'offre Pro, à 9,99 $ par mois (facturé à l'année).
 - **Logseq**, si vous écrivez par puces et par blocs reliés. Faites des sauvegardes avec la version 2 : le projet prévient que des pertes de données sont possibles.
-- **Joplin**, si vous voulez un logiciel libre qui marche aussi sous Linux et sur téléphone.
-- **Carnet**, si vous voulez des fichiers Markdown chez vous, avec Git, le chiffrement du dépôt la détection de mots de passe et une ligne de commande pour vos scripts, prêts à l'emploi.
+- **Joplin**, si vous voulez un logiciel libre avec des applications pour téléphone déjà bien rodées.
+- **Carnet**, si vous voulez des fichiers Markdown chez vous, avec Git, le chiffrement du dépôt, la détection de mots de passe et une ligne de commande pour vos scripts, prêts à l'emploi.
 
 ## Ce que Carnet ne fait pas
 
 - des applications pour téléphone encore à l'essai (Android en APK, iPhone et iPad pas encore disponibles), et pas de version web ;
 - pas d'extensions, ni d'écriture à plusieurs en temps réel ;
-- un projet jeune, avec des versions Windows et Linux plus récentes que celle du Mac ;
-- sur Mac, un premier lancement à autoriser à la main.
+- un projet jeune, avec des versions Windows et Linux moins éprouvées que celle du Mac.
 
 ## Sources
 

@@ -4,7 +4,7 @@
 
 **Vos notes en Markdown, sur votre ordinateur, synchronisées par Git. Rien d'autre entre vous et vos fichiers.**
 
-Carnet est une application macOS de prise de notes pensée pour les métiers techniques : administration de bases de données, exploitation, sécurité. Tout ce dont on a besoin au quotidien est intégré d'office, sans extension à installer ni compte à créer.
+Carnet est une application de prise de notes pour Mac, Windows et Linux, avec une version d'essai pour Android et une version iPhone et iPad en préparation. Elle est pensée pour les métiers techniques : administration de bases de données, exploitation, sécurité. Tout ce dont on a besoin au quotidien est intégré d'office, sans extension à installer ni compte à créer.
 
 ![Carnet : une note de projet avec un tableau et un diagramme, la barre latérale et ses dossiers](docs/captures/projet.png)
 
@@ -13,9 +13,9 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 ## Pourquoi Carnet
 
 - **Vos notes vous appartiennent.** Ce sont de simples fichiers `.md` dans des dossiers. Ils restent lisibles avec n'importe quel éditeur, aujourd'hui comme dans dix ans.
-- **Git fait la synchronisation.** Chaque espace est un dépôt : historique complet, retour en arrière, plusieurs Mac, sans service tiers.
+- **Git fait la synchronisation.** Chaque espace est un dépôt : historique complet, retour en arrière, plusieurs appareils, sans service tiers.
 - **Rien ne sort sans vous.** Aucune télémétrie, aucun serveur. Les seuls accès réseau sont celui de Git vers le dépôt que vous avez choisi, celui de GitHub quand vous décidez de partager une note par un lien, et la recherche d'une nouvelle version sur GitHub au lancement, qui se désactive dans les réglages.
-- **Tout au clavier.** Une palette de commandes, des raccourcis pour chaque geste, et l'aide qui les rappelle.
+- **Tout au clavier.** (Les raccourcis de cette page sont ceux du Mac : sous Windows et Linux, Ctrl remplace Cmd.) Une palette de commandes, des raccourcis pour chaque geste, et l'aide qui les rappelle.
 - **En français ou en anglais.** Interface, menus, modèles et espace d'exemple suivent la langue du système, et un menu permet d'en changer à tout moment.
 
 ## Ce que vous pouvez faire
@@ -50,7 +50,7 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 ### Suivre ce qui est à faire
 
 - **Actions ouvertes** : toutes les cases non cochées d'un espace, ou de tous, dans une seule vue, triées par échéance, filtrables par personne, les retards en évidence.
-- **Rappel du matin** : une notification de macOS pour les actions du jour et celles en retard.
+- **Rappel du matin** : une notification du système pour les actions du jour et celles en retard.
 - **Notes de réunion** : un raccourci global, depuis n'importe quelle application, crée la note de la réunion en cours à partir du Calendrier, avec ses participants.
 - **Compte rendu par mail** préparé à partir de la note.
 - **Journal quotidien** (Cmd+J), avec un calendrier pour ouvrir ou créer la note d'une autre date, et **capture rapide** depuis la barre de menus, pour noter une idée sans ouvrir la fenêtre.
@@ -60,10 +60,10 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 
 ### Synchroniser en confiance
 
-- **Synchronisation automatique** après quelques minutes sans frappe et à la fermeture, ou à la demande. L'authentification passe par votre clé SSH ou par un token rangé dans le Trousseau de macOS, jamais en clair.
+- **Synchronisation automatique** après quelques minutes sans frappe et à la fermeture, ou à la demande. L'authentification passe par votre clé SSH ou par un token rangé dans le coffre du système, jamais en clair.
 - **Conflits résolus dans l'application**, version par version, sans ligne de commande.
 - **Détection de secrets** : un mot de passe, un token ou une chaîne de connexion dans une note est surligné pendant la frappe, et l'envoi est bloqué tant que vous n'avez pas tranché.
-- **Chiffrement par espace** avec [age](https://age-encryption.org) : les notes restent en clair sur votre ordinateur, mais partent chiffrées dans le dépôt. La clé vit dans le Trousseau.
+- **Chiffrement par espace** avec [age](https://age-encryption.org) : les notes restent en clair sur votre ordinateur, mais partent chiffrées dans le dépôt. La clé vit dans le coffre du système : Trousseau sur Mac, Gestionnaire d'identification sous Windows, trousseau du bureau sous Linux, Keystore sous Android.
 - **Historique d'une note** : comparer deux versions côte à côte et en restaurer une, sans rien perdre.
 
 ### Partager
@@ -108,6 +108,8 @@ Ce qui est converti et ce qui ne l'est pas est détaillé dans le [guide](docs/g
 
 ## Installer
 
+### Mac
+
 Il faut un Mac Apple Silicon sous macOS 12 ou plus récent.
 
 1. Téléchargez l'archive de la [dernière version](https://github.com/cchopin/carnet/releases/latest) : `Carnet-<version>-macos-arm64.zip`.
@@ -148,17 +150,17 @@ Les nouvelles versions s'installent à la main, par-dessus la précédente. Le d
 
 ## Compiler soi-même
 
-Il faut Rust, Node.js 20 ou plus récent et les outils en ligne de commande Xcode.
+Il faut Rust, Node.js 20 ou plus récent et, sur Mac, les outils en ligne de commande Xcode. Ce qu'il faut sous Windows, Linux et Android est dans le [guide](docs/guide.md#carnet-sous-windows).
 
 ```sh
 npm install
 npm run tauri dev      # lancer en développement
-npm run tauri build    # produire Carnet.app
+npm run tauri build    # produire l'application
 ```
 
 ## Aller plus loin
 
-- [Synchroniser sur plusieurs Mac](docs/synchronisation.md) : la mise en place pas à pas, du premier Mac au second.
+- [Synchroniser sur plusieurs appareils](docs/synchronisation.md) : la mise en place pas à pas, sur ordinateur et sur téléphone.
 - [Guide complet](docs/guide.md) : mode d'emploi de chaque fonction, raccourcis, emplacement des données, tests.
 - [Ligne de commande](docs/cli.fr.md) : la référence de l'API pour les scripts.
 - [Journal des modifications](CHANGELOG.md).

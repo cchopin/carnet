@@ -275,8 +275,8 @@ export const EN: Record<string, string> = {
   "Le dossier est créé s'il n'existe pas. Un dossier contenant déjà des notes est repris tel quel.":
     "The folder is created if it does not exist. A folder that already holds notes is used as it is.",
   "Cet espace est rangé dans le dépôt de vos notes": "This space is kept in your notes repository",
-  ": il est synchronisé avec les autres espaces et apparaîtra sur vos autres Mac. Aucune adresse à donner.":
-    ": it is synced with the other spaces and will appear on your other Macs. No address to give.",
+  ": il est synchronisé avec les autres espaces et apparaîtra sur vos autres appareils. Aucune adresse à donner.":
+    ": it is synced with the other spaces and will appear on your other devices. No address to give.",
   "Ce dossier est hors du dépôt de vos notes ({0}) : l'espace restera sur ce Mac, sauf si vous lui donnez son propre dépôt distant.":
     "This folder is outside your notes repository ({0}): the space will stay on this Mac, unless you give it its own remote repository.",
   "Dépôt distant (facultatif)": "Remote repository (optional)",
@@ -320,8 +320,8 @@ export const EN: Record<string, string> = {
     "Notes of this space have already been sent unencrypted. Their earlier versions will remain readable in the history of the remote repository: only future versions will be encrypted. For a fully encrypted history, start again from an empty remote repository.",
   "J'ai compris que les versions déjà envoyées restent lisibles":
     "I understand that the versions already sent remain readable",
-  "Chiffrement activé. Sauvegardez la clé maintenant : sans elle, la copie de vos notes sur le dépôt distant est illisible, et aucun autre Mac ne pourra ouvrir cet espace.":
-    "Encryption is on. Back up the key now: without it, the copy of your notes on the remote repository cannot be read, and no other Mac will be able to open this space.",
+  "Chiffrement activé. Sauvegardez la clé maintenant : sans elle, la copie de vos notes sur le dépôt distant est illisible, et aucun autre appareil ne pourra ouvrir cet espace.":
+    "Encryption is on. Back up the key now: without it, the copy of your notes on the remote repository cannot be read, and no other device will be able to open this space.",
   "Cet espace est chiffré : son contenu est illisible sur le dépôt distant. La clé est dans le Trousseau de ce Mac.":
     "This space is encrypted: its content cannot be read on the remote repository. The key is in the Keychain of this Mac.",
   "Clé publique (visible sur le dépôt distant)": "Public key (visible on the remote repository)",
@@ -330,8 +330,8 @@ export const EN: Record<string, string> = {
   "Masquer la clé": "Hide the key",
   "Copier la clé": "Copy the key",
   "Enregistrer dans un fichier...": "Save to a file...",
-  "Pour ouvrir cet espace sur un autre Mac, ajoutez-le dans Carnet à partir de son dépôt distant, puis donnez cette clé quand Carnet la demande.":
-    "To open this space on another Mac, add it in Carnet from its remote repository, then give this key when Carnet asks for it.",
+  "Pour ouvrir cet espace sur un autre appareil, ajoutez-le dans Carnet à partir de son dépôt distant, puis donnez cette clé quand Carnet la demande.":
+    "To open this space on another device, add it in Carnet from its remote repository, then give this key when Carnet asks for it.",
   "Cet espace est chiffré et sa clé n'est pas dans le Trousseau de ce Mac. Tant qu'elle manque, les notes sont illisibles et rien n'est synchronisé.":
     "This space is encrypted and its key is not in the Keychain of this Mac. As long as it is missing, the notes cannot be read and nothing is synced.",
   "Clé de l'espace": "Space key",

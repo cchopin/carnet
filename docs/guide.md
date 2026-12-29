@@ -4,6 +4,8 @@
 
 Mode d'emploi complet, suivi de notes pour qui veut compiler ou modifier l'application. La présentation générale est dans le [README](../README.md).
 
+Les raccourcis sont donnés pour un Mac. Sous Windows et Linux, Ctrl remplace Cmd et Alt remplace Option. Ce qui change d'un système à l'autre est réuni à la fin : [Windows](#carnet-sous-windows), [Linux](#carnet-sous-linux), [Android](#carnet-sous-android).
+
 ## Utilisation
 
 Un **espace** est un dossier de notes (par exemple `~/Carnet/pro`). Au premier lancement, Carnet propose de créer les espaces `pro`, `perso` et `autres` dans `~/Carnet`, ou de choisir un dossier existant.
@@ -12,7 +14,7 @@ Un **espace** est un dossier de notes (par exemple `~/Carnet/pro`). Au premier l
 - Le fil d'Ariane au-dessus de la note rappelle son emplacement ; la barre du bas indique le nombre de mots et l'état de l'enregistrement.
 - Clic sur une note pour l'ouvrir dans un onglet, clic sur un dossier pour le déplier. Au survol d'une ligne, un crayon la renomme et une corbeille la supprime (avec confirmation).
 - L'arborescence montre les dossiers, puis les notes par ordre alphabétique. Une note nommée « Accueil » passe avant les autres notes de son dossier.
-- Pour ranger à votre façon, glissez une note ou un dossier entre deux autres : un trait montre où l'élément se posera. Déposé au milieu d'un dossier, il y entre. L'ordre choisi est écrit dans `.carnet/reglages.json` : il suit l'espace sur vos autres Mac. Une note créée ensuite se place après les éléments rangés. Clic droit sur un dossier, ou sur le fond de la barre pour la racine, puis « Ranger par ordre alphabétique » rend l'ordre habituel.
+- Pour ranger à votre façon, glissez une note ou un dossier entre deux autres : un trait montre où l'élément se posera. Déposé au milieu d'un dossier, il y entre. L'ordre choisi est écrit dans `.carnet/reglages.json` : il suit l'espace sur vos autres appareils. Une note créée ensuite se place après les éléments rangés. Clic droit sur un dossier, ou sur le fond de la barre pour la racine, puis « Ranger par ordre alphabétique » rend l'ordre habituel.
 - Clic droit dans l'arborescence : nouvelle note, nouveau dossier, renommer, mettre à la corbeille.
 - Glisser-déposer une note ou un dossier pour le déplacer, y compris vers la racine.
 - Les notes sont enregistrées automatiquement après une courte pause de frappe, au changement d'onglet et à la fermeture.
@@ -47,7 +49,7 @@ Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, 
 - **Cases à cocher** : `- [ ] tâche` affiche une case cliquable.
 - **Liens** : un clic ouvre le lien (navigateur pour `http`, `https` et `mailto`, nouvel onglet pour une note `.md` de l'espace). Sur la ligne en cours d'édition, le clic place le curseur et Cmd+clic ouvre le lien.
 - **Blocs de code** : coloration pour SQL (T-SQL par défaut, `postgres`, `mysql`, `plsql`), PowerShell, Bash, Python, JSON, YAML, TOML, Dockerfile et diff. Le bouton « Copier » apparaît au survol de la première ligne du bloc.
-- **Images** : glisser une image depuis le Finder la copie dans `assets/` sous son nom d'origine et insère le lien à l'endroit du dépôt. Coller une capture d'écran l'enregistre dans le dossier `assets/` voisin de la note, sous un nom horodaté (`capture-AAAAMMJJ-HHMMSS.png`), et insère le lien. Seules les images locales de l'espace sont affichées ; une image distante reste sous forme de lien.
+- **Images** : glisser une image depuis un dossier la copie dans `assets/` sous son nom d'origine et insère le lien à l'endroit du dépôt. Coller une capture d'écran l'enregistre dans le dossier `assets/` voisin de la note, sous un nom horodaté (`capture-AAAAMMJJ-HHMMSS.png`), et insère le lien. Seules les images locales de l'espace sont affichées ; une image distante reste sous forme de lien.
 - **Pièces jointes** : glisser tout autre fichier (script SQL, PDF, archive, 50 Mo au plus) le copie aussi dans `assets/` et insère un lien `[nom](assets/nom)`. Un clic l'ouvre dans son application habituelle ; un fichier que macOS exécuterait (script, application, fichier exécutable) est seulement montré dans le Finder.
 - **Coller un lien** : coller une adresse `https://...` ou `mailto:...` sur un texte sélectionné en fait un lien Markdown.
 - **Front matter** : l'en-tête YAML entre `---` est reconnu et affiché en retrait.
@@ -70,7 +72,7 @@ Un tableau Markdown s'affiche comme une grille éditable. Chaque modification r�
 - **Tri** : la flèche qui apparaît au survol d'un en-tête trie la colonne, puis inverse le tri. Les nombres sont triés comme des nombres, les cellules vides restent en bas.
 - **Coller** : un tableau copié depuis Excel, Outlook, Teams ou une page web devient un tableau Markdown. La première ligne sert d'en-tête. Dans un bloc de code, le texte est collé tel quel.
 - **Insérer** : menu Insertion > Tableau (Cmd+Option+T), ou clic droit dans le texte de la note puis « Tableau... », avec le nombre de lignes et de colonnes.
-- **Largeur des colonnes** : glisser le bord droit d'un en-tête ; un double-clic sur ce bord rend à la colonne sa largeur naturelle. Les largeurs sont gardées sur ce Mac, par note et par tableau (reconnu à ses en-têtes) : elles ne sont pas écrites dans le Markdown et ne suivent donc pas la note sur un autre Mac.
+- **Largeur des colonnes** : glisser le bord droit d'un en-tête ; un double-clic sur ce bord rend à la colonne sa largeur naturelle. Les largeurs sont gardées sur cet ordinateur, par note et par tableau (reconnu à ses en-têtes) : elles ne sont pas écrites dans le Markdown et ne suivent donc pas la note sur un autre appareil.
 - Un tableau écrit à la main ou venu d'un autre éditeur est réaligné à l'enregistrement.
 
 Dans une cellule, les liens `[[note]]`, le code entre accents graves, le gras, l'italique et le barré sont mis en forme ; les signes Markdown réapparaissent dans la cellule où l'on écrit.
@@ -85,7 +87,7 @@ Un bloc ```` ```mermaid ```` est remplacé par son diagramme.
 - **Erreurs** : une syntaxe invalide affiche un message avec le numéro de ligne. Le dernier diagramme valide reste visible, estompé, et le reste de la note n'est pas affecté.
 - **Export** : les boutons « SVG » et « PNG » enregistrent le diagramme à l'emplacement de votre choix. Le PNG est en double résolution, sur le fond du thème en cours.
 - **Modèles** : menu Insertion > Diagramme (organigramme, séquence, Gantt, entités et relations, états).
-- Les diagrammes suivent le thème clair ou sombre de macOS.
+- Les diagrammes suivent le thème clair ou sombre du système.
 
 Les libellés sont rendus en texte SVG simple, pour que les exports s'ouvrent partout ; le HTML dans les libellés n'est pas pris en charge.
 
@@ -99,16 +101,18 @@ Chaque espace est un dépôt Git local, avec ou sans dépôt distant. Carnet uti
 
 - **Automatique** : au lancement, chaque espace récupère le dépôt distant (rebase). Après 5 minutes sans modification, et à la fermeture, les changements sont enregistrés dans un commit `notes: mise à jour du AAAA-MM-JJ HH:MM` puis envoyés. Le délai se règle dans les réglages (Cmd+,).
 - **À la demande** : menu Fichier > Synchroniser maintenant (Cmd+Maj+S), ou un clic sur l'indicateur.
-- **Indicateur**, en haut à droite : à jour, modifications locales, synchronisation en cours, erreur, conflit, envoi bloqué par un secret, ou « Enregistré sur ce Mac » quand l'espace n'a pas de dépôt distant. Le survol donne le détail, le clic droit les autres actions.
+- **Indicateur**, en haut à droite : à jour, modifications locales, synchronisation en cours, erreur, conflit, envoi bloqué par un secret, ou « Enregistré sur ce Mac » (« ce PC », « cet appareil ») quand l'espace n'a pas de dépôt distant. Le survol donne le détail, le clic droit les autres actions.
 - **Dépôt distant** : menu Fichier > Dépôt distant, ou champ « Dépôt distant » de l'assistant d'ajout d'espace. Avec une adresse, l'assistant clone le dépôt si le dossier est vide ; sinon il relie le dossier existant au dépôt et réunit les notes des deux côtés.
-- **Authentification** : une adresse SSH (`git@github.com:compte/notes.git`) passe par vos clés et l'agent SSH. Une adresse `https://` peut utiliser un token GitHub, saisi dans le dialogue et rangé dans le Trousseau de macOS ; Carnet ne l'écrit dans aucun fichier.
-- **Conflits** : quand une note a changé ici et dans le dépôt distant, rien n'est écrasé. Les deux versions s'affichent côte à côte, différences en évidence, et vous gardez celle de ce Mac, celle du dépôt, ou les deux (la version de ce Mac est alors conservée dans une copie « note (version locale date) »). En attendant votre choix, la note reste telle qu'elle était sur ce Mac. « Annuler la synchronisation » revient à l'état d'avant.
+- **Authentification** : une adresse SSH (`git@github.com:compte/notes.git`) passe par vos clés et l'agent SSH. Une adresse `https://` peut utiliser un token GitHub, saisi dans le dialogue et rangé dans le coffre du système (Trousseau de macOS, Gestionnaire d'identification de Windows, trousseau du bureau sous Linux) ; Carnet ne l'écrit dans aucun fichier.
+- **Conflits** : quand une note a changé ici et dans le dépôt distant, rien n'est écrasé. Les deux versions s'affichent côte à côte, différences en évidence, et vous gardez celle de cet ordinateur, celle du dépôt, ou les deux (la version de cet ordinateur est alors conservée dans une copie « note (version locale date) »). En attendant votre choix, la note reste telle qu'elle était sur cet ordinateur. « Annuler la synchronisation » revient à l'état d'avant.
 
 Si plusieurs commits attendaient l'envoi au moment d'un conflit, ils sont regroupés en un seul pour ne poser la question qu'une fois.
 
 Un dossier situé dans le dépôt Git d'un autre projet n'est pas synchronisé : Carnet ne touche pas à ce dépôt.
 
-Limites connues : pas de récupération périodique en cours de session (seulement au lancement et à chaque envoi) ; une application lancée depuis le Finder ne voit pas un agent SSH défini seulement dans la configuration du shell (dans ce cas, déclarez-le par `IdentityAgent` dans `~/.ssh/config`).
+Limites connues : pas de récupération périodique en cours de session (seulement au lancement et à chaque envoi) ; sur Mac, une application lancée depuis le Finder ne voit pas un agent SSH défini seulement dans la configuration du shell (dans ce cas, déclarez-le par `IdentityAgent` dans `~/.ssh/config`).
+
+Pour ajouter un second ordinateur ou un téléphone pas à pas, voir [Synchroniser sur plusieurs appareils](synchronisation.md).
 
 ### Détection de secrets
 
@@ -122,39 +126,39 @@ Un mot de passe n'est signalé que s'il en a l'allure (au moins 8 caractères, l
 
 ### Chiffrement d'un espace
 
-Fichier > « Chiffrement de l'espace... » (aussi dans la palette et par clic droit sur l'indicateur de synchronisation) chiffre un espace avec [age](https://age-encryption.org). Sur ce Mac, rien ne change : les notes restent des fichiers Markdown lisibles. Dans le dépôt Git, donc sur GitHub, le contenu des notes et des images est chiffré. Un cadenas apparaît dans l'indicateur de synchronisation.
+Fichier > « Chiffrement de l'espace... » (aussi dans la palette et par clic droit sur l'indicateur de synchronisation) chiffre un espace avec [age](https://age-encryption.org). Sur cet ordinateur, rien ne change : les notes restent des fichiers Markdown lisibles. Dans le dépôt Git, donc sur GitHub, le contenu des notes et des images est chiffré. Un cadenas apparaît dans l'indicateur de synchronisation.
 
 Ce qui reste visible sur le dépôt distant : les noms des fichiers et des dossiers, les dates et messages des commits, la taille approximative des fichiers, et trois fichiers en clair (`.gitattributes`, `.gitignore`, `.carnet/chiffrement.json` qui contient la clé publique).
 
-**La clé.** Elle est créée sur ce Mac et rangée dans le Trousseau de macOS (élément `app.carnet.chiffrement`), jamais dans un fichier de l'espace. Le même dialogue permet de l'afficher, de la copier ou de l'enregistrer dans un fichier. Sauvegardez-la dès l'activation, par exemple dans un gestionnaire de mots de passe : sans elle, la copie de vos notes sur GitHub est illisible et aucun autre Mac ne peut ouvrir l'espace. Le fichier exporté n'est pas protégé par un mot de passe.
+**La clé.** Elle est créée sur cet ordinateur et rangée dans le coffre du système (sur Mac, élément `app.carnet.chiffrement` du Trousseau), jamais dans un fichier de l'espace. Le même dialogue permet de l'afficher, de la copier ou de l'enregistrer dans un fichier. Sauvegardez-la dès l'activation, par exemple dans un gestionnaire de mots de passe : sans elle, la copie de vos notes sur GitHub est illisible et aucun autre appareil ne peut ouvrir l'espace. Le fichier exporté n'est pas protégé par un mot de passe.
 
-**Sur un autre Mac.** Ajoutez l'espace à partir de son dépôt distant. Carnet le signale comme « Espace verrouillé » et demande la clé (collée, ou lue dans le fichier exporté). Tant qu'elle manque, les notes sont illisibles et rien n'est synchronisé.
+**Sur un autre appareil.** Ajoutez l'espace à partir de son dépôt distant. Carnet le signale comme « Espace verrouillé » et demande la clé (collée, ou lue dans le fichier exporté). Tant qu'elle manque, les notes sont illisibles et rien n'est synchronisé.
 
-**Depuis un script.** Pour préparer un Mac sans ouvrir l'application, clonez le dépôt avec `git`, puis donnez la clé sur l'entrée standard : `/Applications/Carnet.app/Contents/MacOS/carnet deverrouiller ~/Carnet`. La clé est vérifiée, rangée dans le Trousseau, et les notes sont remises en clair. Elle n'est jamais passée en argument.
+**Depuis un script.** Pour préparer un ordinateur sans ouvrir l'application, clonez le dépôt avec `git`, puis donnez la clé sur l'entrée standard : `/Applications/Carnet.app/Contents/MacOS/carnet deverrouiller ~/Carnet`. (les autres chemins sont dans la page [ligne de commande](cli.fr.md)). La clé est vérifiée, rangée dans le coffre du système, et les notes sont remises en clair. Elle n'est jamais passée en argument.
 
 **Sans Carnet.** Les fichiers du dépôt sont des fichiers age ordinaires. Avec l'outil `age` (version 1.3 ou plus récente, pour les clés post-quantiques) et le fichier de clé exporté : `age -d -i cle-carnet.txt note.md`.
 
-**Activation sur un espace déjà synchronisé.** Si rien n'a encore été envoyé, l'historique repart d'un commit chiffré ; les anciennes versions en clair restent sur ce Mac sous la référence `refs/carnet/avant-chiffrement`, qui n'est jamais envoyée. Si des notes ont déjà été envoyées en clair, Carnet prévient et demande confirmation : seules les versions à venir sont chiffrées, les anciennes restent lisibles dans l'historique du dépôt distant. Pour un historique entièrement chiffré, repartez d'un dépôt distant vide.
+**Activation sur un espace déjà synchronisé.** Si rien n'a encore été envoyé, l'historique repart d'un commit chiffré ; les anciennes versions en clair restent sur cet ordinateur sous la référence `refs/carnet/avant-chiffrement`, qui n'est jamais envoyée. Si des notes ont déjà été envoyées en clair, Carnet prévient et demande confirmation : seules les versions à venir sont chiffrées, les anciennes restent lisibles dans l'historique du dépôt distant. Pour un historique entièrement chiffré, repartez d'un dépôt distant vide.
 
 **Mécanisme retenu.** Des filtres Git (clean et smudge, comme git-crypt), plutôt qu'un dépôt miroir chiffré : un seul dépôt, un historique normal par fichier, et Git lui-même garantit que ce qui entre dans le dépôt passe par le chiffrement. Le filtre est l'application elle-même (`carnet filtre`), il n'y a rien d'autre à installer. Carnet l'inscrit aussi dans la configuration du dépôt, si bien que `git` dans un terminal chiffre, déchiffre et affiche les différences en clair.
 
 - Chaque fichier est chiffré pour une clé age hybride résistante à l'ordinateur quantique (ML-KEM-768 et X25519).
 - age ne produit jamais deux fois le même chiffré. Pour qu'une note inchangée ne paraisse pas modifiée, Carnet retient dans `.git/carnet/chiffres` quel objet Git correspond à quel contenu (des empreintes seulement, aucun contenu).
-- Deux Mac qui modifient des passages différents d'une même note sont fusionnés ligne à ligne : un pilote de fusion déchiffre, fusionne et rechiffre. Les vrais conflits passent par le dialogue habituel.
+- Deux appareils qui modifient des passages différents d'une même note sont fusionnés ligne à ligne : un pilote de fusion déchiffre, fusionne et rechiffre. Les vrais conflits passent par le dialogue habituel.
 - Avant chaque envoi, Carnet vérifie que tout ce qui part est chiffré. Un commit fait à la main sans le filtre est refait chiffré ; à défaut, l'envoi est refusé.
-- Une note vide reste vide dans le dépôt : il n'y a rien à chiffrer, et sa taille la montrait déjà vide. Git tient pour modifié un fichier vide dont la version du dépôt ne l'est pas, et refuserait alors de récupérer ce qu'un autre Mac y a écrit. Les notes vides chiffrées par une version antérieure à la 0.7.2 sont remplacées à la synchronisation suivante.
+- Une note vide reste vide dans le dépôt : il n'y a rien à chiffrer, et sa taille la montrait déjà vide. Git tient pour modifié un fichier vide dont la version du dépôt ne l'est pas, et refuserait alors de récupérer ce qu'un autre appareil y a écrit. Les notes vides chiffrées par une version antérieure à la 0.7.2 sont remplacées à la synchronisation suivante.
 
 Limites :
 
 - Le chiffrement ne se désactive pas depuis Carnet.
-- La clé est rangée dans le Trousseau par l'outil `security` de macOS. Elle est donc lisible par les programmes lancés sous votre session sans demande de confirmation, comme le sont déjà les notes en clair sur le disque. Ce choix évite les demandes d'autorisation du Trousseau.
+- Sur Mac, la clé est rangée dans le Trousseau par l'outil `security` de macOS. Elle est donc lisible par les programmes lancés sous votre session sans demande de confirmation, comme le sont déjà les notes en clair sur le disque. Ce choix évite les demandes d'autorisation du Trousseau.
 - La détection de secrets continue d'examiner les notes en clair avant chaque commit.
 
 ### Notes de réunion
 
 Cmd+Maj+M, même quand Carnet est en arrière-plan, ou menu Fichier > Note de réunion.
 
-- Carnet lit dans le Calendrier de macOS (où votre compte Exchange ou Outlook est configuré) la réunion en cours et celles qui commencent dans l'heure. Une seule : la note est créée aussitôt. Plusieurs : vous choisissez. Aucune : la note est vierge.
+- Sur Mac, Carnet lit dans le Calendrier (où votre compte Exchange ou Outlook est configuré) la réunion en cours et celles qui commencent dans l'heure. Une seule : la note est créée aussitôt. Plusieurs : vous choisissez. Aucune : la note est vierge.
 - La note est créée dans `Réunions/AAAA-MM-JJ - <titre>.md`, avec la date, l'heure et les participants dans l'en-tête, le lien Teams de l'invitation, et les sections Ordre du jour, Notes, Décisions, Actions. Refaire le raccourci pour la même réunion rouvre la note existante.
 - Si une note du même titre existe à une date antérieure, un lien « Réunion précédente » y conduit.
 - **Espace** : l'espace nommé « pro » (ou « work »), sinon l'espace affiché. Les réglages (Cmd+,) permettent d'en imposer un autre.
@@ -168,7 +172,7 @@ Une action s'écrit `- [ ] @personne tâche (AAAA-MM-JJ)` ; la personne et l'éc
 
 La vue « Actions ouvertes » (barre latérale, ou Cmd+Maj+A) rassemble les cases non cochées de l'espace affiché (ou de tous les espaces, par le menu en haut à droite), de l'échéance la plus proche à la plus lointaine, les retards en évidence. Elle se filtre par espace, par personne et par échéance. Un clic sur une action ouvre sa note à la bonne ligne. Les cases écrites dans un bloc de code ou dans l'en-tête ne comptent pas.
 
-La pastille rouge à côté de « Actions ouvertes » compte ce qui est à faire aujourd'hui ou en retard ; la vue s'ouvre alors sur le filtre « Aujourd'hui et en retard ». Chaque matin à partir de 8 heures (ou au premier lancement de la journée), une notification de macOS annonce ce nombre. Elle se désactive dans les réglages. macOS peut demander d'autoriser les notifications de Carnet.
+La pastille rouge à côté de « Actions ouvertes » compte ce qui est à faire aujourd'hui ou en retard ; la vue s'ouvre alors sur le filtre « Aujourd'hui et en retard ». Chaque matin à partir de 8 heures (ou au premier lancement de la journée), une notification du système annonce ce nombre. Elle se désactive dans les réglages. macOS peut demander d'autoriser les notifications de Carnet.
 
 ### Compte rendu par mail
 
@@ -204,7 +208,7 @@ Un fichier `.carnet/modeles/journal.md` dans l'espace remplace ce modèle (varia
 
 ### Capture rapide
 
-Une icône de carnet est présente dans la barre de menus de macOS tant que Carnet est ouvert. Pour qu'elle soit toujours là, cochez « Lancer Carnet à l'ouverture de session » dans les réglages.
+Une icône de carnet est présente dans la barre de menus de macOS (la zone de notification sous Windows et Linux) tant que Carnet est ouvert. Pour qu'elle soit toujours là, cochez « Lancer Carnet à l'ouverture de session » dans les réglages.
 
 - Un clic ouvre une petite fenêtre de saisie. Cmd+Entrée ajoute le texte à la fin de `Inbox.md` de l'espace choisi, daté, sous forme de puce. Échap ou un clic ailleurs referme la fenêtre ; le texte en cours est gardé.
 - L'espace choisi est mémorisé pour la fois suivante.
@@ -226,7 +230,7 @@ Carnet contient le français et l'anglais : interface, menus, messages d'erreur,
 
 - Jusqu'à la 0.5.13, Carnet était publié en deux versions, une par langue. En passant à la version unique, Carnet garde la langue choisie dans les réglages ; sans choix, il la reconnaît aux espaces par défaut ou à l'espace d'exemple, et sinon suit le système.
 - En anglais, les espaces par défaut s'appellent `work`, `personal` et `other` au lieu de `pro`, `perso` et `autres`. Les espaces déjà créés gardent leur nom.
-- Les boîtes de dialogue de macOS, comme le choix d'un dossier, suivent la langue du système.
+- Les boîtes de dialogue du système, comme le choix d'un dossier, suivent la langue du système.
 - Les notes ne sont jamais traduites : seuls les textes de l'application changent.
 - Les modèles fournis portent un nom par langue (« réunion » et « meeting », par exemple). Un modèle que vous avez modifié reste tel quel dans son espace.
 - En anglais, les notes de réunion vont dans le dossier `Meetings`. Si l'espace a déjà un dossier `Réunions` et pas de dossier `Meetings`, Carnet continue d'y ranger les notes, et inversement.
@@ -246,7 +250,7 @@ Au lancement, Carnet demande à GitHub quelle est la dernière version publiée.
 
 ### Favoris
 
-L'étoile qui apparaît au survol d'une note dans la barre latérale (ou clic droit > « Ajouter aux favoris », la palette, le menu Fichier) l'épingle en haut de la barre latérale. Les favoris sont propres à chaque espace, rangés dans `.carnet/reglages.json` : ils suivent l'espace sur vos autres Mac, et les renommages.
+L'étoile qui apparaît au survol d'une note dans la barre latérale (ou clic droit > « Ajouter aux favoris », la palette, le menu Fichier) l'épingle en haut de la barre latérale. Les favoris sont propres à chaque espace, rangés dans `.carnet/reglages.json` : ils suivent l'espace sur vos autres appareils, et les renommages.
 
 ### Nom et icône d'un espace
 
@@ -293,14 +297,14 @@ Fichier > « Historique de la note... » (Cmd+Maj+H, ou la palette) liste les ve
 - Un clic sur une version, ou les flèches haut et bas, la compare à la note actuelle : les deux textes sont côte à côte, les lignes qui diffèrent sont surlignées.
 - « Restaurer cette version » remplace le texte de la note. Le texte actuel est d'abord enregistré dans l'historique : il reste récupérable de la même façon.
 - L'historique suit la note quand elle a été renommée ou déplacée.
-- Dans un espace chiffré, les versions sont déchiffrées à la lecture. Les versions d'avant l'activation du chiffrement restent consultables sur le Mac où il a été activé.
+- Dans un espace chiffré, les versions sont déchiffrées à la lecture. Les versions d'avant l'activation du chiffrement restent consultables sur l'ordinateur où il a été activé.
 
 ### Export HTML, PDF et Markdown
 
 Fichier > « Exporter en HTML... », « Exporter en PDF... » et « Exporter en Markdown... » (aussi dans la palette) exportent la note ouverte à l'emplacement de votre choix.
 
 - **HTML** : un seul fichier autonome. Les styles, les images de l'espace et les diagrammes Mermaid (en SVG) y sont inclus ; il s'ouvre dans n'importe quel navigateur, sans Carnet et sans réseau.
-- **PDF** : le même rendu, mis en pages A4 par le système d'impression de macOS.
+- **PDF** : le même rendu, mis en pages A4 par le système d'impression de macOS. Sur Mac seulement.
 - **Markdown** : un seul fichier `.md` lisible hors de Carnet. Les liens `[[...]]` deviennent leur texte et les images de l'espace sont incluses dans le fichier ; l'en-tête YAML, le code et les diagrammes Mermaid restent tels quels.
 - En HTML et en PDF, l'en-tête YAML n'est pas exporté. Les liens internes apparaissent par leur libellé. Les images distantes restent des liens vers leur adresse.
 - Le HTML écrit dans une note est exporté comme du texte, jamais interprété : une note ne peut pas glisser de script dans le fichier produit.
@@ -314,10 +318,10 @@ Le bouton « Partager », en haut à droite de la note ouverte (ou Fichier > « 
 - **Qui peut lire** : toute personne qui a l'adresse, sans compte GitHub. Un gist secret n'est pas répertorié, mais il n'est pas privé.
 - **Ce qui part** : le texte de la note, en clair, hors du chiffrement de l'espace. Les liens `[[...]]` deviennent leur texte. Les images de la note sont publiées dans un second gist secret, à part pour que la page du lien ne montre que la note ; elles sont en clair elles aussi, sous un nom qui ne reprend pas celui du fichier (PNG, JPEG, GIF, WebP, SVG, AVIF, BMP ; 10 Mo par image, 30 au plus). Une image introuvable, trop lourde ou d'un autre format est remplacée par une mention ; les images du web restent. Une image retirée de la note quitte le lien à la mise à jour suivante, mais reste dans l'historique du gist jusqu'à l'arrêt du partage.
 - **Secrets** : si la note contient ce que la détection de secrets reconnaît, elle n'est pas publiée.
-- **Mise à jour** : le lien suit la note. À chaque synchronisation de l'espace, une note partagée dont le texte a changé est republiée à la même adresse ; « Mettre à jour » le fait tout de suite. Tant que le bouton affiche « Partagée », ce que vous écrivez dans la note finit donc sur le lien. Les versions précédentes restent visibles dans l'historique du gist. Si un secret est détecté, ou si le gist a été supprimé sur GitHub, rien ne part et Carnet le signale. Un Mac sans token ne met rien à jour.
-- **Arrêt** : « Arrêter le partage » supprime le gist et celui de ses images, l'adresse ne répond plus. Supprimer une note partagée dans Carnet, ou un dossier qui en contient, arrête son partage. Si le lien n'a pas pu être supprimé (pas de réseau, pas de token sur ce Mac, note supprimée hors de Carnet), Carnet le signale et le dialogue le liste encore, avec les autres notes partagées de l'espace, pour l'arrêter.
-- **Token** : au premier partage, Carnet demande un token GitHub limité au droit « gist » (token classique), ou « Gists » en lecture et écriture (token à droits fins). Il est vérifié puis rangé dans le Trousseau, et n'est écrit nulle part ailleurs. « Retirer le token » l'en enlève.
-- La liste des notes partagées est dans `.carnet/partages.json` : elle suit l'espace d'un Mac à l'autre, et suit les notes renommées ou déplacées. Sur un autre Mac, il suffit de donner un token pour mettre à jour ou arrêter un lien.
+- **Mise à jour** : le lien suit la note. À chaque synchronisation de l'espace, une note partagée dont le texte a changé est republiée à la même adresse ; « Mettre à jour » le fait tout de suite. Tant que le bouton affiche « Partagée », ce que vous écrivez dans la note finit donc sur le lien. Les versions précédentes restent visibles dans l'historique du gist. Si un secret est détecté, ou si le gist a été supprimé sur GitHub, rien ne part et Carnet le signale. Un appareil sans token ne met rien à jour.
+- **Arrêt** : « Arrêter le partage » supprime le gist et celui de ses images, l'adresse ne répond plus. Supprimer une note partagée dans Carnet, ou un dossier qui en contient, arrête son partage. Si le lien n'a pas pu être supprimé (pas de réseau, pas de token sur cet ordinateur, note supprimée hors de Carnet), Carnet le signale et le dialogue le liste encore, avec les autres notes partagées de l'espace, pour l'arrêter.
+- **Token** : au premier partage, Carnet demande un token GitHub limité au droit « gist » (token classique), ou « Gists » en lecture et écriture (token à droits fins). Il est vérifié puis rangé dans le coffre du système, et n'est écrit nulle part ailleurs. « Retirer le token » l'en enlève.
+- La liste des notes partagées est dans `.carnet/partages.json` : elle suit l'espace d'un appareil à l'autre, et suit les notes renommées ou déplacées. Sur un autre appareil, il suffit de donner un token pour mettre à jour ou arrêter un lien.
 
 ### Ligne de commande pour les scripts
 
@@ -383,7 +387,7 @@ Le portage pour Windows est récent. Il est compilé et testé par GitHub Action
 - **Secrets** : la clé de chiffrement d'un espace et le token de partage sont rangés dans le Gestionnaire d'identification de Windows, jamais dans un fichier. Le token d'un dépôt https est confié à l'assistant d'identification de Git pour Windows.
 - **Clé SSH** : Carnet emploie le `ssh` de Windows (`System32\OpenSSH`) quand il est présent. La clé doit être chargée dans l'agent SSH de Windows (service « OpenSSH Authentication Agent », puis `ssh-add`).
 - **Fins de ligne** : Carnet demande à Git de ne pas les convertir. Si vous utilisez aussi Git à la main dans le dossier des notes, réglez `git config core.autocrlf false` dans ce dépôt, surtout s'il est chiffré.
-- **Noms de fichiers** : Windows refuse `\ / : * ? " < > |`, les noms qui finissent par un point et quelques noms réservés (`CON`, `NUL`...). Une note créée sur un Mac avec un tel nom ne peut pas être récupérée sous Windows.
+- **Noms de fichiers** : Windows refuse `\ / : * ? " < > |`, les noms qui finissent par un point et quelques noms réservés (`CON`, `NUL`...). Une note créée sur un autre système avec un tel nom ne peut pas être récupérée sous Windows.
 - **Lancement à l'ouverture de session** : il passe par la clé `Run` du registre de l'utilisateur.
 - **Ligne de commande** : `Carnet.exe` n'écrit pas dans la fenêtre d'un terminal. Ses réponses se lisent en les redirigeant, ce que fait un script : `Carnet.exe notes | ConvertFrom-Json` sous PowerShell.
 - **Nouvelles versions** : la version portable se met à jour depuis Carnet ; la version installée annonce la version et ouvre sa page.

@@ -252,7 +252,7 @@ ${t.obsidianVue ? image(t.obsidianVue, "(min-width: 900px) 550px, 92vw") : ""}
 </section>
 
 <section class="bloc cote" id="${langue === "fr" ? "installer" : "install"}">
-<div><h2>${t.installerTitre}</h2><ol>${t.etapes.map((e) => `<li>${ech(e)}</li>`).join("")}</ol><p>${t.installerSuite}</p></div>
+<div><h2>${t.installerTitre}</h2><ul>${t.etapes.map((e) => `<li>${ech(e)}</li>`).join("")}</ul><p>${t.installerSuite}</p></div>
 <div class="fichiers">
 <a class="bouton" href="${archiveMac(langue)}">${t.telecharger}</a>
 <p id="windows">${t.windows}</p>
@@ -279,7 +279,7 @@ ${t.faq.map(([q, r]) => `<details><summary><h3>${q}</h3></summary><p>${r}</p></d
     url: SITE + url,
     image: `${SITE}/images/partage-${langue}.png`,
     applicationCategory: "ProductivityApplication",
-    operatingSystem: "macOS 12+, Windows 10, Windows 11, Linux",
+    operatingSystem: "macOS 12+, Windows 10, Windows 11, Linux, Android 9+",
     softwareVersion: version,
     dateModified: dateVersion,
     downloadUrl: archiveMac(langue),
@@ -414,7 +414,7 @@ ${resume("fr")}
 ## Optional
 
 - [Source code](${DEPOT}): Rust and TypeScript, with Tauri 2, Svelte 5 and CodeMirror 6.
-- [Releases](${DEPOT}/releases): downloads for macOS, Windows and Linux.
+- [Releases](${DEPOT}/releases): downloads for macOS, Windows, Linux and Android.
 `);
 ecrire("/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 process.stdout.write(`${adresses.length} pages dans ${sortie}\n`);

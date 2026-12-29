@@ -4,6 +4,8 @@
 
 Complete user guide, followed by notes for anyone who wants to build or change the app. The general presentation is in the [README](../README.en.md).
 
+Shortcuts are given for a Mac. On Windows and Linux, Ctrl replaces Cmd and Alt replaces Option. What changes from one system to another is gathered at the end: [Windows](#carnet-on-windows), [Linux](#carnet-on-linux), [Android](#carnet-on-android).
+
 ## Using Carnet
 
 A **space** is a folder of notes (for example `~/Carnet/work`). At first launch, Carnet offers to create the spaces `work`, `personal` and `other` in `~/Carnet`, or to choose an existing folder.
@@ -12,7 +14,7 @@ A **space** is a folder of notes (for example `~/Carnet/work`). At first launch,
 - The breadcrumb above the note shows where it is; the bottom bar gives the number of words and the saving status.
 - Click a note to open it in a tab, click a folder to expand it. When hovering a row, a pencil renames it and a trash can deletes it (with a confirmation).
 - The tree shows the folders, then the notes in alphabetical order. A note named "Home" (or "Accueil") comes before the other notes of its folder.
-- To arrange things your own way, drag a note or a folder between two others: a line shows where the item will land. Dropped in the middle of a folder, it goes into it. The chosen order is written in `.carnet/reglages.json`: it follows the space to your other Macs. A note created afterwards goes after the arranged items. Right-click a folder, or the background of the sidebar for the root, then "Sort alphabetically" restores the usual order.
+- To arrange things your own way, drag a note or a folder between two others: a line shows where the item will land. Dropped in the middle of a folder, it goes into it. The chosen order is written in `.carnet/reglages.json`: it follows the space to your other devices. A note created afterwards goes after the arranged items. Right-click a folder, or the background of the sidebar for the root, then "Sort alphabetically" restores the usual order.
 - Right-click in the tree: new note, new folder, rename, move to trash.
 - Drag and drop a note or a folder to move it, including to the root.
 - Notes are saved automatically after a short pause in typing, when switching tabs and on closing.
@@ -72,7 +74,7 @@ A Markdown table is shown as an editable grid. Each change rewrites the source, 
 - **Sorting**: the arrow that appears when hovering a header sorts the column, then reverses the order. Numbers are sorted as numbers, empty cells stay at the bottom.
 - **Pasting**: a table copied from Excel, Outlook, Teams or a web page becomes a Markdown table. The first row is used as the header. In a code block, the text is pasted as it is.
 - **Inserting**: Insert menu > Table (Cmd+Option+T), or right-click in the text of the note then "Table...", with the number of rows and columns.
-- **Column width**: drag the right edge of a header; a double-click on this edge gives the column its natural width back. The widths are kept on this Mac, per note and per table (recognized by its headers): they are not written in the Markdown and so do not follow the note to another Mac.
+- **Column width**: drag the right edge of a header; a double-click on this edge gives the column its natural width back. The widths are kept on this computer, per note and per table (recognized by its headers): they are not written in the Markdown and so do not follow the note to another device.
 - A table written by hand or coming from another editor is realigned on saving.
 
 In a cell, `[[note]]` links, code between backticks, bold, italic and strikethrough are formatted; the Markdown marks come back in the cell you are typing in.
@@ -87,7 +89,7 @@ A ```` ```mermaid ```` block is replaced by its diagram.
 - **Errors**: an invalid syntax shows a message with the line number. The last valid diagram remains visible, faded, and the rest of the note is not affected.
 - **Export**: the "SVG" and "PNG" buttons save the diagram where you choose. The PNG is in double resolution, on the background of the current theme.
 - **Templates**: Insert menu > Diagram (flowchart, sequence, Gantt, entities and relationships, states).
-- Diagrams follow the light or dark theme of macOS.
+- Diagrams follow the light or dark theme of the system.
 
 Labels are rendered as plain SVG text, so that exports open everywhere; HTML in labels is not supported.
 
@@ -101,18 +103,18 @@ Each space is a local Git repository, with or without a remote repository. Carne
 
 - **Automatic**: at launch, each space fetches the remote repository (rebase). After 5 minutes without a change, and on closing, changes are saved in a commit and then pushed. The commit message is in French in both languages: `notes: mise à jour du YYYY-MM-DD HH:MM`. The delay is set in the settings (Cmd+,).
 - **On demand**: File menu > Sync now (Cmd+Shift+S), or a click on the indicator.
-- **Indicator**, at the top right: up to date, local changes, syncing, error, conflict, push blocked by a secret, or "Saved on this Mac" when the space has no remote repository. Hovering gives the details, right-clicking the other actions.
+- **Indicator**, at the top right: up to date, local changes, syncing, error, conflict, push blocked by a secret, or "Saved on this Mac" ("this PC", "this device") when the space has no remote repository. Hovering gives the details, right-clicking the other actions.
 - **Remote repository**: File menu > Remote repository, or the "Remote repository" field of the assistant that adds a space. With an address, the assistant clones the repository if the folder is empty; otherwise it links the existing folder to the repository and merges the notes from both sides.
-- **Authentication**: an SSH address (`git@github.com:account/notes.git`) goes through your keys and the SSH agent. An `https://` address can use a GitHub token, entered in the dialog and kept in the macOS Keychain; Carnet does not write it to any file.
-- **Conflicts**: when a note has changed here and in the remote repository, nothing is overwritten. The two versions are shown side by side, with the differences highlighted, and you keep the one from this Mac, the one from the repository, or both (the version from this Mac is then kept in a copy named "note (version locale date)"). Until you choose, the note stays as it was on this Mac. "Cancel the sync" goes back to the state before.
+- **Authentication**: an SSH address (`git@github.com:account/notes.git`) goes through your keys and the SSH agent. An `https://` address can use a GitHub token, entered in the dialog and kept in the secure storage of the system (macOS Keychain, Windows Credential Manager, desktop keyring on Linux); Carnet does not write it to any file.
+- **Conflicts**: when a note has changed here and in the remote repository, nothing is overwritten. The two versions are shown side by side, with the differences highlighted, and you keep the one from this computer, the one from the repository, or both (the version from this computer is then kept in a copy named "note (version locale date)"). Until you choose, the note stays as it was on this computer. "Cancel the sync" goes back to the state before.
 
 If several commits were waiting to be pushed when a conflict occurs, they are grouped into one so that the question is only asked once.
 
 A folder located in the Git repository of another project is not synced: Carnet does not touch that repository.
 
-Known limits: no periodic fetch during a session (only at launch and at each push); an app launched from the Finder does not see an SSH agent defined only in the configuration of the shell (in that case, declare it with `IdentityAgent` in `~/.ssh/config`).
+Known limits: no periodic fetch during a session (only at launch and at each push); on a Mac, an app launched from the Finder does not see an SSH agent defined only in the configuration of the shell (in that case, declare it with `IdentityAgent` in `~/.ssh/config`).
 
-To set up a second Mac step by step, see [Syncing across several Macs](synchronisation.en.md).
+To set up a second computer or a phone step by step, see [Syncing across several devices](synchronisation.en.md).
 
 ### Secret detection
 
@@ -126,39 +128,39 @@ A password is only reported if it looks like one (at least 8 characters, letters
 
 ### Encrypting a space
 
-File > "Space encryption..." (also in the palette and by right-clicking the sync indicator) encrypts a space with [age](https://age-encryption.org). On this Mac, nothing changes: notes remain readable Markdown files. In the Git repository, and therefore on GitHub, the content of the notes and images is encrypted. A padlock appears in the sync indicator.
+File > "Space encryption..." (also in the palette and by right-clicking the sync indicator) encrypts a space with [age](https://age-encryption.org). On this computer, nothing changes: notes remain readable Markdown files. In the Git repository, and therefore on GitHub, the content of the notes and images is encrypted. A padlock appears in the sync indicator.
 
 What remains visible on the remote repository: the names of files and folders, the dates and messages of commits, the approximate size of files, and three unencrypted files (`.gitattributes`, `.gitignore`, and `.carnet/chiffrement.json`, which contains the public key).
 
-**The key.** It is created on this Mac and kept in the macOS Keychain (item `app.carnet.chiffrement`), never in a file of the space. The same dialog lets you show it, copy it or save it to a file. Back it up as soon as you turn encryption on, for example in a password manager: without it, the copy of your notes on GitHub cannot be read and no other Mac can open the space. The exported file is not protected by a password.
+**The key.** It is created on this computer and kept in the secure storage of the system (on a Mac, item `app.carnet.chiffrement` of the Keychain), never in a file of the space. The same dialog lets you show it, copy it or save it to a file. Back it up as soon as you turn encryption on, for example in a password manager: without it, the copy of your notes on GitHub cannot be read and no other device can open the space. The exported file is not protected by a password.
 
-**On another Mac.** Add the space from its remote repository. Carnet reports it as "Space locked" and asks for the key (pasted, or read from the exported file). As long as it is missing, the notes cannot be read and nothing is synced.
+**On another device.** Add the space from its remote repository. Carnet reports it as "Space locked" and asks for the key (pasted, or read from the exported file). As long as it is missing, the notes cannot be read and nothing is synced.
 
-**From a script.** To prepare a Mac without opening the app, clone the repository with `git`, then give the key on standard input: `/Applications/Carnet.app/Contents/MacOS/carnet deverrouiller ~/Carnet`. The key is checked, kept in the Keychain, and the notes are made readable again. It is never passed as an argument.
+**From a script.** To prepare a computer without opening the app, clone the repository with `git`, then give the key on standard input: `/Applications/Carnet.app/Contents/MacOS/carnet deverrouiller ~/Carnet`. (the other paths are on the [command line](cli.md) page). The key is checked, kept in the secure storage of the system, and the notes are made readable again. It is never passed as an argument.
 
 **Without Carnet.** The files of the repository are ordinary age files. With the `age` tool (version 1.3 or later, for post-quantum keys) and the exported key file: `age -d -i cle-carnet.txt note.md`.
 
-**Turning it on for a space that is already synced.** If nothing has been sent yet, the history starts again from an encrypted commit; the earlier unencrypted versions stay on this Mac under the reference `refs/carnet/avant-chiffrement`, which is never sent. If notes have already been sent unencrypted, Carnet warns you and asks for confirmation: only future versions are encrypted, the earlier ones remain readable in the history of the remote repository. For a fully encrypted history, start again from an empty remote repository.
+**Turning it on for a space that is already synced.** If nothing has been sent yet, the history starts again from an encrypted commit; the earlier unencrypted versions stay on this computer under the reference `refs/carnet/avant-chiffrement`, which is never sent. If notes have already been sent unencrypted, Carnet warns you and asks for confirmation: only future versions are encrypted, the earlier ones remain readable in the history of the remote repository. For a fully encrypted history, start again from an empty remote repository.
 
 **How it works.** Git filters (clean and smudge, like git-crypt), rather than an encrypted mirror repository: a single repository, a normal history per file, and Git itself guarantees that what enters the repository goes through the encryption. The filter is the app itself (`carnet filtre`), there is nothing else to install. Carnet also writes it in the configuration of the repository, so that `git` in a terminal encrypts, decrypts and shows readable differences.
 
 - Each file is encrypted for a hybrid age key that resists quantum computers (ML-KEM-768 and X25519).
 - age never produces the same ciphertext twice. So that an unchanged note does not look modified, Carnet remembers in `.git/carnet/chiffres` which Git object matches which content (fingerprints only, no content).
-- When two Macs change different passages of the same note, they are merged line by line: a merge driver decrypts, merges and encrypts again. Real conflicts go through the usual dialog.
+- When two devices change different passages of the same note, they are merged line by line: a merge driver decrypts, merges and encrypts again. Real conflicts go through the usual dialog.
 - Before each push, Carnet checks that everything leaving is encrypted. A commit made by hand without the filter is redone encrypted; failing that, the push is refused.
-- An empty note stays empty in the repository: there is nothing to encrypt, and its size already showed it was empty. Git treats an empty file as modified when its version in the repository is not empty, and would then refuse to pull what another Mac wrote in it. Empty notes encrypted by a version before 0.7.2 are replaced at the next sync.
+- An empty note stays empty in the repository: there is nothing to encrypt, and its size already showed it was empty. Git treats an empty file as modified when its version in the repository is not empty, and would then refuse to pull what another device wrote in it. Empty notes encrypted by a version before 0.7.2 are replaced at the next sync.
 
 Limits:
 
 - Encryption cannot be turned off from Carnet.
-- The key is stored in the Keychain by the macOS `security` tool. It can therefore be read by the programs running in your session without asking for confirmation, as the unencrypted notes on the disk already can. This choice avoids authorization requests from the Keychain.
+- On a Mac, the key is stored in the Keychain by the macOS `security` tool. It can therefore be read by the programs running in your session without asking for confirmation, as the unencrypted notes on the disk already can. This choice avoids authorization requests from the Keychain.
 - Secret detection still examines the unencrypted notes before each commit.
 
 ### Meeting notes
 
 Cmd+Shift+M, even when Carnet is in the background, or File menu > Meeting note.
 
-- Carnet reads from the macOS Calendar (where your Exchange or Outlook account is set up) the meeting in progress and those starting within the hour. Only one: the note is created right away. Several: you choose. None: the note is blank.
+- On a Mac, Carnet reads from the Calendar (where your Exchange or Outlook account is set up) the meeting in progress and those starting within the hour. Only one: the note is created right away. Several: you choose. None: the note is blank.
 - The note is created in `Meetings/YYYY-MM-DD - <title>.md`, with the date, the time and the participants in the header, the Teams link of the invitation, and the sections Agenda, Notes, Decisions, Actions. Using the shortcut again for the same meeting reopens the existing note.
 - If a note with the same title exists at an earlier date, a "Previous meeting" link leads to it.
 - **Space**: the space named "work" (or "pro"), otherwise the displayed space. The settings (Cmd+,) let you choose another one.
@@ -172,7 +174,7 @@ An action is written `- [ ] @person task (YYYY-MM-DD)`; the person and the due d
 
 The "Open actions" view (sidebar, or Cmd+Shift+A) gathers the unchecked boxes of the displayed space (or of all spaces, with the menu at the top right), from the nearest due date to the furthest, with the overdue ones highlighted. It can be filtered by space, by person and by due date. A click on an action opens its note at the right line. Boxes written in a code block or in the header do not count.
 
-The red badge next to "Open actions" counts what is due today or overdue; the view then opens on the "Today and overdue" filter. Each morning from 8 a.m. (or at the first launch of the day), a macOS notification gives this number. It can be turned off in the settings. macOS may ask you to allow notifications from Carnet.
+The red badge next to "Open actions" counts what is due today or overdue; the view then opens on the "Today and overdue" filter. Each morning from 8 a.m. (or at the first launch of the day), a system notification gives this number. It can be turned off in the settings. macOS may ask you to allow notifications from Carnet.
 
 ### Email summary
 
@@ -208,7 +210,7 @@ A `.carnet/modeles/journal.md` file in the space replaces this template (variabl
 
 ### Quick capture
 
-A notebook icon is present in the macOS menu bar as long as Carnet is open. To have it there at all times, tick "Launch Carnet at login" in the settings.
+A notebook icon is present in the macOS menu bar (the notification area on Windows and Linux) as long as Carnet is open. To have it there at all times, tick "Launch Carnet at login" in the settings.
 
 - A click opens a small input window. Cmd+Enter adds the text at the end of `Inbox.md` in the chosen space, dated, as a bullet. Escape or a click elsewhere closes the window; the text in progress is kept.
 - The chosen space is remembered for the next time.
@@ -230,7 +232,7 @@ Carnet includes both French and English: interface, menus, error messages, built
 
 - Up to 0.5.13, Carnet was published in two versions, one per language. When moving to the single version, Carnet keeps the language chosen in the settings; without a choice, it recognizes it from the default spaces or the example space, and otherwise follows the system.
 - In English, the default spaces are called `work`, `personal` and `other` instead of `pro`, `perso` and `autres`. Spaces already created keep their name.
-- macOS dialogs, such as choosing a folder, follow the language of the system.
+- System dialogs, such as choosing a folder, follow the language of the system.
 - Notes are never translated: only the texts of the app change.
 - The built-in templates have one name per language ("réunion" and "meeting", for example). A template you have changed stays as it is in its space.
 - In English, meeting notes go to the `Meetings` folder. If the space already has a `Réunions` folder and no `Meetings` folder, Carnet keeps filing the notes there, and vice versa.
@@ -250,7 +252,7 @@ At launch, Carnet asks GitHub which version is the latest published. If there is
 
 ### Favorites
 
-The star that appears when hovering a note in the sidebar (or right-click > "Add to favorites", the palette, the File menu) pins it at the top of the sidebar. Favorites are specific to each space and kept in `.carnet/reglages.json`: they follow the space to your other Macs, and follow renames.
+The star that appears when hovering a note in the sidebar (or right-click > "Add to favorites", the palette, the File menu) pins it at the top of the sidebar. Favorites are specific to each space and kept in `.carnet/reglages.json`: they follow the space to your other devices, and follow renames.
 
 ### Name and icon of a space
 
@@ -297,14 +299,14 @@ File > "Note history..." (Cmd+Shift+H, or the palette) lists the saved versions 
 - A click on a version, or the up and down arrows, compares it with the current note: the two texts are side by side, and the lines that differ are highlighted.
 - "Restore this version" replaces the text of the note. The current text is first saved in the history: it can be recovered in the same way.
 - The history follows the note when it has been renamed or moved.
-- In an encrypted space, versions are decrypted when read. The versions from before encryption was turned on can still be viewed on the Mac where it was turned on.
+- In an encrypted space, versions are decrypted when read. The versions from before encryption was turned on can still be viewed on the computer where it was turned on.
 
 ### HTML, PDF and Markdown export
 
 File > "Export as HTML...", "Export as PDF..." and "Export as Markdown..." (also in the palette) export the open note where you choose.
 
 - **HTML**: a single standalone file. The styles, the images of the space and the Mermaid diagrams (as SVG) are included; it opens in any browser, without Carnet and without a network.
-- **PDF**: the same rendering, laid out in A4 pages by the macOS printing system.
+- **PDF**: the same rendering, laid out in A4 pages by the macOS printing system. On a Mac only.
 - **Markdown**: a single `.md` file readable outside Carnet. `[[...]]` links become their text and the images of the space are included in the file; the YAML header, the code and the Mermaid diagrams stay as they are.
 - In HTML and PDF, the YAML header is not exported. Internal links appear as their label. Remote images remain links to their address.
 - HTML written in a note is exported as text, never interpreted: a note cannot slip a script into the file produced.
@@ -318,10 +320,10 @@ The "Share" button, at the top right of the open note (or File > "Share by link.
 - **Who can read it**: anyone who has the address, without a GitHub account. A secret gist is not listed, but it is not private.
 - **What is sent**: the text of the note, unencrypted, outside the encryption of the space. `[[...]]` links become their text. The images of the note are published in a second secret gist, kept apart so that the page of the link only shows the note; they are unencrypted too, under a name that does not reuse that of the file (PNG, JPEG, GIF, WebP, SVG, AVIF, BMP; 10 MB per image, 30 at most). An image that is missing, too large or in another format is replaced by a mention; images from the web stay. An image removed from the note leaves the link at the next update, but stays in the history of the gist until sharing is stopped.
 - **Secrets**: if the note contains something that secret detection recognizes, it is not published.
-- **Updating**: the link follows the note. At each sync of the space, a shared note whose text has changed is published again at the same address; "Update" does it right away. As long as the button says "Shared", what you write in the note therefore ends up on the link. Earlier versions remain visible in the history of the gist. If a secret is detected, or if the gist was deleted on GitHub, nothing is sent and Carnet reports it. A Mac without a token updates nothing.
-- **Stopping**: "Stop sharing" deletes the gist and the one of its images, and the address no longer answers. Deleting a shared note in Carnet, or a folder that contains one, stops its sharing. If the link could not be deleted (no network, no token on this Mac, note deleted outside Carnet), Carnet reports it and the dialog still lists it, with the other shared notes of the space, so that you can stop it.
-- **Token**: the first time you share, Carnet asks for a GitHub token limited to the "gist" scope (classic token), or "Gists" for reading and writing (fine-grained token). It is checked, then kept in the Keychain, and is written nowhere else. "Remove the token" takes it out.
-- The list of shared notes is in `.carnet/partages.json`: it follows the space from one Mac to another, and follows notes that are renamed or moved. On another Mac, you only need to give a token to update or stop a link.
+- **Updating**: the link follows the note. At each sync of the space, a shared note whose text has changed is published again at the same address; "Update" does it right away. As long as the button says "Shared", what you write in the note therefore ends up on the link. Earlier versions remain visible in the history of the gist. If a secret is detected, or if the gist was deleted on GitHub, nothing is sent and Carnet reports it. A device without a token updates nothing.
+- **Stopping**: "Stop sharing" deletes the gist and the one of its images, and the address no longer answers. Deleting a shared note in Carnet, or a folder that contains one, stops its sharing. If the link could not be deleted (no network, no token on this computer, note deleted outside Carnet), Carnet reports it and the dialog still lists it, with the other shared notes of the space, so that you can stop it.
+- **Token**: the first time you share, Carnet asks for a GitHub token limited to the "gist" scope (classic token), or "Gists" for reading and writing (fine-grained token). It is checked, then kept in the secure storage of the system, and is written nowhere else. "Remove the token" takes it out.
+- The list of shared notes is in `.carnet/partages.json`: it follows the space from one device to another, and follows notes that are renamed or moved. On another device, you only need to give a token to update or stop a link.
 
 ### Command line for scripts
 
@@ -387,7 +389,7 @@ The Windows port is recent. It is built and tested by GitHub Actions (`.github/w
 - **Secrets**: the encryption key of a space and the sharing token are kept in the Windows Credential Manager, never in a file. The token of an https repository is entrusted to the credential helper of Git for Windows.
 - **SSH key**: Carnet uses the `ssh` of Windows (`System32\OpenSSH`) when it is present. The key must be loaded in the Windows SSH agent ("OpenSSH Authentication Agent" service, then `ssh-add`).
 - **Line endings**: Carnet asks Git not to convert them. If you also use Git by hand in the notes folder, set `git config core.autocrlf false` in that repository, especially if it is encrypted.
-- **File names**: Windows refuses `\ / : * ? " < > |`, names that end with a dot and a few reserved names (`CON`, `NUL`...). A note created on a Mac with such a name cannot be fetched on Windows.
+- **File names**: Windows refuses `\ / : * ? " < > |`, names that end with a dot and a few reserved names (`CON`, `NUL`...). A note created on another system with such a name cannot be fetched on Windows.
 - **Launch at login**: it goes through the `Run` key of the user's registry.
 - **Command line**: `Carnet.exe` does not write in a terminal window. Its answers are read by redirecting them, which is what a script does: `Carnet.exe notes | ConvertFrom-Json` in PowerShell.
 - **New versions**: the portable version updates itself from Carnet; the installed version announces the version and opens its page.
