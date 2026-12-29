@@ -1,5 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
+  "version": "0.8.0-beta.1",
   "identifier": "app.carnet.mobile",
   "build": { "features": ["git-integre"] },
   "bundle": { "android": { "minSdkVersion": 28 } }

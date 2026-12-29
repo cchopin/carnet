@@ -15,7 +15,7 @@ export JAVA_HOME=${JAVA_HOME:-/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/C
 export ANDROID_HOME=${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools}
 export NDK_HOME=${NDK_HOME:-$(print -r -- $ANDROID_HOME/ndk/*(/On[1]))}
 outils=$(print -r -- $ANDROID_HOME/build-tools/*(/On[1]))
-version=$(/usr/bin/plutil -extract version raw src-tauri/tauri.conf.json)
+version=$(/usr/bin/plutil -extract version raw src-tauri/tauri.android.conf.json)
 sortie=src-tauri/gen/android/app/build/outputs/apk/universal/release
 apk=$sortie/Carnet-$version-android-arm64.apk
 [[ -f $CLE ]] || { echo "Clé de signature introuvable : $CLE" >&2; exit 1; }

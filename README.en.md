@@ -137,6 +137,16 @@ A first port exists for Linux (64-bit, x86). It passes the automated tests on Ub
 
 The AppImage updates itself from Carnet; the `.deb` package announces new versions. Still missing on Linux: PDF export and reading the Calendar. Details are in the [guide](docs/guide.en.md#carnet-on-linux).
 
+### Android (trial version)
+
+A first version exists for Android 9 or later (64-bit, ARM). It has been tried on an emulator, not yet on a real phone: keep your notes synced.
+
+1. On the phone, download the APK from the [page of the trial version](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1).
+2. Open it. Android asks you to allow installs from your browser, and may show a warning: the app does not come from the Play Store.
+3. "Get my notes" asks for the `https://` address of the repository and a GitHub token.
+
+New versions are installed by hand, over the previous one. The details are in the [guide](docs/guide.en.md#carnet-on-android).
+
 ## Build it yourself
 
 You need Rust, Node.js 20 or later and the Xcode command line tools.

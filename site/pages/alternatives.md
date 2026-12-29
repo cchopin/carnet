@@ -6,7 +6,7 @@
 
 | Outil | Où vivent les notes | Synchronisation | Chiffrement de bout en bout | Code libre | Téléphone |
 |---|---|---|---|---|---|
-| **Carnet** | Fichiers Markdown sur votre disque | Git, intégré, vers le dépôt de votre choix | En option ; les noms de fichiers restent visibles | Oui (MIT) | iOS en cours d'essai |
+| **Carnet** | Fichiers Markdown sur votre disque | Git, intégré, vers le dépôt de votre choix | En option ; les noms de fichiers restent visibles | Oui (MIT) | iOS et Android, en cours d'essai |
 | **Obsidian** | Fichiers Markdown sur votre disque | Obsidian Sync, à partir de 4 $ par mois (facturé à l'année), ou un autre moyen à installer soi-même | Oui, avec Obsidian Sync | Non, mais gratuit, même au travail | iOS et Android |
 | **Notion** | Serveurs de Notion, aux États-Unis par défaut | Incluse | Non annoncé : chiffrement en transit et au repos | Non | iOS et Android |
 | **Capacities** | Serveurs dans l'Union européenne, avec une copie hors ligne | Incluse | Non, un choix expliqué par l'éditeur | Non | iOS et Android |
@@ -37,7 +37,7 @@ Pour lire ou écrire des notes depuis un script, un raccourci ou un assistant IA
 
 ## Ce que Carnet ne fait pas
 
-- pas encore d'application pour téléphone à télécharger (celle pour iPhone et iPad est en cours d'essai), ni de version web ;
+- des applications pour téléphone encore à l'essai (Android en APK, iPhone et iPad pas encore disponibles), et pas de version web ;
 - pas d'extensions, ni d'écriture à plusieurs en temps réel ;
 - un projet jeune, avec des versions Windows et Linux plus récentes que celle du Mac ;
 - sur Mac, un premier lancement à autoriser à la main.

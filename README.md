@@ -136,6 +136,16 @@ Un premier portage existe pour Linux (64 bits, x86). Il passe les tests automati
 
 L'AppImage se met à jour depuis Carnet ; le paquet `.deb` annonce les nouvelles versions. Ce qui manque encore sous Linux : l'export PDF et la lecture du Calendrier. Le détail est dans le [guide](docs/guide.md#carnet-sous-linux).
 
+### Android (version d'essai)
+
+Une première version existe pour Android 9 ou plus récent (64 bits, ARM). Elle a été essayée sur un émulateur, pas encore sur un vrai téléphone : gardez vos notes synchronisées.
+
+1. Sur le téléphone, téléchargez l'APK depuis la [page de la version d'essai](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1).
+2. Ouvrez-le. Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher un avertissement : l'application ne vient pas du Play Store.
+3. « Récupérer mes notes » demande l'adresse `https://` du dépôt et un token GitHub.
+
+Les nouvelles versions s'installent à la main, par-dessus la précédente. Le détail est dans le [guide](docs/guide.md#carnet-sous-android).
+
 ## Compiler soi-même
 
 Il faut Rust, Node.js 20 ou plus récent et les outils en ligne de commande Xcode.

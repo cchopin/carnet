@@ -409,6 +409,21 @@ Le portage pour Linux est récent. Il est compilé et testé par GitHub Actions 
 
 Pour compiler sous Linux : Rust, Node.js 20 ou plus récent, les bibliothèques `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxdo-dev` et `libdbus-1-dev`, puis `npm install` et `npm run tauri build -- --bundles deb,appimage`.
 
+## Carnet sous Android
+
+La version Android est une version d'essai, à télécharger en APK depuis [sa page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1). Elle demande Android 9 ou plus récent, sur un appareil ARM 64 bits. Elle a été essayée sur un émulateur, pas encore sur un vrai téléphone.
+
+- **Installation** : Android demande d'autoriser l'installation depuis le navigateur, et peut afficher un avertissement, car l'application ne vient pas du Play Store. Une nouvelle version s'installe par-dessus la précédente, sans toucher aux notes. Désinstaller Carnet efface les notes de l'appareil : synchronisez avant.
+- **Synchronisation** : Carnet contient son propre Git, il n'y a rien d'autre à installer. Le dépôt doit avoir une adresse `https://` ; les clés SSH ne sont pas prises en charge.
+- **Secrets** : le token et la clé d'un espace chiffré sont chiffrés par le coffre d'Android (Keystore), jamais écrits en clair.
+- **Espace chiffré** : il s'active depuis un ordinateur. Le téléphone demande ensuite la clé, et les notes arrivent à la synchronisation qui suit.
+- **Sauvegarde Google** : Carnet n'y participe pas. Vos notes ne vont que dans votre dépôt.
+- **Bouton Retour** : il ferme ce qui est ouvert, ramène à la liste des notes, puis met Carnet en arrière-plan.
+- **Suppression** : un téléphone n'a pas de corbeille, une note supprimée l'est tout de suite. Ses versions synchronisées restent dans l'historique du dépôt.
+- **Ce qui manque** : l'export PDF, la lecture du Calendrier et la mise à jour depuis Carnet.
+
+Pour compiler : le JDK 21, le kit Android avec son NDK, puis `npx tauri android build --apk --target aarch64 --features git-integre`. L'APK publié est produit par `src-tauri/android/produire.sh`, qui le signe avec la clé de Carnet.
+
 ## Données
 
 - Configuration : `~/Library/Application Support/Carnet/config.json` (liste des espaces), `%APPDATA%\Carnet\config.json` sous Windows, `~/.config/carnet/config.json` sous Linux. La variable `CARNET_CONFIG_DIR` permet d'utiliser un autre dossier pour des essais, `CARNET_EVENEMENTS_ESSAI` de remplacer le Calendrier par un fichier JSON d'événements, `CARNET_TROUSSEAU_ESSAI` de remplacer le Trousseau par un dossier (les clés y sont en clair : pour les essais seulement), `CARNET_EXEMPLE_ESSAI` de déplacer le dossier de l'espace d'exemple, `CARNET_EXPORTS_ESSAI` d'écrire les fichiers exportés dans un dossier sans passer par la boîte de dialogue, et `CARNET_LANCEMENT_ESSAI` de remplacer `~/Library/LaunchAgents` par un dossier, et `CARNET_RAPPEL_ESSAI` d'écrire le rappel des actions dans un fichier au lieu d'une notification.

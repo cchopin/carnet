@@ -2,6 +2,12 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## 0.8.0-beta.1 (Android) - 2026-12-29
+
+- Android: a first trial version, to download as an APK from [its page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1). Read, write, search, capture an idea and sync with an `https` repository, encrypted spaces included. It has been tried on an emulator, not yet on a real phone.
+- Phone: the token and the encryption key are encrypted by Android's own key store, and notes are not copied to the Google backup.
+- The versions for Mac, Windows and Linux stay at 0.7.3.
+
 ## 0.7.3 - 2026-12-29
 
 - macOS: Carnet is signed with a Developer ID certificate and notarized by Apple. It opens at first launch without going through System Settings.

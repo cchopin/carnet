@@ -413,6 +413,21 @@ The Linux port is recent. It is built and tested by GitHub Actions (`.github/wor
 
 To build on Linux: Rust, Node.js 20 or later, the `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxdo-dev` and `libdbus-1-dev` libraries, then `npm install` and `npm run tauri build -- --bundles deb,appimage`.
 
+## Carnet on Android
+
+The Android version is a trial version, to download as an APK from [its page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1). It requires Android 9 or later, on a 64-bit ARM device. It has been tried on an emulator, not yet on a real phone.
+
+- **Installing**: Android asks you to allow installs from the browser, and may show a warning, because the app does not come from the Play Store. A new version is installed over the previous one, without touching the notes. Uninstalling Carnet erases the notes from the device: sync first.
+- **Sync**: Carnet contains its own Git, there is nothing else to install. The repository must have an `https://` address; SSH keys are not supported.
+- **Secrets**: the token and the key of an encrypted space are encrypted by Android's own key store (Keystore), never written in clear.
+- **Encrypted space**: it is turned on from a computer. The phone then asks for the key, and the notes arrive with the sync that follows.
+- **Google backup**: Carnet takes no part in it. Your notes only go to your repository.
+- **Back button**: it closes what is open, returns to the list of notes, then sends Carnet to the background.
+- **Deleting**: a phone has no trash, a deleted note is gone at once. Its synced versions stay in the history of the repository.
+- **What is missing**: PDF export, reading the Calendar and updating from Carnet.
+
+To build: JDK 21, the Android SDK with its NDK, then `npx tauri android build --apk --target aarch64 --features git-integre`. The published APK is produced by `src-tauri/android/produire.sh`, which signs it with Carnet's key.
+
 ## Data
 
 - Configuration: `~/Library/Application Support/Carnet/config.json` (list of spaces), `%APPDATA%\Carnet\config.json` on Windows, `~/.config/carnet/config.json` on Linux. For trials, these variables replace the real locations:
