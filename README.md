@@ -6,7 +6,7 @@
 
 Carnet est une application de prise de notes pour Mac, Windows et Linux, avec une version d'essai pour Android et une version iPhone et iPad en préparation. Elle est pensée pour les métiers techniques : administration de bases de données, exploitation, sécurité. Tout ce dont on a besoin au quotidien est intégré d'office, sans extension à installer ni compte à créer.
 
-![Carnet : une note de projet avec un tableau et un diagramme, la barre latérale et ses dossiers](docs/captures/projet.png)
+![Carnet en action : une note se met en forme pendant la saisie, ses actions rejoignent la liste des actions ouvertes, et tout est synchronisé avec un dépôt Git](docs/captures/demo.gif)
 
 Site : [carnet.tely.info](https://carnet.tely.info/)
 
