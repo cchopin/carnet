@@ -6,6 +6,7 @@
 
 - macOS : Carnet est signé avec un certificat Developer ID et notarisé par Apple. Il s'ouvre au premier lancement sans passer par les Réglages Système.
 - Nouvelles versions : sur Mac, Carnet n'installe plus que des versions portant sa propre signature. En passant à cette version, macOS peut redemander une fois l'accès au Calendrier.
+- Linux : une faille d'une bibliothèque de communication avec le bureau (`zbus`, RUSTSEC-2026-0724) est corrigée. Un message mal formé pouvait bloquer les notifications et l'ouverture des liens.
 
 ## 0.7.2 - 2026-12-26
 

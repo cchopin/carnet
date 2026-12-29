@@ -1,0 +1,7 @@
+[advisories]
+ignore = [
+  # Corrigée dans zbus 5.19.2 et 6.10.0, que Carnet emploie sous Linux. Reste zbus 4.4.0, une
+  # dépendance facultative de `keyring` citée dans Cargo.lock et jamais compilée : le contrôle
+  # GitHub le vérifie avant l'audit.
+  "RUSTSEC-2026-0724",
+]

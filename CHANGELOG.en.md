@@ -6,6 +6,7 @@
 
 - macOS: Carnet is signed with a Developer ID certificate and notarized by Apple. It opens at first launch without going through System Settings.
 - New versions: on a Mac, Carnet now only installs versions that carry its own signature. When moving to this version, macOS may ask once more for access to Calendar.
+- Linux: a flaw in a library that talks to the desktop (`zbus`, RUSTSEC-2026-0724) is fixed. A malformed message could block notifications and the opening of links.
 
 ## 0.7.2 - 2026-12-26
 
