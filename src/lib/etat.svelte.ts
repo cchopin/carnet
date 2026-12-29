@@ -4,6 +4,7 @@ import { ask } from "@tauri-apps/plugin-dialog";
 import { tick, untrack } from "svelte";
 import { mobile } from "./plateforme";
 import * as api from "./api";
+import { appelerLeClavier } from "./clavier";
 import { arreterPartages } from "./partage-auto";
 import { dossierParent, estDansDossier, partagesOrphelins, remplacerPrefixe, titre } from "./chemins";
 import { Annuaire, separerEspace } from "./editeur/liens-internes";
@@ -827,7 +828,32 @@ export function basculerRetroliens() {
 export function ouvrirPalette(mode: ModePalette = { genre: "tout" }) {
   etat.recherche = false;
   etat.modePalette = mode;
+  appelerLeClavier();
   etat.palette = true;
+}
+
+/** Capture rapide dans la page, sur téléphone et tablette. */
+export function ouvrirCaptureIci() {
+  appelerLeClavier();
+  etat.dialogueCapture = true;
+}
+
+/** Donne la saisie au nom de la note ouverte. */
+export function renommerNoteOuverte() {
+  appelerLeClavier();
+  etat.renommage = true;
+}
+
+/** Donne la saisie au nom d'une note ou d'un dossier, dans la liste. */
+function renommerDansLaListe(chemin: string) {
+  appelerLeClavier();
+  etat.edition = chemin;
+}
+
+/** Donne la saisie au nom d'un modèle. */
+export function renommerLeModele(nom: string) {
+  appelerLeClavier();
+  etat.modeleEdite = nom;
 }
 
 /** Ouvre le fichier d'un modèle pour le modifier ; il est créé dans l'espace s'il n'y est pas encore. */
@@ -887,7 +913,7 @@ export function menuModele(x: number, y: number, modele: api.Modele) {
   ouvrirMenu(x, y, [
     { libelle: tr("Nouvelle note depuis ce modèle"), action: () => void nouvelleNote(etat.dossierCourant, modele.nom) },
     { libelle: tr("Ouvrir le modèle"), action: () => void voirModele(modele) },
-    ...(modele.chemin && !modele.fourni ? [{ libelle: tr("Renommer"), action: () => (etat.modeleEdite = modele.nom), separateur: true }] : []),
+    ...(modele.chemin && !modele.fourni ? [{ libelle: tr("Renommer"), action: () => renommerLeModele(modele.nom), separateur: true }] : []),
     ...(modele.chemin
       ? [
           {
@@ -969,7 +995,7 @@ export function menuArbre(x: number, y: number, noeud: api.Noeud | null) {
     return;
   }
   const communes: EntreeMenu[] = [
-    { libelle: tr("Renommer"), action: () => (etat.edition = noeud.chemin), separateur: true },
+    { libelle: tr("Renommer"), action: () => renommerDansLaListe(noeud.chemin), separateur: true },
     { libelle: tr("Mettre à la corbeille"), action: () => void supprimer(noeud) },
   ];
   const propres: EntreeMenu[] = noeud.dossier
@@ -1011,6 +1037,7 @@ function deplier(dossier: string) {
 export async function nouvelleNote(dossier: string = etat.dossierCourant, modele: string | null = null) {
   const espace = etat.espaceActif;
   if (!espace) return;
+  appelerLeClavier();
   const chemin = await essayer(() => api.creerNote(espace, dossier, tr("Sans titre"), modele));
   if (chemin === undefined) return;
   fraiches.add(`${espace}:${chemin}`);
@@ -1025,6 +1052,7 @@ export async function nouvelleNote(dossier: string = etat.dossierCourant, modele
 export async function nouveauDossier(dossier: string = etat.dossierCourant) {
   const espace = etat.espaceActif;
   if (!espace) return;
+  appelerLeClavier();
   const chemin = await essayer(() => api.creerDossier(espace, dossier, tr("Nouveau dossier")));
   if (chemin === undefined) return;
   deplier(dossier);
@@ -1198,6 +1226,7 @@ const COMMANDES: Record<string, () => void> = {
   },
   retroliens: () => basculerRetroliens(),
   rechercher: () => {
+    appelerLeClavier();
     etat.recherche = true;
   },
   journal: () => void journal(),
@@ -1227,7 +1256,7 @@ const COMMANDES: Record<string, () => void> = {
   "renommer-note": () => {
     if (etat.actif === null) return;
     etat.vue = "notes";
-    etat.renommage = true;
+    renommerNoteOuverte();
   },
   favori: () => {
     const onglet = ongletActif();

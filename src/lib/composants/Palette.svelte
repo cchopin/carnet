@@ -15,6 +15,7 @@
     nouvelleNote,
     ongletActif,
     ouvrirA,
+    ouvrirCaptureIci,
     ouvrirModele,
     rafraichirArbre,
     pont,
@@ -81,7 +82,7 @@
     return { cle: `c:${identifiant}`, genre: "Commande", libelle, raccourci, action: () => commande(identifiant) };
   }
 
-  const capturer = () => (mobile ? void (etat.dialogueCapture = true) : void api.ouvrirCapture());
+  const capturer = () => (mobile ? ouvrirCaptureIci() : void api.ouvrirCapture());
 
   /** Commandes qui supposent un ordinateur : fichiers enregistrés ailleurs, clavier, fenêtre. */
   const DU_BUREAU = new Set(

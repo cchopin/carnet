@@ -22,6 +22,8 @@
 
   async function preparer() {
     erreur = null;
+    // Dans la page, sans attendre : le clavier d'iOS se refermerait.
+    if (dansLaPage) champ?.focus();
     try {
       const config = await api.lireConfig();
       espaces = config.espaces;

@@ -12,11 +12,13 @@
     menuArbre,
     ongletActif,
     ouvrirNote,
+    pont,
     ranger,
     renommer,
     supprimer,
   } from "../etat.svelte";
   import { zoneDepot, type Depot } from "../depot";
+  import { appelerLeClavier } from "../clavier";
   import { mobile } from "../plateforme";
   import Icone from "./Icone.svelte";
   import Self from "./NoeudArbre.svelte";
@@ -32,6 +34,7 @@
   const enEdition = $derived(etat.edition === noeud.chemin);
   let depot = $state<Depot | null>(null);
   let annule = false;
+  let suite = false;
 
   function activer() {
     if (noeud.dossier) {
@@ -51,8 +54,15 @@
     return zoneDepot((e.clientY - cadre.top) / cadre.height, noeud.dossier, deplie);
   }
 
+  /** Sur un écran tactile, Entrée passe du nom au texte de la note ouverte. */
+  async function nommer(saisie: string) {
+    const ecrire = suite;
+    await renommer(noeud, saisie);
+    if (ecrire) pont.saisir();
+  }
+
   function preparerSaisie(champ: HTMLInputElement) {
-    annule = false;
+    annule = suite = false;
     champ.focus();
     champ.select();
   }
@@ -126,7 +136,11 @@
       onclick={(e) => e.stopPropagation()}
       onkeydown={(e) => {
         e.stopPropagation();
-        if (e.key === "Enter") e.currentTarget.blur();
+        if (e.key === "Enter") {
+          suite = mobile && actif && !noeud.dossier;
+          if (suite) appelerLeClavier();
+          e.currentTarget.blur();
+        }
         if (e.key === "Escape") {
           annule = true;
           e.currentTarget.blur();
@@ -134,7 +148,7 @@
       }}
       onblur={(e) => {
         if (annule) etat.edition = null;
-        else void renommer(noeud, e.currentTarget.value);
+        else void nommer(e.currentTarget.value);
       }}
     />
   {:else}

@@ -2,7 +2,8 @@
   import { tr } from "../langue";
   import { nomDeBase, titre } from "../chemins";
   import { ecran } from "../ecran.svelte";
-  import { etat, ongletActif, ouvrirPalette, pont, renommerChemin } from "../etat.svelte";
+  import { etat, ongletActif, ouvrirPalette, pont, renommerChemin, renommerNoteOuverte } from "../etat.svelte";
+  import { appelerLeClavier } from "../clavier";
   import Icone from "./Icone.svelte";
   import IndicateurSynchro from "./IndicateurSynchro.svelte";
 
@@ -39,12 +40,14 @@
       use:preparer
       onkeydown={(e) => {
         if (e.key === "Escape") annule = true;
-        if (e.key === "Enter" || e.key === "Escape") e.currentTarget.blur();
+        // Le relais prend le curseur au champ, et le garde pour la note pendant le renommage.
+        if (e.key === "Enter") appelerLeClavier();
+        if (e.key === "Escape") e.currentTarget.blur();
       }}
       onblur={(e) => void valider(e.currentTarget.value)}
     />
   {:else}
-    <button class="nom" disabled={!onglet || etat.vue !== "notes"} aria-label={tr("Renommer la note")} onclick={() => (etat.renommage = true)}>
+    <button class="nom" disabled={!onglet || etat.vue !== "notes"} aria-label={tr("Renommer la note")} onclick={renommerNoteOuverte}>
       {nom}
     </button>
   {/if}

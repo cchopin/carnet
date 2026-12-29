@@ -2,7 +2,7 @@
   import { tr } from "../langue";
   import { titre } from "../chemins";
   import { couleurEspace } from "../espaces";
-  import { actualiserPartagees, basculerFavori, estPartagee, etat, ongletActif, renommerChemin } from "../etat.svelte";
+  import { actualiserPartagees, basculerFavori, estPartagee, etat, ongletActif, renommerChemin, renommerNoteOuverte } from "../etat.svelte";
   import { synchro } from "../synchro.svelte";
   import Icone from "./Icone.svelte";
 
@@ -75,7 +75,7 @@
         />
       {:else}
         <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <span class="courant" title={tr("Double-clic ou F2 pour renommer")} ondblclick={() => (etat.renommage = true)}>
+        <span class="courant" title={tr("Double-clic ou F2 pour renommer")} ondblclick={renommerNoteOuverte}>
           {titre(partie)}
         </span>
       {/if}

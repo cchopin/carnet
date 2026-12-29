@@ -18,7 +18,9 @@
     menuFavori,
     menuModele,
     menuNouvelleNote,
+    ouvrirCaptureIci,
     ouvrirPalette,
+    renommerLeModele,
     renommerModele,
     supprimerModele,
     voirModele,
@@ -123,7 +125,7 @@
     </button>
   </div>
   {#if mobile}
-    <button class="raccourci" onclick={() => (etat.dialogueCapture = true)}>
+    <button class="raccourci" onclick={ouvrirCaptureIci}>
       <Icone nom="plus" taille={15} />
       {tr("Capture rapide")}
     </button>
@@ -306,7 +308,7 @@
                     <Icone nom="note-plus" taille={14} />
                   </button>
                   {#if modele.chemin && !modele.fourni}
-                    <button class="outil" title={tr("Renommer le modèle")} aria-label={`Renommer le modèle ${modele.nom}`} onclick={() => (etat.modeleEdite = modele.nom)}>
+                    <button class="outil" title={tr("Renommer le modèle")} aria-label={`Renommer le modèle ${modele.nom}`} onclick={() => renommerLeModele(modele.nom)}>
                       <Icone nom="crayon" taille={13} />
                     </button>
                   {/if}
