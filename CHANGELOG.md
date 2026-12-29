@@ -2,7 +2,7 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
-## À venir
+## 0.7.3 - 2026-12-29
 
 - macOS : Carnet est signé avec un certificat Developer ID et notarisé par Apple. Il s'ouvre au premier lancement sans passer par les Réglages Système.
 - Nouvelles versions : sur Mac, Carnet n'installe plus que des versions portant sa propre signature. En passant à cette version, macOS peut redemander une fois l'accès au Calendrier.
