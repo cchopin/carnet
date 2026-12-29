@@ -147,7 +147,7 @@ Ce qui reste visible sur le dépôt distant : les noms des fichiers et des dossi
 Limites :
 
 - Le chiffrement ne se désactive pas depuis Carnet.
-- La clé est rangée dans le Trousseau par l'outil `security` de macOS. Elle est donc lisible par les programmes lancés sous votre session sans demande de confirmation, comme le sont déjà les notes en clair sur le disque. Ce choix évite une demande d'autorisation à chaque nouvelle version de l'application, signée ad hoc.
+- La clé est rangée dans le Trousseau par l'outil `security` de macOS. Elle est donc lisible par les programmes lancés sous votre session sans demande de confirmation, comme le sont déjà les notes en clair sur le disque. Ce choix évite les demandes d'autorisation du Trousseau.
 - La détection de secrets continue d'examiner les notes en clair avant chaque commit.
 
 ### Notes de réunion
@@ -236,11 +236,12 @@ Carnet contient le français et l'anglais : interface, menus, messages d'erreur,
 
 Au lancement, Carnet demande à GitHub quelle est la dernière version publiée. S'il y en a une plus récente, « Version X disponible » apparaît en bas de la barre latérale. Le menu Aide > « Chercher une nouvelle version... » fait la même recherche à la demande.
 
-- **Sur un Mac Apple Silicon** : « Installer » télécharge l'archive depuis la page des versions du dépôt, compare son empreinte SHA-256 à celle que GitHub annonce, vérifie la signature et le numéro de version de l'application reçue, puis la met à la place de celle qui tourne. « Relancer Carnet » enregistre les notes, envoie ce qui attend, quitte et rouvre la nouvelle version. « Plus tard » ne change rien.
+- **Sur un Mac Apple Silicon** : « Installer » télécharge l'archive depuis la page des versions du dépôt, compare son empreinte SHA-256 à celle que GitHub annonce, vérifie que l'application reçue est signée par Carnet et porte le bon numéro de version, puis la met à la place de celle qui tourne. « Relancer Carnet » enregistre les notes, envoie ce qui attend, quitte et rouvre la nouvelle version. « Plus tard » ne change rien.
 - **Sous Linux avec l'AppImage, sous Windows avec la version portable** : « Installer » télécharge le nouveau fichier de la même façon, compare son empreinte, puis le met à la place de celui qui tourne. Il n'y a ni signature ni numéro de version à lire dans ces fichiers : l'empreinte annoncée par GitHub fait foi. « Relancer Carnet » ouvre la nouvelle version une fois l'ancienne arrêtée. Sous Windows, l'ancien programme est gardé à côté sous le nom `Carnet.ancienne` jusqu'au lancement suivant.
 - **Ailleurs** (paquet `.deb`, installation Windows, Mac Intel) : le dialogue ouvre la page de téléchargement.
 - Rien ne s'installe sans un clic. La demande à GitHub ne porte ni token ni donnée de vos notes. La case « Chercher les nouvelles versions au lancement » des réglages la supprime.
-- Limite : l'application est signée ad hoc, sans clé de signature propre à Carnet. L'authenticité d'une version repose donc sur GitHub (connexion https, compte qui publie). macOS peut redemander certaines autorisations après une mise à jour.
+- Sous macOS, l'application est signée avec un certificat Developer ID et notarisée par Apple : Carnet refuse une version signée par quelqu'un d'autre, même publiée sur la page du dépôt. Sous Linux et Windows, l'authenticité repose sur GitHub (connexion https, compte qui publie).
+- En passant d'une version 0.7.2 ou antérieure à une version signée, macOS peut redemander une fois l'accès au Calendrier.
 - Si Carnet n'a pas le droit d'écrire dans le dossier de l'application, l'installation est refusée avec un message et rien n'est modifié.
 
 ### Favoris
@@ -437,7 +438,9 @@ npm run tauri dev
 npm run tauri build
 ```
 
-L'application est produite dans `src-tauri/target/release/bundle/macos/Carnet.app`, avec une signature ad hoc.
+L'application est produite dans `src-tauri/target/release/bundle/macos/Carnet.app`, avec une signature ad hoc : elle convient pour ce Mac, pas pour être distribuée.
+
+L'archive publiée est produite par `src-tauri/macos/produire.sh`, qui signe l'application et la fait notariser. Il faut pour cela le certificat Developer ID de Carnet.
 
 ### Tests
 

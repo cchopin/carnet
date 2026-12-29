@@ -113,7 +113,7 @@ You need an Apple Silicon Mac running macOS 12 or later.
 
 1. Download the archive of the [latest version](https://github.com/cchopin/carnet/releases/latest): `Carnet-<version>-macos-arm64.zip`.
 2. Unzip it and drag `Carnet.app` into Applications.
-3. At first launch, macOS refuses to open the app, because it is not signed by an identified developer. Allow it in System Settings > Privacy & Security > "Open Anyway".
+3. At first launch, macOS points out that the app comes from the internet: click "Open". Carnet is signed, and checked by Apple (notarization).
 
 Carnet then offers to create your first spaces, to open an existing folder of notes, to import an Obsidian vault or to discover the app in the example space. When a new version is released, Carnet announces it and installs it if you ask.
 

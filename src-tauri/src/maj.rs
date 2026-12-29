@@ -3,8 +3,8 @@
 //!
 //! Rien ne s'installe sans un clic. La requête ne porte ni token ni donnée de l'utilisateur.
 //! L'archive vient de la page des versions du dépôt, en https ; son empreinte SHA-256 est
-//! comparée à celle que GitHub annonce. La signature étant ad hoc, l'authenticité repose sur
-//! GitHub et sur le compte qui publie, pas sur une clé de signature propre à Carnet.
+//! comparée à celle que GitHub annonce. Sous macOS, l'application doit aussi porter la signature
+//! Developer ID de Carnet ; ailleurs, l'authenticité repose sur GitHub et sur le compte qui publie.
 //!
 //! Carnet sait se remplacer quand il tient en un seul objet que l'utilisateur peut écrire :
 //! l'application de macOS, le fichier AppImage sous Linux, le `Carnet.exe` portable sous Windows.
@@ -24,6 +24,13 @@ const DEPOT: &str = "cchopin/carnet";
 const DEPOTS: [&str; 2] = [DEPOT, "cchopin/calepin"];
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 const IDENTIFIANT: &str = "app.carnet.bureau";
+/// Ce que doit prouver la signature d'une nouvelle version : un certificat Developer ID délivré par
+/// Apple (les deux champs numérotés) à l'équipe de Carnet, pour cette application.
+#[cfg(target_os = "macos")]
+const SIGNATURE_ATTENDUE: &str = "=identifier \"app.carnet.bureau\" and anchor apple generic \
+     and certificate 1[field.1.2.840.113635.100.6.2.6] exists \
+     and certificate leaf[field.1.2.840.113635.100.6.1.13] exists \
+     and certificate leaf[subject.OU] = \"B33LW5DXTG\"";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Archive installable par Carnet lui-même.
@@ -229,6 +236,17 @@ fn commence_comme(fichier: &Path, appimage: bool) -> Resultat<bool> {
     Ok(if appimage { debut.starts_with(b"\x7fELF") && debut.get(8..11) == Some(b"AI\x02") } else { debut.starts_with(b"MZ") })
 }
 
+/// Refuse une application abîmée, ou qui n'est pas signée par l'équipe de Carnet.
+#[cfg(target_os = "macos")]
+fn verifier_signature(application: &Path) -> Resultat<()> {
+    let options = ["--verify", "--deep", "--strict", "-R", SIGNATURE_ATTENDUE];
+    let mut arguments: Vec<&std::ffi::OsStr> = options.iter().map(AsRef::as_ref).collect();
+    arguments.push(application.as_os_str());
+    outil("/usr/bin/codesign", &arguments)
+        .map(drop)
+        .map_err(|_| Erreur::message("la signature de l'application téléchargée n'est pas celle de Carnet : rien n'a été installé"))
+}
+
 /// Télécharge la version, la vérifie et la met à la place de l'application en cours.
 /// L'application en cours continue de tourner ; la nouvelle prend effet au prochain lancement.
 /// Renvoie le chemin de l'application.
@@ -245,8 +263,7 @@ pub fn installer(disponible: &Disponible) -> Resultat<PathBuf> {
     if !nouvelle.is_dir() || nouvelle.is_symlink() {
         return Err(Erreur::message("l'archive ne contient pas l'application attendue : rien n'a été installé"));
     }
-    outil("/usr/bin/codesign", &["--verify".as_ref(), "--deep".as_ref(), "--strict".as_ref(), nouvelle.as_os_str()])
-        .map_err(|_| Erreur::message("l'application téléchargée est abîmée (signature invalide) : rien n'a été installé"))?;
+    verifier_signature(&nouvelle)?;
     let fiche = nouvelle.join("Contents").join("Info.plist");
     let lue = |cle: &str| outil("/usr/bin/plutil", &["-extract".as_ref(), cle.as_ref(), "raw".as_ref(), fiche.as_os_str()]);
     if lue("CFBundleIdentifier")? != IDENTIFIANT || lue("CFBundleShortVersionString")? != disponible.version {
@@ -491,6 +508,24 @@ mod tests {
         let fichier = d.path().join("f");
         std::fs::write(&fichier, "abc").unwrap();
         assert_eq!(empreinte(&fichier).unwrap(), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn refuse_une_application_que_carnet_n_a_pas_signee() {
+        // Signée par Apple, donc valide, mais pas par l'équipe de Carnet.
+        assert!(verifier_signature(Path::new("/System/Applications/Calculator.app")).is_err());
+        // Signée ad hoc avec le bon identifiant.
+        let d = tempfile::tempdir().unwrap();
+        let programme = d.path().join("carnet");
+        std::fs::copy("/usr/bin/true", &programme).unwrap();
+        let options = ["--force", "--sign", "-", "--identifier", IDENTIFIANT];
+        let mut arguments: Vec<&std::ffi::OsStr> = options.iter().map(AsRef::as_ref).collect();
+        arguments.push(programme.as_os_str());
+        outil("/usr/bin/codesign", &arguments).unwrap();
+        assert!(verifier_signature(&programme).is_err());
+        // La condition elle-même est lisible par `codesign` : sans cela, tout serait refusé.
+        outil("/usr/bin/csreq", &["-r".as_ref(), SIGNATURE_ATTENDUE.as_ref(), "-t".as_ref()]).unwrap();
     }
 
     #[test]

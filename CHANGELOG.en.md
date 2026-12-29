@@ -2,6 +2,11 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## Unreleased
+
+- macOS: Carnet is signed with a Developer ID certificate and notarized by Apple. It opens at first launch without going through System Settings.
+- New versions: on a Mac, Carnet now only installs versions that carry its own signature. When moving to this version, macOS may ask once more for access to Calendar.
+
 ## 0.7.2 - 2026-12-26
 
 - Encryption: an empty note no longer blocks sync when another computer writes in it. It now stays empty in the repository, where its size already showed it was empty; empty notes encrypted by an earlier version are replaced at the next sync. Install this version on all your computers.

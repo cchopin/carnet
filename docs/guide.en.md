@@ -151,7 +151,7 @@ What remains visible on the remote repository: the names of files and folders, t
 Limits:
 
 - Encryption cannot be turned off from Carnet.
-- The key is stored in the Keychain by the macOS `security` tool. It can therefore be read by the programs running in your session without asking for confirmation, as the unencrypted notes on the disk already can. This choice avoids an authorization request at each new version of the app, which is signed ad hoc.
+- The key is stored in the Keychain by the macOS `security` tool. It can therefore be read by the programs running in your session without asking for confirmation, as the unencrypted notes on the disk already can. This choice avoids authorization requests from the Keychain.
 - Secret detection still examines the unencrypted notes before each commit.
 
 ### Meeting notes
@@ -240,11 +240,12 @@ Carnet includes both French and English: interface, menus, error messages, built
 
 At launch, Carnet asks GitHub which version is the latest published. If there is a newer one, "Version X available" appears at the bottom of the sidebar. The Help menu > "Check for a new version..." does the same check on demand.
 
-- **On an Apple Silicon Mac**: "Install" downloads the archive from the releases page of the repository, compares its SHA-256 fingerprint with the one GitHub announces, checks the signature and the version number of the app received, then puts it in place of the one that is running. "Restart Carnet" saves the notes, sends what is pending, quits and opens the new version. "Later" changes nothing.
+- **On an Apple Silicon Mac**: "Install" downloads the archive from the releases page of the repository, compares its SHA-256 fingerprint with the one GitHub announces, checks that the app received is signed by Carnet and carries the right version number, then puts it in place of the one that is running. "Restart Carnet" saves the notes, sends what is pending, quits and opens the new version. "Later" changes nothing.
 - **On Linux with the AppImage, on Windows with the portable version**: "Install" downloads the new file the same way, compares its fingerprint, then puts it in place of the one that is running. These files carry no signature or version number to read: the fingerprint announced by GitHub is what counts. "Restart Carnet" opens the new version once the old one has stopped. On Windows, the old program is kept next to it as `Carnet.ancienne` until the next launch.
 - **Elsewhere** (`.deb` package, installed Windows version, Intel Macs): the dialog opens the download page.
 - Nothing is installed without a click. The request to GitHub carries no token and no data from your notes. The "Check for new versions at launch" box in the settings removes it.
-- Limit: the app is signed ad hoc, without a signing key of its own. The authenticity of a version therefore rests on GitHub (https connection, account that publishes). macOS may ask again for some permissions after an update.
+- On macOS, the app is signed with a Developer ID certificate and notarized by Apple: Carnet refuses a version signed by someone else, even one published on the page of the repository. On Linux and Windows, authenticity rests on GitHub (https connection, account that publishes).
+- When moving from version 0.7.2 or earlier to a signed version, macOS may ask once more for access to Calendar.
 - If Carnet is not allowed to write in the folder of the app, the installation is refused with a message and nothing is changed.
 
 ### Favorites
@@ -448,7 +449,9 @@ npm run tauri dev
 npm run tauri build
 ```
 
-The app is produced in `src-tauri/target/release/bundle/macos/Carnet.app`, with an ad hoc signature.
+The app is produced in `src-tauri/target/release/bundle/macos/Carnet.app`, with an ad hoc signature: fine for this Mac, not for distribution.
+
+The published archive is produced by `src-tauri/macos/produire.sh`, which signs the app and has it notarized. This requires Carnet's Developer ID certificate.
 
 ### Tests
 

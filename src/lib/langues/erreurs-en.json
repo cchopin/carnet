@@ -242,7 +242,7 @@
       ["impossible d'écrire dans {0} ({1}) : installez la version à la main","cannot write to {0} ({1}): install the version by hand"],
       ["le fichier téléchargé ne correspond pas à l'empreinte annoncée par GitHub : rien n'a été installé","the downloaded file does not match the fingerprint announced by GitHub: nothing was installed"],
       ["l'archive ne contient pas l'application attendue : rien n'a été installé","the archive does not contain the expected app: nothing was installed"],
-      ["l'application téléchargée est abîmée (signature invalide) : rien n'a été installé","the downloaded app is damaged (invalid signature): nothing was installed"],
+      ["la signature de l'application téléchargée n'est pas celle de Carnet : rien n'a été installé","the signature of the downloaded app is not Carnet's: nothing was installed"],
       ["l'archive ne contient pas la version annoncée : rien n'a été installé","the archive does not contain the announced version: nothing was installed"]
     ]
   },
