@@ -15,6 +15,7 @@ npm test                                        # tests et règles de l'interfac
 cd src-tauri
 cargo clippy --all-targets -- -D warnings       # règles Rust
 cargo test                                      # tests Rust
+cargo test --features git-integre --test git_integre   # Git intégré
 ```
 
 Le flux GitHub « Contrôle » (`.github/workflows/controle.yml`) relance tout cela à chaque envoi sur
@@ -47,6 +48,7 @@ pour l'exécuter, le flux « Relance » (`.github/workflows/relance.yml`) le rel
 | Une opération Git prend le verrou du dépôt (`git::verrouiller`, un fichier du dossier de configuration), dans l'application comme en ligne de commande. | Deux programmes qui synchronisent le même dépôt de front le laisseraient dans un état inattendu. | `commandes.rs`, `cli.rs` |
 | Les programmes externes (git, curl, security) sont lancés par `systeme::commande`, avec des arguments séparés, jamais par un interpréteur de commandes. | Pas d'injection de commande. | `regles.test.ts` |
 | Git n'accepte que les transports `https`, `ssh` et `file`, ne pose jamais de question, et les adresses de dépôt sont validées (`git::valider_url`). | Une adresse `ext::` ou commençant par `-` exécuterait une commande. | `git.rs` (tests), `regles.test.ts` |
+| Le Git intégré (`git_integre.rs`, pour iOS et Android, absent de l'application de bureau) ne donne le token qu'à l'hôte du dépôt, en https, refuse un réglage de chiffrement retiré ou changé, contrôle que tout ce qui part d'un espace chiffré l'est, et n'écrase ni ne supprime une version sans la garder. | Sans le programme `git`, ces protections sont à la charge de Carnet. | `tests/git_integre.rs` |
 | curl est celui du système, limité à `https`, sans fichier de configuration personnel. | Pas de redirection vers un autre protocole. | `regles.test.ts` |
 | Les tokens et les clés vivent dans le Trousseau (ou le Gestionnaire d'identification, ou le trousseau du bureau sous Linux, où Carnet est lui-même l'assistant d'identification de Git). Ils passent aux programmes par l'environnement ou l'entrée standard, jamais par les arguments, et sont masqués dans les messages d'erreur. | Les arguments d'un programme sont visibles des autres. | `partage.rs`, `git.rs`, `identifiants.rs` (tests) |
 | Une nouvelle version n'est installée que depuis la page des versions du dépôt (sous son nom, `cchopin/carnet`, ou sous l'ancien, `cchopin/calepin`), après vérification de l'empreinte ; sous macOS, aussi de la signature, qui doit être celle de l'équipe Developer ID de Carnet, et du numéro de version ; sous Linux et Windows, du début du fichier, qui doit être celui d'une AppImage ou d'un programme Windows. La version est redemandée à GitHub, jamais reprise de l'interface. | L'installation remplace l'application. | `maj.rs` (tests) |

@@ -285,5 +285,21 @@
     "messages": [
       ["{0} a échoué : {1}","{0} failed: {1}"]
     ]
+  },
+  {
+    "section": "Git intégré (iOS, Android)",
+    "messages": [
+      ["le dossier de destination n'est pas vide","the destination folder is not empty"],
+      ["accès refusé par le dépôt distant : vérifiez le token","access denied by the remote repository: check the token"],
+      ["le certificat du dépôt distant n'est pas valide","the certificate of the remote repository is not valid"],
+      ["dépôt distant injoignable : {0}","the remote repository cannot be reached: {0}"],
+      ["dépôt Git : {0}","Git repository: {0}"],
+      ["l'espace change sans arrêt pendant la synchronisation : réessayez dans un instant","the space keeps changing during the sync: try again in a moment"],
+      ["sur cet appareil, l'adresse du dépôt doit commencer par https://","on this device, the address of the repository must start with https://"],
+      ["l'espace n'est sur aucune branche","the space is not on any branch"],
+      ["envoi refusé par le dépôt distant : {0}","push refused by the remote repository: {0}"],
+      ["le dépôt contient un nom de fichier illisible : renommez-le depuis un ordinateur","the repository contains an unreadable file name: rename it from a computer"],
+      ["envoi refusé : {0} n'est pas chiffré","push refused: {0} is not encrypted"]
+    ]
   }
 ]

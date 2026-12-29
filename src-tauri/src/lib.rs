@@ -13,6 +13,8 @@ pub mod systeme;
 pub mod ordre;
 pub mod fichiers;
 pub mod git;
+#[cfg(feature = "git-integre")]
+pub mod git_integre;
 #[cfg(target_os = "linux")]
 pub mod identifiants;
 pub mod journal;

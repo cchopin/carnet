@@ -14,6 +14,7 @@ npm test                                        # interface tests and rules
 cd src-tauri
 cargo clippy --all-targets -- -D warnings       # Rust rules
 cargo test                                      # Rust tests
+cargo test --features git-integre --test git_integre   # built-in Git
 ```
 
 The GitHub workflow "Contrôle" (`.github/workflows/controle.yml`) runs all of this again at each push
@@ -46,6 +47,7 @@ to run it, the "Relance" workflow (`.github/workflows/relance.yml`) runs it agai
 | A Git operation takes the lock of the repository (`git::verrouiller`, a file in the configuration folder), in the app as on the command line. | Two programs syncing the same repository at the same time would leave it in an unexpected state. | `commandes.rs`, `cli.rs` |
 | External programs (git, curl, security) are launched by `systeme::commande`, with separate arguments, never through a shell. | No command injection. | `regles.test.ts` |
 | Git only accepts the `https`, `ssh` and `file` transports, never asks a question, and repository addresses are validated (`git::valider_url`). | An `ext::` address, or one starting with `-`, would execute a command. | `git.rs` (tests), `regles.test.ts` |
+| The built-in Git (`git_integre.rs`, for iOS and Android, absent from the desktop app) gives the token only to the host of the repository, over https, refuses an encryption setting that was removed or changed, checks that everything leaving an encrypted space is encrypted, and never overwrites or deletes a version without keeping it. | Without the `git` program, these protections are up to Carnet. | `tests/git_integre.rs` |
 | curl is the one of the system, limited to `https`, without a personal configuration file. | No redirection to another protocol. | `regles.test.ts` |
 | Tokens and keys live in the Keychain (or the Credential Manager, or the desktop keyring on Linux, where Carnet is itself the Git credential helper). They are passed to programs through the environment or standard input, never through arguments, and are masked in error messages. | The arguments of a program are visible to others. | `partage.rs`, `git.rs`, `identifiants.rs` (tests) |
 | A new version is only installed from the releases page of the repository (under its name, `cchopin/carnet`, or its former one, `cchopin/calepin`), after checking the fingerprint; on macOS, also the signature, which must be that of Carnet's Developer ID team, and the version number; on Linux and Windows, the start of the file, which must be that of an AppImage or of a Windows program. The version is requested again from GitHub, never taken from the interface. | The installation replaces the app. | `maj.rs` (tests) |

@@ -333,10 +333,10 @@ pub mod filtre {
     /// à un chemin, l'objet Git chiffré qui lui correspond. age ne donne jamais deux fois le
     /// même chiffré ; sans cette mémoire, Git croirait modifiée une note qui ne l'est pas.
     /// Elle ne contient que des empreintes, aucun contenu.
-    struct Memoire {
+    pub(crate) struct Memoire {
         fichier: PathBuf,
         sha256: bool,
-        connus: HashMap<String, String>,
+        pub(crate) connus: HashMap<String, String>,
     }
 
     impl Memoire {
@@ -351,8 +351,13 @@ pub mod filtre {
             }
             let texte = String::from_utf8_lossy(&sortie.stdout).into_owned();
             let mut lignes = texte.lines();
-            let dossier = PathBuf::from(lignes.next()?).join("carnet");
-            let sha256 = lignes.next()? == "sha256";
+            let depot = PathBuf::from(lignes.next()?);
+            Self::ouvrir_dans(&depot, lignes.next()? == "sha256")
+        }
+
+        /// Mémoire du dépôt dont voici le dossier `.git`.
+        pub(crate) fn ouvrir_dans(depot: &Path, sha256: bool) -> Option<Self> {
+            let dossier = depot.join("carnet");
             fs::create_dir_all(&dossier).ok()?;
             let fichier = dossier.join("chiffres");
             // Un dépôt reçu avec son `.git` ne détourne pas cette écriture.
@@ -378,7 +383,7 @@ pub mod filtre {
             Some(Memoire { fichier, sha256, connus })
         }
 
-        fn cle(destinataire: &str, chemin: &str, clair: &[u8]) -> String {
+        pub(crate) fn cle(destinataire: &str, chemin: &str, clair: &[u8]) -> String {
             let mut condense = Sha256::new();
             condense.update(destinataire.as_bytes());
             condense.update([0]);
@@ -400,6 +405,10 @@ pub mod filtre {
 
         fn retenir(&mut self, cle: String, chiffre: &[u8]) {
             let objet = self.objet(chiffre);
+            self.retenir_objet(cle, objet);
+        }
+
+        pub(crate) fn retenir_objet(&mut self, cle: String, objet: String) {
             if self.connus.get(&cle) == Some(&objet) {
                 return;
             }

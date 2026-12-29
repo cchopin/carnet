@@ -8,6 +8,10 @@ edition = "2021"
 name = "carnet_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
+[features]
+# Absent de l'application de bureau, qui garde le `git` du système.
+git-integre = ["dep:git2", "dep:icu_normalizer"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
@@ -30,6 +34,9 @@ age = "0.13"
 sha1 = "0.11"
 tempfile = "3"
 sys-locale = "0.3.2"
+# Git intégré, pour les systèmes sans programme `git` (iOS, Android) : voir `git_integre.rs`.
+git2 = { version = "0.22", default-features = false, features = ["https", "vendored-libgit2"], optional = true }
+icu_normalizer = { version = "2", optional = true }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6"

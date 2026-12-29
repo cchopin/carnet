@@ -42,6 +42,11 @@ jobs:
       - name: Tests Rust
         working-directory: src-tauri
         run: cargo test --locked --no-fail-fast
+      - name: Git intégré (iOS, Android)
+        working-directory: src-tauri
+        run: |
+          cargo clippy --features git-integre --all-targets --locked -- -D warnings
+          cargo test --features git-integre --test git_integre --locked
       - name: Audit des dépendances Rust
         working-directory: src-tauri
         run: |

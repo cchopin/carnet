@@ -492,7 +492,7 @@ pub fn definir_distant(racine: &Path, url: Option<&str>) -> Resultat<()> {
     Ok(())
 }
 
-fn hote_https(url: &str) -> Resultat<&str> {
+pub(crate) fn hote_https(url: &str) -> Resultat<&str> {
     url.strip_prefix("https://")
         .and_then(|reste| reste.split('/').next())
         .map(|h| h.rsplit('@').next().unwrap_or(h))
@@ -562,7 +562,7 @@ fn avec_identite<'a>(racine: &Path, args: &[&'a str]) -> Resultat<Vec<&'a str>> 
     Ok(complet)
 }
 
-const TAILLE_MAX_ANALYSE: u64 = 2 * 1024 * 1024;
+pub(crate) const TAILLE_MAX_ANALYSE: u64 = 2 * 1024 * 1024;
 
 /// Secrets présents dans les fichiers ajoutés ou modifiés de l'index.
 fn secrets_indexes(racine: &Path) -> Resultat<Vec<Trouvaille>> {
@@ -876,12 +876,15 @@ fn objets_en_clair(racine: &Path, objets: &[(String, String)]) -> Resultat<Vec<S
 
 /// Vrai pour un fichier ordinaire que le filtre doit chiffrer.
 fn a_chiffrer(mode: &str, chemin: &str) -> bool {
+    mode.starts_with("100") && contenu_chiffre(chemin)
+}
+
+/// Vrai si le contenu de ce fichier est chiffré dans le dépôt d'un espace chiffré.
+pub(crate) fn contenu_chiffre(chemin: &str) -> bool {
     // Comme dans `.gitattributes` : `.gitignore` et `.gitattributes` restent en clair dans tous
     // les dossiers, le réglage du chiffrement seulement à la racine.
     let nom = chemin.rsplit('/').next().unwrap_or(chemin);
-    mode.starts_with("100")
-        && !chiffrement::EN_CLAIR.contains(&chemin)
-        && !matches!(nom, ".gitignore" | ".gitattributes")
+    !chiffrement::EN_CLAIR.contains(&chemin) && !matches!(nom, ".gitignore" | ".gitattributes")
 }
 
 /// Fichiers d'un arbre Git dont le contenu n'est pas chiffré.
@@ -1239,13 +1242,18 @@ pub fn conflits(racine: &Path) -> Resultat<Vec<Conflit>> {
 
 /// Nom libre pour la copie locale : « note (version locale 2026-12-09 14h30).md ».
 fn chemin_copie(original: &Path, horodatage: &str) -> PathBuf {
+    nom_de_copie(original, horodatage, Path::exists)
+}
+
+/// Le premier nom de copie que `pris` ne refuse pas.
+pub(crate) fn nom_de_copie(original: &Path, horodatage: &str, pris: impl Fn(&Path) -> bool) -> PathBuf {
     let base = original.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
     let extension = original.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default();
     let mut n = 1;
     loop {
         let suffixe = if n == 1 { String::new() } else { format!(" {n}") };
         let candidat = original.with_file_name(format!("{base} (version locale {horodatage}{suffixe}){extension}"));
-        if !candidat.exists() {
+        if !pris(&candidat) {
             return candidat;
         }
         n += 1;
