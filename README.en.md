@@ -6,9 +6,9 @@
 
 Carnet is a note-taking app for Mac, Windows and Linux, with a trial version for Android and an iPhone and iPad version on its way. It is designed for technical jobs: database administration, operations, security. Everything needed day to day is built in, with no extension to install and no account to create.
 
-![Carnet in English: the example space, its folders and its home note](docs/captures/accueil-en.png)
+![Carnet in use: a note takes shape as it is typed, its actions join the list of open actions, and everything is synced to a Git repository](docs/captures/demo-en.gif)
 
-Carnet speaks French and English: it follows the language of the system, and a menu lets you change it at any time. The other screenshots on this page show the French version.
+Carnet speaks French and English: it follows the language of the system, and a menu lets you change it at any time.
 
 Website: [carnet.tely.info](https://carnet.tely.info/en/)
 
@@ -32,9 +32,9 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 
 | Tables edited like a grid | Highlighted code, ready to copy |
 |---|---|
-| ![A Markdown table shown as a grid, with code and formatting in the cells](docs/captures/tableaux-en.png) | ![Highlighted SQL, Bash, PowerShell and JSON code blocks](docs/captures/code.png) |
+| ![A Markdown table shown as a grid, with code and formatting in the cells](docs/captures/tableaux-en.png) | ![Highlighted SQL, Bash, PowerShell and JSON code blocks](docs/captures/code-en.png) |
 
-![Two Mermaid diagrams rendered in the note: a flowchart and a sequence diagram](docs/captures/diagrammes.png)
+![Two Mermaid diagrams rendered in the note: a flowchart and a sequence diagram](docs/captures/diagrammes-en.png)
 
 ### Find and link
 
@@ -46,7 +46,7 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 
 | The palette: everything is a few letters away | Backlinks: what mentions this note |
 |---|---|
-| ![The command palette offers notes, commands and the creation of a note](docs/captures/palette.png) | ![The backlinks panel lists the notes that mention the open note](docs/captures/retroliens.png) |
+| ![The command palette offers notes, commands and the creation of a note](docs/captures/palette-en.png) | ![The backlinks panel lists the notes that mention the open note](docs/captures/retroliens-en.png) |
 
 ### Keep track of what is to be done
 
@@ -103,7 +103,7 @@ At first launch, open the **example space** (link on the welcome screen, or the 
 
 | Choose the vault | Read the report |
 |---|---|
-| ![The import window: the vault, the name of the space and its folder](docs/captures/import-obsidian.png) | ![The import report: notes, images, templates, rewritten links and one image missing from the vault](docs/captures/import-obsidian-bilan-en.png) |
+| ![The import window: the vault, the name of the space and its folder](docs/captures/import-obsidian-en.png) | ![The import report: notes, images, templates, rewritten links and one image missing from the vault](docs/captures/import-obsidian-bilan-en.png) |
 
 What is converted and what is not is detailed in the [guide](docs/guide.en.md#importing-an-obsidian-vault).
 
@@ -176,6 +176,8 @@ npm run tauri build    # produce the app
 Carnet is written in Rust and TypeScript, with Tauri 2, Svelte 5 and CodeMirror 6. The code, its comments and its identifiers are in French.
 
 The website is built by `node site/construire.mjs`: its home page is in `site/`, the rest comes from `docs/`.
+
+If Carnet is useful to you, a star helps other people find it.
 
 ## License
 

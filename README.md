@@ -176,6 +176,8 @@ Carnet est écrit en Rust et en TypeScript, avec Tauri 2, Svelte 5 et CodeMirror
 
 Le site est construit par `node site/construire.mjs` : sa page d'accueil est dans `site/`, le reste vient de `docs/`.
 
+Si Carnet vous est utile, une étoile aide d'autres personnes à le trouver.
+
 ## Licence
 
 [MIT](LICENSE).
