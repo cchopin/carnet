@@ -2,7 +2,7 @@
 
 ## Éditeur
 
-Ce site présente Carnet, un logiciel libre et gratuit. Il est édité à titre personnel et non professionnel. Comme la loi le permet dans ce cas, l'éditeur a choisi de ne pas publier son identité.
+Ce site présente Carnet, un logiciel libre et gratuit. Il est édité à titre personnel et non professionnel. Comme la loi le permet dans ce cas, l'éditeur a choisi de ne pas publier son identité sur ce site. Quand Carnet sera sur l'App Store, Apple y affichera le nom du titulaire du compte développeur.
 
 Pour le contacter : [ouvrir un ticket sur GitHub](https://github.com/cchopin/carnet/issues). Pour une faille de sécurité, suivez plutôt la [procédure privée](../../SECURITY.md).
 

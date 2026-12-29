@@ -2,7 +2,7 @@
 
 ## Publisher
 
-This site presents Carnet, a free and open source app. It is published on a personal, non-professional basis. As French law allows in this case, the publisher has chosen not to disclose their identity.
+This site presents Carnet, a free and open source app. It is published on a personal, non-professional basis. As French law allows in this case, the publisher has chosen not to disclose their identity on this site. Once Carnet is on the App Store, Apple will show the name of the developer account holder there.
 
 To get in touch: [open an issue on GitHub](https://github.com/cchopin/carnet/issues). For a security flaw, please follow the [private procedure](../../SECURITY.md) instead.
 
