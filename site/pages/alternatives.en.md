@@ -6,7 +6,7 @@
 
 | Tool | Where notes live | Sync | End-to-end encryption | Open source | Phone |
 |---|---|---|---|---|---|
-| **Carnet** | Markdown files on your disk | Git, built in, to the repository you choose | Optional; file names remain visible | Yes (MIT) | No |
+| **Carnet** | Markdown files on your disk | Git, built in, to the repository you choose | Optional; file names remain visible | Yes (MIT) | iOS, being tested |
 | **Obsidian** | Markdown files on your disk | Obsidian Sync, from $4 per month (billed yearly), or another method you set up yourself | Yes, with Obsidian Sync | No, but free, even at work | iOS and Android |
 | **Notion** | Notion's servers, in the United States by default | Included | Not advertised: encryption in transit and at rest | No | iOS and Android |
 | **Capacities** | Servers in the European Union, with an offline copy | Included | No, a choice the publisher explains | No | iOS and Android |
@@ -37,7 +37,7 @@ To read or write notes from a script, a shortcut or an AI assistant:
 
 ## What Carnet does not do
 
-- no phone app, and no web version;
+- no phone app to download yet (the one for iPhone and iPad is being tested), and no web version;
 - no plugins, and no real-time writing with others;
 - a young project, with Windows and Linux versions newer than the Mac one;
 - on a Mac, a first launch you have to allow by hand.

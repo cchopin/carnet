@@ -397,7 +397,7 @@ ecrire("/llms.txt", `# Carnet
 
 > ${TEXTES.en.description}
 
-Carnet (French for "notebook") is a desktop app for macOS (Apple Silicon), Windows 10/11 and Linux (x86-64), under the MIT license. It is available in English and in French. It has no plugins, no mobile app and no server of its own: notes are Markdown files synced through a Git repository chosen by the user.
+Carnet (French for "notebook") is a desktop app for macOS (Apple Silicon), Windows 10/11 and Linux (x86-64), under the MIT license. It is available in English and in French. It has no plugins and no server of its own: notes are Markdown files synced through a Git repository chosen by the user. An iPhone and iPad app is being tested; it is not on the App Store yet. There is no Android version.
 
 ## English
 
