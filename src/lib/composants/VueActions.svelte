@@ -134,6 +134,7 @@
     border-bottom: 1px solid var(--bord);
   }
   h1 {
+    white-space: nowrap;
     margin: 0;
     font-size: 16px;
   }
