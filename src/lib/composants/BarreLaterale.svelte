@@ -339,7 +339,7 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    background: var(--fond-lateral);
+    background: var(--fond-lateral) var(--texture-laterale, none);
     border-right: 1px solid var(--bord);
   }
   .poignee {

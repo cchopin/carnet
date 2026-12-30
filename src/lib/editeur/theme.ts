@@ -21,7 +21,7 @@ const couleurs = HighlightStyle.define([
 ]);
 
 const base = EditorView.theme({
-  "&": { height: "100%", fontSize: "15px", backgroundColor: "var(--fond)", color: "var(--texte)" },
+  "&": { height: "100%", fontSize: "15px", backgroundColor: "var(--fond)", backgroundImage: "var(--texture-page, none)", color: "var(--texte)" },
   "&.cm-focused": { outline: "none" },
   ".cm-scroller": { fontFamily: "inherit", lineHeight: "1.6", overflow: "auto" },
   ".cm-content": { maxWidth: "820px", margin: "0 auto", padding: "24px 32px 40vh", caretColor: "var(--texte)" },

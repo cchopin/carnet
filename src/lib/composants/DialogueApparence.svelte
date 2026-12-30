@@ -138,6 +138,8 @@
     box-shadow: 0 0 0 1px var(--accent);
   }
   .apercu {
+    /* La texture du thème en cours ne doit pas déborder sur les autres aperçus. */
+    --texture-laterale: none;
     display: flex;
     height: 74px;
     overflow: hidden;
@@ -179,7 +181,7 @@
     gap: 5px;
     width: 30%;
     padding: 9px 5px;
-    background: var(--fond-lateral);
+    background: var(--fond-lateral) var(--texture-laterale, none) 0 0 / 300px;
     border-right: 1px solid var(--bord);
   }
   .lateral i {

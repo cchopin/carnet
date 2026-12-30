@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import css from "../app.css?raw";
 import dialogue from "./composants/DialogueApparence.svelte?raw";
 import { contraste, lisible, melanger } from "./couleurs";
-import { CONTRASTE_TEXTE, THEMES, themeDe, variables } from "./themes";
+import { extremes } from "./textures";
+import { CONTRASTE_TEXTE, TEXTURE_LATERALE, TEXTURE_PAGE, THEMES, themeDe, variables } from "./themes";
 
 const nomsCss = [...css.slice(0, css.indexOf("@media")).matchAll(/^\s+(--[a-z-]+): (?:#|rgba)/gm)].map((t) => t[1]);
 
@@ -41,7 +42,7 @@ describe("thèmes", () => {
     for (const palette of Object.values(t.palettes!)) expect(palette).toMatch(/^([0-9a-f]{6} ){11}[0-9a-f]{6}$/);
     const v = variables(t, sombre)!;
     // Toute couleur de `app.css` est redéfinie, sauf l'ombre, commune à tous.
-    expect(Object.keys(v).sort()).toEqual([...nomsCss].sort());
+    expect(Object.keys(v).filter((n) => !n.startsWith("--texture")).sort()).toEqual([...nomsCss].sort());
     const lisibles = (texte: string, fond: string) => expect(contraste(v[texte], v[fond]), `${texte} sur ${fond}`).toBeGreaterThanOrEqual(CONTRASTE_TEXTE);
     for (const fond of ["--fond", "--fond-lateral", "--fond-flottant", "--fond-survol", "--fond-actif"])
       for (const texte of ["--texte", "--texte-discret", "--accent"]) lisibles(texte, fond);
@@ -49,5 +50,14 @@ describe("thèmes", () => {
     lisibles("--accent-texte", "--accent");
     lisibles("--erreur-texte", "--erreur-fond");
     expect(contraste(v["--fond"], "#ffffff") > 7).toBe(sombre);
+  });
+
+  it.each(cas.filter(({ t }) => t.nappes))("$id (sombre : $sombre) : lisible sur sa texture, dessinée sans rien télécharger", ({ t, sombre }) => {
+    const v = variables(t, sombre)!;
+    const nappes = t.nappes![sombre ? "sombre" : "clair"];
+    const fonds = [...extremes(v["--fond"], nappes, TEXTURE_PAGE), ...extremes(v["--fond-lateral"], nappes, TEXTURE_LATERALE)];
+    for (const fond of fonds)
+      for (const texte of ["--texte", "--texte-discret", "--accent"]) expect(contraste(v[texte], fond)).toBeGreaterThanOrEqual(CONTRASTE_TEXTE);
+    for (const nom of ["--texture-page", "--texture-laterale"]) expect(v[nom]).toMatch(/^url\("data:image\/svg\+xml,[^"]+"\)$/);
   });
 });

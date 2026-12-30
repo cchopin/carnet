@@ -3,6 +3,7 @@
 
 import { lisible, melanger, transparente } from "./couleurs";
 import { tr } from "./langue";
+import { extremes, texture, type Nappes } from "./textures";
 
 /** Fond, barre latérale, texte, texte discret, accent, rouge, orange, jaune, vert, cyan, bleu, violet. */
 type Palette = string;
@@ -13,11 +14,13 @@ export interface Theme {
   nom: () => string;
   /** Absentes pour le thème « Carnet ». */
   palettes?: { clair: Palette; sombre: Palette };
+  /** Texture du fond, pour les thèmes qui en ont une. */
+  nappes?: { clair: Nappes; sombre: Nappes };
 }
 
 export const THEME_CARNET = "carnet";
 
-const theme = (id: string, nom: () => string, clair: Palette, sombre: Palette): Theme => ({ id, nom, palettes: { clair, sombre } });
+const theme = (id: string, nom: () => string, clair: Palette, sombre: Palette, nappes?: Theme["nappes"]): Theme => ({ id, nom, palettes: { clair, sombre }, nappes });
 
 export const THEMES: Theme[] = [
   { id: THEME_CARNET, nom: () => "Carnet" },
@@ -78,12 +81,28 @@ export const THEMES: Theme[] = [
   theme("contraste", () => tr("Contraste élevé"),
     "ffffff f2f2f2 000000 3d3d3d 0040c0 a80000 8f3a00 6b5000 005c00 00566b 0040c0 6a00a8",
     "000000 0d0d0d ffffff cfcfcf ffd60a ff8f8f ffb570 ffe566 8cf08c 7ff0ff 9cc4ff e0a8ff"),
+  theme("braise", () => tr("Braise"),
+    "fdf7f2 f7e9df 46302a 86695c c4541a b83a30 c4541a a87414 6b7a2a 1f8a84 2f7f96 8a4f9e",
+    "14100f 1a100c e8ded6 a08c80 e8843c e0605a f0904a e8b85a a8b86a 5fc9c0 6fc4d0 b89af0",
+    { clair: ["#f0a878", "#f5cf9a"], sombre: ["#8a3a14", "#5a3a10"] }),
+  theme("aurore", () => tr("Aurore"),
+    "f5fbf9 e6f3ef 26403c 5f7a76 0f8a66 c04458 c06a30 9a8010 2a8a50 0f8a8a 3070b8 7a50b8",
+    "0c1418 0d1a1e d8e8e4 8ba5a3 5fe0b0 f07f8f f0a070 e8d27a 7fe0a0 66dcd8 7ab8f5 b898f5",
+    { clair: ["#9fe0c8", "#cdbff0"], sombre: ["#1f7a5c", "#4a3a8a"] }),
+  theme("nebuleuse", () => tr("Nébuleuse"),
+    "faf7fd f0e8f7 382c50 75688e 9a3cc0 c0385e c0652e 967610 2f8554 1a82a0 4a62c8 8a48c8",
+    "100e1a 140f22 e4def2 9a90b8 e08af0 f57a9a f5a07a f0d080 90dca8 7fd8f0 8aa8f8 c89af8",
+    { clair: ["#e0b0ec", "#b4c6f5"], sombre: ["#6a2a7a", "#24408a"] }),
 ];
 
 export const themeDe = (id: string | null | undefined): Theme => THEMES.find((t) => t.id === id) ?? THEMES[0];
 
 /** Contraste minimal d'un texte : celui que le W3C demande pour un texte de taille courante. */
 export const CONTRASTE_TEXTE = 4.5;
+
+/** Opacité de la texture : franche dans la barre latérale, discrète sous le texte de la note. */
+export const TEXTURE_LATERALE = 0.5;
+export const TEXTURE_PAGE = 0.2;
 
 /** Variables CSS d'un thème, ou `null` pour « Carnet », dont les couleurs sont dans `app.css`. */
 export function variables(theme: Theme, sombre: boolean): Record<string, string> | null {
@@ -96,8 +115,11 @@ export function variables(theme: Theme, sombre: boolean): Record<string, string>
   const actif = melanger(lateral, accent, sombre ? 0.24 : 0.18);
   const codeFond = melanger(fond, texte, 0.045);
   const erreurFond = melanger(fond, rouge, 0.16);
-  const surFonds = (couleur: string) => lisible(couleur, [fond, lateral, flottant, survol, actif], CONTRASTE_TEXTE);
-  const code = (couleur: string) => lisible(couleur, [codeFond, fond], CONTRASTE_TEXTE);
+  const nappes = theme.nappes?.[sombre ? "sombre" : "clair"];
+  const pages = nappes ? extremes(fond, nappes, TEXTURE_PAGE) : [fond];
+  const cotes = nappes ? extremes(lateral, nappes, TEXTURE_LATERALE) : [lateral];
+  const surFonds = (couleur: string) => lisible(couleur, [...pages, ...cotes, flottant, survol, actif], CONTRASTE_TEXTE);
+  const code = (couleur: string) => lisible(couleur, [codeFond, ...pages], CONTRASTE_TEXTE);
   const accentLisible = surFonds(accent);
   return {
     "--fond": fond,
@@ -127,5 +149,6 @@ export function variables(theme: Theme, sombre: boolean): Record<string, string>
     "--erreur-fond": erreurFond,
     "--erreur-texte": lisible(rouge, [erreurFond, fond], CONTRASTE_TEXTE),
     "--erreur-bord": melanger(fond, rouge, 0.45),
+    ...(nappes && { "--texture-laterale": texture(nappes, TEXTURE_LATERALE), "--texture-page": texture(nappes, TEXTURE_PAGE) }),
   };
 }

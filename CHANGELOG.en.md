@@ -4,7 +4,7 @@
 
 ## Next version
 
-- Appearance: twenty color themes, each in light and dark, chosen with a preview. On a computer, Carnet can also stay light or dark whatever the system setting.
+- Appearance: twenty-three color themes, each in light and dark, chosen with a preview. On a computer, Carnet can also stay light or dark whatever the system setting.
 - iPhone, iPad and Android: the space menu and the palette open the app's privacy policy.
 - Phones: the list of open actions shows the full text of each action, and its filters no longer run off the screen.
 - iPad and tablets: the "Share" button is no longer shown, since sharing by link is for computers only.
