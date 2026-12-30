@@ -2,9 +2,10 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
-## Prochaine version
+## 0.8.0 - 2026-12-30
 
 - Apparence : vingt-sept thèmes de couleurs, chacun en clair et en sombre, à choisir avec un aperçu. Sur un ordinateur, Carnet peut aussi rester clair ou sombre quel que soit le réglage du système.
+- Android : la deuxième version d'essai, [0.8.0-beta.2](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.2), apporte ces nouveautés sur téléphone. Elle s'installe par-dessus la première.
 - iPhone, iPad et Android : le menu de l'espace et la palette ouvrent la politique de confidentialité de l'application.
 - Téléphone : la liste des actions ouvertes montre le texte entier de chaque action, et ses filtres ne sortent plus de l'écran.
 - Actions ouvertes : le titre ne passe plus sur deux lignes dans une fenêtre étroite.

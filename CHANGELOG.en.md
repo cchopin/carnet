@@ -2,9 +2,10 @@
 
 [Français](CHANGELOG.md) | **English**
 
-## Next version
+## 0.8.0 - 2026-12-30
 
 - Appearance: twenty-seven color themes, each in light and dark, chosen with a preview. On a computer, Carnet can also stay light or dark whatever the system setting.
+- Android: the second trial version, [0.8.0-beta.2](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.2), brings these changes to phones. It installs over the first one.
 - iPhone, iPad and Android: the space menu and the palette open the app's privacy policy.
 - Phones: the list of open actions shows the full text of each action, and its filters no longer run off the screen.
 - Open actions: the title no longer wraps in a narrow window.
