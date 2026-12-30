@@ -19,6 +19,7 @@
   const fermer = () => (etat.dialogueReglages = false);
 
   function surTouche(e: KeyboardEvent) {
+    if (etat.dialogueApparence) return;
     if (saisie) {
       e.preventDefault();
       e.stopPropagation();
@@ -144,6 +145,13 @@
       </select>
     </label>
     <p>{tr("Le changement est immédiat. Vos notes ne sont pas traduites.")}</p>
+
+    <div class="champ">
+      {tr("Apparence")}
+      <span class="ligne">
+        <button type="button" onclick={() => (etat.dialogueApparence = true)}>{tr("Choisir le thème, clair ou sombre...")}</button>
+      </span>
+    </div>
 
     {#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
     <div class="boutons">

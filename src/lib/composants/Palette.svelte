@@ -173,6 +173,7 @@
       simple(tr("Ouvrir l'espace d'exemple"), "espace-exemple"),
       simple(tr("Chercher une nouvelle version"), "mise-a-jour"),
       simple(tr("Réglages"), "reglages", "Cmd ,"),
+      simple(tr("Apparence : thème, clair ou sombre..."), "apparence"),
       simple(tr("Dépôt distant..."), "depot-distant"),
       simple(tr("Chiffrement de l'espace..."), "chiffrement"),
       {

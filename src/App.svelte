@@ -16,6 +16,7 @@
   import DialogueObsidian from "./lib/composants/DialogueObsidian.svelte";
   import DialogueRaccourcis from "./lib/composants/DialogueRaccourcis.svelte";
   import DialogueRenommerEspace from "./lib/composants/DialogueRenommerEspace.svelte";
+  import DialogueApparence from "./lib/composants/DialogueApparence.svelte";
   import DialogueReglages from "./lib/composants/DialogueReglages.svelte";
   import DialogueJournal from "./lib/composants/DialogueJournal.svelte";
   import DialogueReunion from "./lib/composants/DialogueReunion.svelte";
@@ -109,6 +110,7 @@
 {#if etat.dialogueCompteRendu}<DialogueCompteRendu />{/if}
 {#if etat.dialogueHistorique}<DialogueHistorique />{/if}
 {#if etat.dialogueReglages}<DialogueReglages />{/if}
+{#if etat.dialogueApparence}<DialogueApparence />{/if}
 {#if etat.dialogueRaccourcis}<DialogueRaccourcis />{/if}
 {#if etat.dialogueMiseAJour}<DialogueMiseAJour />{/if}
 {#if etat.information}<div class="information" role="status">{etat.information}</div>{/if}

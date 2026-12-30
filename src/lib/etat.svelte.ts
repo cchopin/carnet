@@ -123,6 +123,7 @@ export const etat = $state({
   dialogueCompteRendu: false,
   dialogueHistorique: false,
   dialogueReglages: false,
+  dialogueApparence: false,
   dialogueRaccourcis: false,
   barreLaterale: localStorage.getItem(CLE_BARRE) !== "non",
   largeurBarre: borneLargeur(Number(localStorage.getItem(CLE_LARGEUR) ?? LARGEUR_BARRE)),
@@ -982,7 +983,8 @@ export function menuEspaces(x: number, y: number) {
     { libelle: tr("Chiffrement de l'espace..."), action: () => crochets.menu("chiffrement") },
     { libelle: tr("Nom et icône de l'espace..."), action: () => (etat.dialogueRenommerEspace = true) },
     { libelle: tr("Retirer cet espace de Carnet"), action: () => void retirerEspaceActif() },
-    { libelle: tr("Confidentialité"), action: () => void ouvrirConfidentialite().catch(signaler), separateur: true },
+    { libelle: tr("Apparence..."), action: () => (etat.dialogueApparence = true), separateur: true },
+    { libelle: tr("Confidentialité"), action: () => void ouvrirConfidentialite().catch(signaler) },
   ]);
 }
 
@@ -1241,6 +1243,9 @@ const COMMANDES: Record<string, () => void> = {
   },
   reglages: () => {
     etat.dialogueReglages = true;
+  },
+  apparence: () => {
+    etat.dialogueApparence = true;
   },
   raccourcis: () => {
     etat.dialogueRaccourcis = true;

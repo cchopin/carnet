@@ -224,6 +224,14 @@ Menu Carnet > « Réglages... » (Cmd+,) :
 - la recherche des nouvelles versions au lancement ;
 - le lancement à l'ouverture de session. Carnet démarre alors sans fenêtre et reste dans la barre de menus. Fermer la fenêtre la cache seulement, après enregistrement et envoi ; un clic sur l'icône du Dock la rouvre, Cmd+Q quitte. Carnet installe pour cela un agent de lancement dans `~/Library/LaunchAgents/app.carnet.bureau.plist`, retiré quand la case est décochée. macOS peut signaler l'ajout d'un élément d'arrière-plan.
 
+### Apparence
+
+Vingt thèmes de couleurs, chacun en clair et en sombre. Ouvrez la fenêtre « Apparence » depuis les réglages, la palette (Cmd+K, « Apparence ») ou le menu de l'espace, et cliquez un aperçu : le changement est immédiat, diagrammes compris.
+
+- « Comme le système », « Clair » ou « Sombre » : sur un ordinateur, Carnet peut garder un mode quel que soit celui du système. Un téléphone suit toujours le sien.
+- Le choix reste sur l'appareil : il ne part pas dans le dépôt. Un document exporté ou imprimé garde ses couleurs claires habituelles.
+- Les thèmes s'inspirent de palettes appréciées dans les éditeurs de texte (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), ajustées pour que les textes restent lisibles. « Contraste élevé » est fait pour les yeux fatigués ou un écran en plein soleil.
+
 ### Langue
 
 Carnet contient le français et l'anglais : interface, menus, messages d'erreur, modèles fournis et espace d'exemple. Au premier lancement, il prend la langue du système, ou l'anglais si le système n'est ni en français ni en anglais. Le menu Carnet > Langue et les réglages (Cmd+,) permettent de choisir « Français », « English » ou « Langue du système ». Le changement est immédiat : Carnet enregistre les notes ouvertes et recharge la fenêtre.

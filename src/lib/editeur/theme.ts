@@ -1,4 +1,4 @@
-// Apparence de l'éditeur. Les couleurs viennent des variables CSS, qui suivent le thème macOS.
+// Apparence de l'éditeur. Les couleurs viennent des variables CSS, qui suivent le thème choisi.
 
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import type { Extension } from "@codemirror/state";

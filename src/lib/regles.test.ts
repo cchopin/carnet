@@ -88,6 +88,7 @@ describe("sécurité de la configuration", () => {
       "core:default",
       "core:webview:allow-set-webview-zoom",
       "core:window:allow-destroy",
+      "core:window:allow-set-theme",
       "core:window:allow-start-dragging",
       "dialog:default",
       "opener:allow-default-urls",

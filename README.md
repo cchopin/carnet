@@ -28,6 +28,7 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 - **Diagrammes Mermaid** rendus en direct, exportables en SVG et en PNG.
 - **Images et pièces jointes** : collez une capture d'écran ou glissez un fichier, il est rangé à côté de la note et lié.
 - Rechercher et remplacer dans la note, plan de la note, sections repliables par titre, mise en forme au clavier.
+- **Vingt thèmes de couleurs**, chacun en clair et en sombre, à choisir avec un aperçu.
 
 | Tableaux qu'on édite comme une grille | Code coloré, prêt à copier |
 |---|---|

@@ -226,6 +226,14 @@ Carnet menu > "Settings..." (Cmd+,):
 - the check for new versions at launch;
 - launching at login. Carnet then starts without a window and stays in the menu bar. Closing the window only hides it, after saving and pushing; a click on the Dock icon reopens it, Cmd+Q quits. For this, Carnet installs a launch agent in `~/Library/LaunchAgents/app.carnet.bureau.plist`, removed when the box is unticked. macOS may report that a background item was added.
 
+### Appearance
+
+Twenty color themes, each in light and dark. Open the "Appearance" window from the settings, the palette (Cmd+K, "Appearance") or the space menu, and click a preview: the change is immediate, diagrams included.
+
+- "Same as system", "Light" or "Dark": on a computer, Carnet can keep one mode whatever the system uses. A phone always follows its own.
+- The choice stays on the device: it is not sent to the repository. An exported or printed document keeps its usual light colors.
+- The themes are inspired by palettes people like in text editors (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), adjusted so that text stays readable. "High contrast" is made for tired eyes or a screen in full sunlight.
+
 ### Language
 
 Carnet includes both French and English: interface, menus, error messages, built-in templates and example space. At first launch, it takes the language of the system, or English if the system is in neither French nor English. The Carnet > Language menu and the settings (Cmd+,) let you choose "Français", "English" or "System language". The change is immediate: Carnet saves the open notes and reloads the window.

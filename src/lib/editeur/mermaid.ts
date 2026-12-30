@@ -4,14 +4,13 @@
 import { syntaxTree } from "@codemirror/language";
 import { EditorView, WidgetType } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
+import { APPARENCE_CHANGEE, couleursDiagramme } from "../apparence";
 import { tr } from "../langue";
 
 /** Enregistre un fichier exporté ; l'emplacement est choisi par l'utilisateur. */
 export type Exporter = (nom: string, octets: Uint8Array) => Promise<void>;
 
 type Resultat = { svg: string } | { erreur: string };
-
-const sombre = () => typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
 
 let themeApplique: string | null = null;
 let file: Promise<unknown> = Promise.resolve();
@@ -22,15 +21,15 @@ const TAILLE_CACHE = 60;
 /** Largeur à partir de laquelle un libellé de diagramme passe à la ligne. */
 export const LARGEUR_LIBELLE = 420;
 
-async function moteur(enSombre: boolean) {
+async function moteur({ cle, theme, couleurs }: ReturnType<typeof couleursDiagramme>) {
   const mermaid = (await import("mermaid")).default;
-  const theme = enSombre ? "dark" : "default";
-  if (theme !== themeApplique) {
+  if (cle !== themeApplique) {
     mermaid.initialize({
       startOnLoad: false,
       // « strict » : pas de HTML ni de scripts dans les diagrammes, pas de liens cliquables.
       securityLevel: "strict",
       theme,
+      themeVariables: couleurs,
       // Libellés en texte SVG : indispensable pour l'export PNG et pour ouvrir le SVG ailleurs.
       htmlLabels: false,
       // Un libellé n'est renvoyé à la ligne que s'il est vraiment long : un nom de table ou de vue
@@ -39,7 +38,7 @@ async function moteur(enSombre: boolean) {
       suppressErrorRendering: true,
       fontFamily: '-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
     });
-    themeApplique = theme;
+    themeApplique = cle;
   }
   return mermaid;
 }
@@ -61,8 +60,8 @@ export function messageErreur(erreur: unknown): string {
  * `clair` impose le thème clair, pour un document exporté ou imprimé.
  */
 export function rendre(code: string, clair = false): Promise<Resultat> {
-  const enSombre = !clair && sombre();
-  const cle = `${enSombre ? "sombre" : "clair"}\n${code}`;
+  const apparence = couleursDiagramme(clair);
+  const cle = `${apparence.cle}\n${code}`;
   const connu = cache.get(cle);
   if (connu) return Promise.resolve(connu);
   const tache = file.then(async (): Promise<Resultat> => {
@@ -72,7 +71,7 @@ export function rendre(code: string, clair = false): Promise<Resultat> {
     } else {
       const id = `carnet-mermaid-${++compteur}`;
       try {
-        const mermaid = await moteur(enSombre);
+        const mermaid = await moteur(apparence);
         resultat = { svg: (await mermaid.render(id, code)).svg };
       } catch (e) {
         resultat = { erreur: messageErreur(e) };
@@ -124,7 +123,7 @@ async function versPng(svg: string, largeur: number, hauteur: number): Promise<U
   toile.width = largeur * ECHELLE_PNG;
   toile.height = hauteur * ECHELLE_PNG;
   const contexte = toile.getContext("2d")!;
-  contexte.fillStyle = sombre() ? "#1c1d21" : "#ffffff";
+  contexte.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--fond").trim() || "#ffffff";
   contexte.fillRect(0, 0, toile.width, toile.height);
   contexte.drawImage(image, 0, 0, toile.width, toile.height);
   const png = await new Promise<Blob | null>((resolve) => toile.toBlob(resolve, "image/png"));
@@ -298,15 +297,13 @@ export class DiagrammeWidget extends WidgetType {
   }
 }
 
-/** Redessine les diagrammes affichés quand macOS change de thème. */
+/** Redessine les diagrammes affichés quand les couleurs changent. */
 export function suivreTheme(vue: EditorView): () => void {
-  if (typeof matchMedia !== "function") return () => {};
-  const media = matchMedia("(prefers-color-scheme: dark)");
   const redessiner = () => {
     for (const hote of vue.dom.querySelectorAll<HTMLElement>(".cm-mermaid")) void afficher(hote as Hote, vue);
   };
-  media.addEventListener("change", redessiner);
-  return () => media.removeEventListener("change", redessiner);
+  window.addEventListener(APPARENCE_CHANGEE, redessiner);
+  return () => window.removeEventListener(APPARENCE_CHANGEE, redessiner);
 }
 
 export const stylesMermaid = EditorView.baseTheme({
