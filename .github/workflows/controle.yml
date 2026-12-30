@@ -50,9 +50,11 @@ jobs:
       - name: Audit des dépendances Rust
         working-directory: src-tauri
         run: |
-          # L'exception de .cargo/audit.toml ne vaut que si zbus 4 n'est compilé nulle part.
-          if [ -n "$(cargo tree --locked --target all --all-features --edges all --invert zbus@4.4.0 2>/dev/null)" ]; then
-            echo "zbus 4.4.0 est maintenant compilé : retirez l'exception RUSTSEC-2026-0724"; exit 1
-          fi
+          # Les exceptions de .cargo/audit.toml ne valent que si ces versions ne sont compilées nulle part.
+          for ancienne in zbus@4.4.0 zvariant@4.2.0; do
+            if [ -n "$(cargo tree --locked --target all --all-features --edges all --invert "$ancienne" 2>/dev/null)" ]; then
+              echo "$ancienne est maintenant compilé : retirez les exceptions de .cargo/audit.toml"; exit 1
+            fi
+          done
           cargo install cargo-audit --locked
           cargo audit
