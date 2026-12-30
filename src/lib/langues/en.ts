@@ -720,5 +720,10 @@ export const EN: Record<string, string> = {
   "Clair": "Light",
   "Sombre": "Dark",
   "Clair ou sombre": "Light or dark",
-  "Thème": "Theme",
+  "Classiques": "Classic",
+  "Nuageux": "Cloudy",
+  "Phosphore": "Phosphor",
+  "Ambre": "Amber",
+  "Intrusion": "Intrusion",
+  "Réseau": "Network",
 };

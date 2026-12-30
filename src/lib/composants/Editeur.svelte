@@ -466,7 +466,6 @@
   .editeur {
     flex: 1;
     min-height: 0;
-    --police-code: ui-monospace, "SF Mono", Menlo, monospace;
     user-select: text;
     -webkit-user-select: text;
     cursor: text;

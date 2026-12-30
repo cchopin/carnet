@@ -155,8 +155,10 @@ function blocDe(vue: EditorView, hote: Hote): SyntaxNode | null {
 
 async function afficher(hote: Hote, vue: EditorView) {
   const code = hote.code;
+  const { cle } = couleursDiagramme(false);
   const resultat = await rendre(code);
-  if (hote.code !== code || !hote.isConnected) return;
+  // Le texte ou le thème a pu changer entre-temps : ce dessin est périmé, un autre est en route.
+  if (hote.code !== code || !hote.isConnected || cle !== couleursDiagramme(false).cle) return;
   const dessin = hote.querySelector<HTMLElement>(".cm-mermaid-dessin")!;
   const erreur = hote.querySelector<HTMLElement>(".cm-mermaid-erreur")!;
   if ("svg" in resultat) {

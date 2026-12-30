@@ -29,7 +29,7 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 - **Mermaid diagrams** rendered live, exportable as SVG and PNG.
 - **Images and attachments**: paste a screenshot or drag a file, it is stored next to the note and linked.
 - Find and replace in the note, note outline, sections folded by heading, keyboard formatting.
-- **Twenty-three color themes**, each in light and dark, chosen with a preview.
+- **Twenty-seven color themes**, each in light and dark, chosen with a preview.
 
 | Tables edited like a grid | Highlighted code, ready to copy |
 |---|---|

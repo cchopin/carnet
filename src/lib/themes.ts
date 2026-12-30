@@ -3,7 +3,7 @@
 
 import { lisible, melanger, transparente } from "./couleurs";
 import { tr } from "./langue";
-import { extremes, texture, type Nappes } from "./textures";
+import { extremes, texture, trame, type Nappes } from "./textures";
 
 /** Fond, barre latérale, texte, texte discret, accent, rouge, orange, jaune, vert, cyan, bleu, violet. */
 type Palette = string;
@@ -16,11 +16,15 @@ export interface Theme {
   palettes?: { clair: Palette; sombre: Palette };
   /** Texture du fond, pour les thèmes qui en ont une. */
   nappes?: { clair: Nappes; sombre: Nappes };
+  /** Allure de terminal : police à chasse fixe et lignes d'écran. */
+  terminal?: boolean;
 }
 
 export const THEME_CARNET = "carnet";
 
 const theme = (id: string, nom: () => string, clair: Palette, sombre: Palette, nappes?: Theme["nappes"]): Theme => ({ id, nom, palettes: { clair, sombre }, nappes });
+
+const terminal = (id: string, nom: () => string, clair: Palette, sombre: Palette): Theme => ({ ...theme(id, nom, clair, sombre), terminal: true });
 
 export const THEMES: Theme[] = [
   { id: THEME_CARNET, nom: () => "Carnet" },
@@ -93,6 +97,25 @@ export const THEMES: Theme[] = [
     "faf7fd f0e8f7 382c50 75688e 9a3cc0 c0385e c0652e 967610 2f8554 1a82a0 4a62c8 8a48c8",
     "100e1a 140f22 e4def2 9a90b8 e08af0 f57a9a f5a07a f0d080 90dca8 7fd8f0 8aa8f8 c89af8",
     { clair: ["#e0b0ec", "#b4c6f5"], sombre: ["#6a2a7a", "#24408a"] }),
+  terminal("phosphore", () => tr("Phosphore"),
+    "f7faf4 eaf2e6 17351d 55705a 14803a a83a2a 8a6412 7a7010 14803a 137a6c 2a6a86 5a6a1a",
+    "050a06 081009 b6f5c0 6fa87a 39ff6a ff6b5e d8e05a e6f06a 39ff6a 5ff0c0 7fe0a0 a8ff60"),
+  terminal("ambre", () => tr("Ambre"),
+    "fdf8ec f5ecd6 40300f 7d6a42 a86200 b03a20 a86200 8f7000 6a7420 2a7a70 4a6a8a 9a5030",
+    "0c0803 140d05 ffd08a b08a50 ffb000 ff7a4a ffb000 ffd75a d8c050 f0c890 ffc870 ff9a40"),
+  terminal("intrusion", () => tr("Intrusion"),
+    "fbf6f6 f3e8e8 3a1a1c 7d5f61 c01828 c01828 b0501a 8f6a10 3f7a40 20788a 3a62a0 8a3a7a",
+    "0a0607 120a0b ecd6d6 a07c7e ff3b4a ff3b4a ff8a4a f0c060 8fd88a 6ad0dc 8ab4f0 f07ab8"),
+  terminal("reseau", () => tr("Réseau"),
+    "f5fafc e6f0f5 152c3a 56707e 007a9e c02468 b85a1a 8a7510 1a8060 007a9e 2a5ec0 b0208a",
+    "04080f 070e18 c4ecf8 6f9ab0 00e5ff ff4f8b ff9a5a f5e663 4dffb0 00e5ff 6aa8ff ff5fd2"),
+];
+
+/** Les thèmes par famille, dans l'ordre de la fenêtre « Apparence ». */
+export const FAMILLES: { nom: () => string; themes: Theme[] }[] = [
+  { nom: () => tr("Classiques"), themes: THEMES.filter((t) => !t.nappes && !t.terminal) },
+  { nom: () => tr("Nuageux"), themes: THEMES.filter((t) => t.nappes) },
+  { nom: () => tr("Terminal"), themes: THEMES.filter((t) => t.terminal) },
 ];
 
 export const themeDe = (id: string | null | undefined): Theme => THEMES.find((t) => t.id === id) ?? THEMES[0];
@@ -103,6 +126,7 @@ export const CONTRASTE_TEXTE = 4.5;
 /** Opacité de la texture : franche dans la barre latérale, discrète sous le texte de la note. */
 export const TEXTURE_LATERALE = 0.5;
 export const TEXTURE_PAGE = 0.2;
+export const TRAME = 0.06;
 
 /** Variables CSS d'un thème, ou `null` pour « Carnet », dont les couleurs sont dans `app.css`. */
 export function variables(theme: Theme, sombre: boolean): Record<string, string> | null {
@@ -116,8 +140,9 @@ export function variables(theme: Theme, sombre: boolean): Record<string, string>
   const codeFond = melanger(fond, texte, 0.045);
   const erreurFond = melanger(fond, rouge, 0.16);
   const nappes = theme.nappes?.[sombre ? "sombre" : "clair"];
-  const pages = nappes ? extremes(fond, nappes, TEXTURE_PAGE) : [fond];
-  const cotes = nappes ? extremes(lateral, nappes, TEXTURE_LATERALE) : [lateral];
+  const avecTrame = (couleur: string) => (theme.terminal ? [couleur, melanger(couleur, accent, TRAME)] : [couleur]);
+  const pages = nappes ? extremes(fond, nappes, TEXTURE_PAGE) : avecTrame(fond);
+  const cotes = nappes ? extremes(lateral, nappes, TEXTURE_LATERALE) : avecTrame(lateral);
   const surFonds = (couleur: string) => lisible(couleur, [...pages, ...cotes, flottant, survol, actif], CONTRASTE_TEXTE);
   const code = (couleur: string) => lisible(couleur, [codeFond, ...pages], CONTRASTE_TEXTE);
   const accentLisible = surFonds(accent);
@@ -149,6 +174,11 @@ export function variables(theme: Theme, sombre: boolean): Record<string, string>
     "--erreur-fond": erreurFond,
     "--erreur-texte": lisible(rouge, [erreurFond, fond], CONTRASTE_TEXTE),
     "--erreur-bord": melanger(fond, rouge, 0.45),
+    ...(theme.terminal && {
+      "--police": "var(--police-code)",
+      "--texture-laterale": trame(accent, TRAME, sombre),
+      "--texture-page": trame(accent, TRAME, sombre),
+    }),
     ...(nappes && { "--texture-laterale": texture(nappes, TEXTURE_LATERALE), "--texture-page": texture(nappes, TEXTURE_PAGE) }),
   };
 }

@@ -1,6 +1,7 @@
 :root {
   color-scheme: light dark;
   --hauteur-titre: 40px;
+  --police-code: ui-monospace, "SF Mono", Menlo, monospace;
   --fond: #ffffff;
   --fond-lateral: #f5f4f1;
   --fond-flottant: #ffffff;
@@ -29,7 +30,7 @@
   --erreur-fond: #fdecea;
   --erreur-texte: #8a1f17;
   --erreur-bord: #f1b5ae;
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-family: var(--police, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif);
   font-size: 13px;
 }
 

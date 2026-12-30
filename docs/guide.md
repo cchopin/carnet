@@ -226,11 +226,11 @@ Menu Carnet > « Réglages... » (Cmd+,) :
 
 ### Apparence
 
-Vingt-trois thèmes de couleurs, chacun en clair et en sombre. Ouvrez la fenêtre « Apparence » depuis les réglages, la palette (Cmd+K, « Apparence ») ou le menu de l'espace, et cliquez un aperçu : le changement est immédiat, diagrammes compris.
+Vingt-sept thèmes de couleurs, chacun en clair et en sombre. Ouvrez la fenêtre « Apparence » depuis les réglages, la palette (Cmd+K, « Apparence ») ou le menu de l'espace, et cliquez un aperçu : le changement est immédiat, diagrammes compris.
 
 - « Comme le système », « Clair » ou « Sombre » : sur un ordinateur, Carnet peut garder un mode quel que soit celui du système. Un téléphone suit toujours le sien.
 - Le choix reste sur l'appareil : il ne part pas dans le dépôt. Un document exporté ou imprimé garde ses couleurs claires habituelles.
-- Les thèmes s'inspirent de palettes appréciées dans les éditeurs de texte (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), ajustées pour que les textes restent lisibles. « Contraste élevé » est fait pour les yeux fatigués ou un écran en plein soleil. « Braise », « Aurore » et « Nébuleuse » ont un fond nuageux, franc dans la barre latérale et discret sous la note.
+- Les thèmes s'inspirent de palettes appréciées dans les éditeurs de texte (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), ajustées pour que les textes restent lisibles. « Contraste élevé » est fait pour les yeux fatigués ou un écran en plein soleil. « Braise », « Aurore » et « Nébuleuse » ont un fond nuageux, franc dans la barre latérale et discret sous la note. « Phosphore », « Ambre », « Intrusion » et « Réseau » donnent à Carnet l'allure d'un vieux terminal, police à chasse fixe et lignes d'écran comprises.
 
 ### Langue
 

@@ -4,7 +4,7 @@
   import { etat, signaler } from "../etat.svelte";
   import { tr } from "../langue";
   import { mobile } from "../plateforme";
-  import { THEMES, variables, type Theme } from "../themes";
+  import { FAMILLES, variables, type Theme } from "../themes";
 
   let choix = $state(lireApparence());
   let sombre = $state(enSombre());
@@ -53,24 +53,29 @@
         {/each}
       </div>
     {/if}
-    <div class="themes" role="group" aria-label={tr("Thème")}>
-      {#each THEMES as theme (theme.id)}
-        <button class="theme" aria-pressed={choix.theme === theme.id} onclick={() => choisir({ theme: theme.id })}>
-          <span class="apercu" class:carnet={!theme.palettes} class:sombre style={style(theme)} aria-hidden="true">
-            <span class="lateral"><i class="actif"></i><i></i><i></i></span>
-            <span class="page">
-              <b>Aa</b>
-              <span class="ligne"></span>
-              <span class="ligne courte"></span>
-              <span class="points">
-                {#each ["--accent", "--code-motcle", "--code-chaine", "--code-nombre", "--code-type"] as couleur (couleur)}
-                  <i style:background="var({couleur})"></i>
-                {/each}
+    <div class="familles">
+      {#each FAMILLES as famille (famille.nom())}
+        <h3>{famille.nom()}</h3>
+        <div class="themes" role="group" aria-label={famille.nom()}>
+          {#each famille.themes as theme (theme.id)}
+            <button class="theme" aria-pressed={choix.theme === theme.id} onclick={() => choisir({ theme: theme.id })}>
+              <span class="apercu" class:carnet={!theme.palettes} class:sombre style={style(theme)} aria-hidden="true">
+                <span class="lateral"><i class="actif"></i><i></i><i></i></span>
+                <span class="page">
+                  <b>Aa</b>
+                  <span class="ligne"></span>
+                  <span class="ligne courte"></span>
+                  <span class="points">
+                    {#each ["--accent", "--code-motcle", "--code-chaine", "--code-nombre", "--code-type"] as couleur (couleur)}
+                      <i style:background="var({couleur})"></i>
+                    {/each}
+                  </span>
+                </span>
               </span>
-            </span>
-          </span>
-          {theme.nom()}
-        </button>
+              {theme.nom()}
+            </button>
+          {/each}
+        </div>
       {/each}
     </div>
   </div>
@@ -123,8 +128,19 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 10px;
-    padding: 2px 18px 18px;
+  }
+  .familles {
+    padding: 0 18px 18px;
     overflow-y: auto;
+  }
+  h3 {
+    margin: 14px 0 8px;
+    color: var(--texte-discret);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  h3:first-child {
+    margin-top: 0;
   }
   .theme {
     display: flex;
@@ -140,6 +156,7 @@
   .apercu {
     /* La texture du thème en cours ne doit pas déborder sur les autres aperçus. */
     --texture-laterale: none;
+    --police: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
     display: flex;
     height: 74px;
     overflow: hidden;
@@ -200,6 +217,7 @@
     padding: 6px 8px;
   }
   .page b {
+    font-family: var(--police, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif);
     font-size: 14px;
     line-height: 1.2;
   }

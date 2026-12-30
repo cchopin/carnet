@@ -3,7 +3,7 @@ import css from "../app.css?raw";
 import dialogue from "./composants/DialogueApparence.svelte?raw";
 import { contraste, lisible, melanger } from "./couleurs";
 import { extremes } from "./textures";
-import { CONTRASTE_TEXTE, TEXTURE_LATERALE, TEXTURE_PAGE, THEMES, themeDe, variables } from "./themes";
+import { CONTRASTE_TEXTE, FAMILLES, TEXTURE_LATERALE, TEXTURE_PAGE, THEMES, TRAME, themeDe, variables } from "./themes";
 
 const nomsCss = [...css.slice(0, css.indexOf("@media")).matchAll(/^\s+(--[a-z-]+): (?:#|rgba)/gm)].map((t) => t[1]);
 
@@ -27,6 +27,10 @@ describe("thèmes", () => {
     expect(themeDe("inconnu").id).toBe("carnet");
   });
 
+  it("sont tous rangés dans une famille et une seule", () => {
+    expect(FAMILLES.flatMap((f) => f.themes.map((t) => t.id))).toEqual(THEMES.map((t) => t.id));
+  });
+
   it("montre « Carnet » avec ses vraies couleurs dans la fenêtre Apparence", () => {
     const lire = (texte: string) => [...texte.matchAll(/(--[a-z-]+): (#[0-9a-f]{6});/g)].map((t) => `${t[1]} ${t[2]}`);
     const coupe = css.indexOf("@media");
@@ -42,7 +46,7 @@ describe("thèmes", () => {
     for (const palette of Object.values(t.palettes!)) expect(palette).toMatch(/^([0-9a-f]{6} ){11}[0-9a-f]{6}$/);
     const v = variables(t, sombre)!;
     // Toute couleur de `app.css` est redéfinie, sauf l'ombre, commune à tous.
-    expect(Object.keys(v).filter((n) => !n.startsWith("--texture")).sort()).toEqual([...nomsCss].sort());
+    expect(Object.keys(v).filter((n) => !/^--(texture|police)/.test(n)).sort()).toEqual([...nomsCss].sort());
     const lisibles = (texte: string, fond: string) => expect(contraste(v[texte], v[fond]), `${texte} sur ${fond}`).toBeGreaterThanOrEqual(CONTRASTE_TEXTE);
     for (const fond of ["--fond", "--fond-lateral", "--fond-flottant", "--fond-survol", "--fond-actif"])
       for (const texte of ["--texte", "--texte-discret", "--accent"]) lisibles(texte, fond);
@@ -59,5 +63,13 @@ describe("thèmes", () => {
     for (const fond of fonds)
       for (const texte of ["--texte", "--texte-discret", "--accent"]) expect(contraste(v[texte], fond)).toBeGreaterThanOrEqual(CONTRASTE_TEXTE);
     for (const nom of ["--texture-page", "--texture-laterale"]) expect(v[nom]).toMatch(/^url\("data:image\/svg\+xml,[^"]+"\)$/);
+  });
+
+  it.each(cas.filter(({ t }) => t.terminal))("$id (sombre : $sombre) : lisible sur ses lignes, en police de code", ({ t, sombre }) => {
+    const v = variables(t, sombre)!;
+    expect(v["--police"]).toBe("var(--police-code)");
+    for (const nom of ["--fond", "--fond-lateral"])
+      for (const texte of ["--texte", "--texte-discret"])
+        expect(contraste(v[texte], melanger(v[nom], v["--accent"], TRAME))).toBeGreaterThanOrEqual(CONTRASTE_TEXTE - 0.1);
   });
 });
