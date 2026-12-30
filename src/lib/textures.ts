@@ -30,10 +30,9 @@ export function texture(nappes: Nappes, opacite: number): string {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-/** Lignes d'un écran cathodique, ou bandes d'un papier d'imprimante en version claire. */
-export function trame(couleur: string, opacite: number, sombre: boolean): string {
-  const [ligne, pas] = sombre ? [1, 3] : [22, 44];
-  return `repeating-linear-gradient(${transparente(couleur, opacite)} 0 ${ligne}px, transparent ${ligne}px ${pas}px)`;
+/** Lignes fines d'un écran cathodique. */
+export function trame(couleur: string, opacite: number): string {
+  return `repeating-linear-gradient(${transparente(couleur, opacite)} 0 1px, transparent 1px 3px)`;
 }
 
 /** Couleurs les plus éloignées de `fond` que la texture peut donner : un texte doit s'y lire aussi. */

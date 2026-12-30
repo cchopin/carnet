@@ -46,7 +46,7 @@ describe("thèmes", () => {
     for (const palette of Object.values(t.palettes!)) expect(palette).toMatch(/^([0-9a-f]{6} ){11}[0-9a-f]{6}$/);
     const v = variables(t, sombre)!;
     // Toute couleur de `app.css` est redéfinie, sauf l'ombre, commune à tous.
-    expect(Object.keys(v).filter((n) => !/^--(texture|police)/.test(n)).sort()).toEqual([...nomsCss].sort());
+    expect(Object.keys(v).filter((n) => !/^--(texture|police|rangee)/.test(n)).sort()).toEqual([...nomsCss].sort());
     const lisibles = (texte: string, fond: string) => expect(contraste(v[texte], v[fond]), `${texte} sur ${fond}`).toBeGreaterThanOrEqual(CONTRASTE_TEXTE);
     for (const fond of ["--fond", "--fond-lateral", "--fond-flottant", "--fond-survol", "--fond-actif"])
       for (const texte of ["--texte", "--texte-discret", "--accent"]) lisibles(texte, fond);

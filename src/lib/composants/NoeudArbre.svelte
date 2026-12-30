@@ -210,6 +210,9 @@
     outline-offset: -2px;
     color: var(--texte);
   }
+  .ligne:nth-child(even) {
+    background: var(--rangee, transparent);
+  }
   .ligne:hover {
     background: var(--fond-survol);
   }

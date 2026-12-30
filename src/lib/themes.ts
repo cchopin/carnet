@@ -176,8 +176,8 @@ export function variables(theme: Theme, sombre: boolean): Record<string, string>
     "--erreur-bord": melanger(fond, rouge, 0.45),
     ...(theme.terminal && {
       "--police": "var(--police-code)",
-      "--texture-laterale": trame(accent, TRAME, sombre),
-      "--texture-page": trame(accent, TRAME, sombre),
+      // En clair, un papier d'imprimante : une note sur deux est teintée, sans jamais couper un texte.
+      ...(sombre ? { "--texture-laterale": trame(accent, TRAME), "--texture-page": trame(accent, TRAME) } : { "--rangee": transparente(accent, TRAME) }),
     }),
     ...(nappes && { "--texture-laterale": texture(nappes, TEXTURE_LATERALE), "--texture-page": texture(nappes, TEXTURE_PAGE) }),
   };
