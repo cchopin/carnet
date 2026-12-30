@@ -3,3 +3,6 @@
 *.png binary
 *.icns binary
 *.ico binary
+# Projets Xcode et Android, en grande partie générés par Tauri : hors des langages du dépôt. Sinon,
+# CodeQL tente d'analyser leur Kotlin, leur C++ et leur Podfile sans les outils pour les compiler, et échoue.
+src-tauri/gen/** linguist-detectable=false
