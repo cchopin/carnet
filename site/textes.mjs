@@ -72,6 +72,7 @@ export const TEXTES = {
     themes: [
       "Sobre, coloré, nuageux ou façon vieux terminal : choisissez dans la fenêtre Apparence, où chaque thème a son aperçu. Le texte, les tableaux, le code et les diagrammes prennent ses couleurs.",
       "Carnet suit le réglage clair ou sombre du système. Sur un ordinateur, il peut aussi rester toujours clair ou toujours sombre.",
+      "Vous pouvez aussi écrire le vôtre : douze couleurs dans un petit fichier, à importer et à partager. <a href=\"/themes/\">Créer son thème</a>.",
     ],
     themesImage: ["themes", "Une même note dans Carnet, découpée en huit bandes, chacune aux couleurs d'un thème différent"],
     themesVues: [
@@ -196,6 +197,7 @@ carnet sync`,
     themes: [
       "Plain, colorful, cloudy or like an old terminal: pick one in the Appearance window, where every theme has a preview. Text, tables, code and diagrams all take its colors.",
       "Carnet follows the light or dark setting of your system. On a computer, it can also stay always light or always dark.",
+      "You can also write your own: twelve colors in a small file, to import and share. <a href=\"/en/themes/\">Make your own theme</a>.",
     ],
     themesImage: ["themes-en", "One note in Carnet, cut into eight bands, each in the colors of a different theme"],
     themesVues: [
@@ -258,6 +260,8 @@ export const PAGES = [
   { langue: "en", paire: "guide", source: "docs/guide.en.md", url: "/en/guide/", titre: "Carnet guide: the complete user manual", description: "How to use Carnet: Markdown editor, tables, diagrams, importing an Obsidian vault, Git sync, encryption, templates and keyboard shortcuts." },
   { langue: "fr", paire: "sync", source: "docs/synchronisation.md", url: "/synchronisation/", titre: "Synchroniser ses notes Markdown entre ordinateur et téléphone avec Git", description: "Pas à pas : créer un dépôt privé, relier Carnet sur Mac, Windows ou Linux, retrouver ses notes sur un autre ordinateur ou un téléphone, avec ou sans chiffrement." },
   { langue: "en", paire: "sync", source: "docs/synchronisation.en.md", url: "/en/sync/", titre: "Sync Markdown notes between computer and phone with Git", description: "Step by step: create a private repository, connect Carnet on Mac, Windows or Linux, and find your notes on another computer or a phone, with or without encryption." },
+  { langue: "fr", paire: "themes", source: "docs/themes.md", url: "/themes/", titre: "Créer son thème de couleurs pour Carnet", description: "Écrire un thème pour Carnet pas à pas : un fichier JSON de douze couleurs, des exemples à copier, l'import et le partage." },
+  { langue: "en", paire: "themes", source: "docs/themes.en.md", url: "/en/themes/", titre: "Making your own color theme for Carnet", description: "Write a theme for Carnet step by step: a JSON file with twelve colors, examples to copy, importing and sharing." },
   { langue: "fr", paire: "cli", source: "docs/cli.fr.md", url: "/ligne-de-commande/", titre: "Carnet en ligne de commande : vos notes depuis vos scripts", description: "Référence de la ligne de commande de Carnet : lire, écrire, chercher et synchroniser des notes Markdown depuis un script, avec des réponses en JSON." },
   { langue: "en", paire: "cli", source: "docs/cli.md", url: "/en/command-line/", titre: "Carnet command line: notes from your scripts", description: "Reference of the Carnet command line: read, write, search and sync Markdown notes from a script, with answers in JSON." },
   { langue: "fr", paire: "nouveautes", source: "CHANGELOG.md", url: "/nouveautes/", titre: "Nouveautés de Carnet, version par version", description: "Le journal des modifications de Carnet : nouvelles fonctions, corrections et sécurité, version par version." },

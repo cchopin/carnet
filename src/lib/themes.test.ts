@@ -58,7 +58,7 @@ describe("thèmes", () => {
 
   it.each(cas.filter(({ t }) => t.nappes))("$id (sombre : $sombre) : lisible sur sa texture, dessinée sans rien télécharger", ({ t, sombre }) => {
     const v = variables(t, sombre)!;
-    const nappes = t.nappes![sombre ? "sombre" : "clair"];
+    const nappes = t.nappes![sombre ? "sombre" : "clair"]!;
     const fonds = [...extremes(v["--fond"], nappes, TEXTURE_PAGE), ...extremes(v["--fond-lateral"], nappes, TEXTURE_LATERALE)];
     for (const fond of fonds)
       for (const texte of ["--texte", "--texte-discret", "--accent"]) expect(contraste(v[texte], fond)).toBeGreaterThanOrEqual(CONTRASTE_TEXTE);

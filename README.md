@@ -24,11 +24,11 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 
 - Le Markdown est rendu en place : titres, listes, cases à cocher, liens et images s'affichent pendant la frappe, et la syntaxe réapparaît sur la ligne où se trouve le curseur.
 - **Tableaux visuels** : on édite les cellules directement, on trie, on ajoute lignes et colonnes ; le fichier garde un tableau Markdown propre.
-- **Blocs de code colorés** : SQL (T-SQL, PostgreSQL, MySQL, PL/SQL), PowerShell, Bash, Python, JSON, YAML et d'autres, avec un bouton pour copier.
+- **Blocs de code colorés** : une quarantaine de langages, dont SQL, C et C++, C#, Rust, Go, Java, JavaScript, Python, PowerShell, Bash et l'assembleur, avec un bouton pour copier.
 - **Diagrammes Mermaid** rendus en direct, exportables en SVG et en PNG.
 - **Images et pièces jointes** : collez une capture d'écran ou glissez un fichier, il est rangé à côté de la note et lié.
 - Rechercher et remplacer dans la note, plan de la note, sections repliables par titre, mise en forme au clavier.
-- **Vingt-sept thèmes de couleurs**, chacun en clair et en sombre, à choisir avec un aperçu.
+- **Vingt-sept thèmes de couleurs**, chacun en clair et en sombre, à choisir avec un aperçu, et [les vôtres](docs/themes.md), à écrire dans un petit fichier.
 
 | Tableaux qu'on édite comme une grille | Code coloré, prêt à copier |
 |---|---|
@@ -171,6 +171,7 @@ npm run tauri build    # produire l'application
 
 - [Synchroniser sur plusieurs appareils](docs/synchronisation.md) : la mise en place pas à pas, sur ordinateur et sur téléphone.
 - [Guide complet](docs/guide.md) : mode d'emploi de chaque fonction, raccourcis, emplacement des données, tests.
+- [Créer son thème](docs/themes.md) : le format du fichier, avec des exemples à copier.
 - [Ligne de commande](docs/cli.fr.md) : la référence de l'API pour les scripts.
 - [Journal des modifications](CHANGELOG.md).
 - [Règles du projet](docs/regles.md) : sécurité et qualité du code, et comment elles sont vérifiées.

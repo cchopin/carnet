@@ -50,7 +50,7 @@ Markdown is rendered in place: headings, bold, italic, strikethrough, inline cod
 
 - **Checkboxes**: `- [ ] task` shows a clickable box.
 - **Links**: a click opens the link (browser for `http`, `https` and `mailto`, new tab for an `.md` note of the space). On the line being edited, a click places the cursor and Cmd+click opens the link.
-- **Code blocks**: highlighting for SQL (T-SQL by default, `postgres`, `mysql`, `plsql`), PowerShell, Bash, Python, JSON, YAML, TOML, Dockerfile and diff. The "Copy" button appears when hovering the first line of the block.
+- **Code blocks**: highlighting for about forty languages, from the label written after the three backticks (see [Languages of code blocks](#languages-of-code-blocks)). The "Copy" button appears when hovering the first line of the block.
 - **Images**: dragging an image from the Finder copies it into `assets/` under its original name and inserts the link where it was dropped. Pasting a screenshot saves it in the `assets/` folder next to the note, under a timestamped name (`capture-YYYYMMDD-HHMMSS.png`), and inserts the link. Only the local images of the space are shown; a remote image remains a link.
 - **Attachments**: dragging any other file (SQL script, PDF, archive, 50 MB at most) also copies it into `assets/` and inserts a link `[name](assets/name)`. A click opens it in its usual app; a file that macOS would execute (script, app, executable file) is only shown in the Finder.
 - **Pasting a link**: pasting an `https://...` or `mailto:...` address over selected text turns it into a Markdown link.
@@ -64,6 +64,25 @@ Markdown is rendered in place: headings, bold, italic, strikethrough, inline cod
 - **Tabs**: Ctrl+Tab and Ctrl+Shift+Tab go from one tab to the next, Cmd+1 to Cmd+8 go to a given tab, Cmd+9 to the last one. A note opened with a single click is shown in a preview tab, with its title in italics: the next note takes its place. Clicking in the note, typing in it, or double-clicking the note or its tab keeps it open. Open tabs are found again at the next launch. Right-clicking a tab offers to close it, to close the others, those to the right or all of them, and to show the note in the sidebar.
 - **Display**: Cmd+Option+S hides or shows the sidebar. Drag its right edge to change its width; a double-click on it goes back to the original width. Cmd+Plus, Cmd+Minus and Cmd+0 set the display size.
 - **Unreadable note**: an `.md` file that is not UTF-8 text is not opened, and is never changed.
+
+### Languages of code blocks
+
+The label goes right after the three backticks that open the block, in upper or lower case. Without a label, or with an unknown one, the block stays in a single color: Carnet does not guess the language.
+
+````markdown
+```c
+DWORD tid = GetCurrentThreadId(); // thread identifier
+```
+````
+
+| Labels | |
+|---|---|
+| Systems | `c`, `h`, `cpp`, `c++`, `hpp`, `objc`, `rust`, `rs`, `go`, `swift`, `asm`, `nasm`, `masm` |
+| Applications | `csharp`, `c#`, `cs`, `java`, `kotlin`, `kt`, `scala`, `groovy`, `gradle`, `dart`, `vb`, `haskell` |
+| Web | `javascript`, `js`, `typescript`, `ts`, `jsx`, `tsx`, `html`, `vue`, `svelte`, `css`, `xml`, `svg`, `php` |
+| Scripts | `bash`, `sh`, `zsh`, `powershell`, `ps1`, `python`, `py`, `ruby`, `rb`, `perl`, `lua`, `r`, `vbs`, `vba` |
+| Databases | `sql` (T-SQL), `tsql`, `postgres`, `mysql`, `mariadb`, `plsql`, `oracle` |
+| Configuration | `json`, `yaml`, `toml`, `ini`, `env`, `nginx`, `dockerfile`, `cmake`, `diff`, `patch` |
 
 ### Tables
 
@@ -233,6 +252,8 @@ Twenty-seven color themes, each in light and dark. Open the "Appearance" window 
 - "Same as system", "Light" or "Dark": on a computer, Carnet can keep one mode whatever the system uses. A phone always follows its own.
 - The choice stays on the device: it is not sent to the repository. An exported or printed document keeps its usual light colors.
 - The themes are inspired by palettes people like in text editors (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), adjusted so that text stays readable. "High contrast" is made for tired eyes or a screen in full sunlight. "Ember", "Aurora" and "Nebula" have a cloudy background, bold in the sidebar and faint behind the note. "Phosphor", "Amber", "Intrusion" and "Network" make Carnet look like an old terminal, with a fixed-width font, screen lines in dark mode and the striped rows of printer paper in light mode.
+
+To make your own colors, save a theme to a file, edit it and import it: see [Making your own theme](themes.en.md).
 
 ### Language
 

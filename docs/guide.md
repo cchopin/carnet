@@ -48,7 +48,7 @@ Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, 
 
 - **Cases à cocher** : `- [ ] tâche` affiche une case cliquable.
 - **Liens** : un clic ouvre le lien (navigateur pour `http`, `https` et `mailto`, nouvel onglet pour une note `.md` de l'espace). Sur la ligne en cours d'édition, le clic place le curseur et Cmd+clic ouvre le lien.
-- **Blocs de code** : coloration pour SQL (T-SQL par défaut, `postgres`, `mysql`, `plsql`), PowerShell, Bash, Python, JSON, YAML, TOML, Dockerfile et diff. Le bouton « Copier » apparaît au survol de la première ligne du bloc.
+- **Blocs de code** : coloration d'une quarantaine de langages, d'après l'étiquette écrite après les trois accents graves (voir [Langages des blocs de code](#langages-des-blocs-de-code)). Le bouton « Copier » apparaît au survol de la première ligne du bloc.
 - **Images** : glisser une image depuis un dossier la copie dans `assets/` sous son nom d'origine et insère le lien à l'endroit du dépôt. Coller une capture d'écran l'enregistre dans le dossier `assets/` voisin de la note, sous un nom horodaté (`capture-AAAAMMJJ-HHMMSS.png`), et insère le lien. Seules les images locales de l'espace sont affichées ; une image distante reste sous forme de lien.
 - **Pièces jointes** : glisser tout autre fichier (script SQL, PDF, archive, 50 Mo au plus) le copie aussi dans `assets/` et insère un lien `[nom](assets/nom)`. Un clic l'ouvre dans son application habituelle ; un fichier que macOS exécuterait (script, application, fichier exécutable) est seulement montré dans le Finder.
 - **Coller un lien** : coller une adresse `https://...` ou `mailto:...` sur un texte sélectionné en fait un lien Markdown.
@@ -62,6 +62,25 @@ Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, 
 - **Onglets** : Ctrl+Tab et Ctrl+Maj+Tab passent d'un onglet à l'autre, Cmd+1 à Cmd+8 vont à un onglet précis, Cmd+9 au dernier. Une note ouverte d'un simple clic s'affiche dans un onglet de passage, au titre en italique : la note suivante prend sa place. Cliquer dans la note, y écrire, double-cliquer sur la note ou sur son onglet le garde ouvert. Les onglets ouverts sont retrouvés au lancement suivant. Un clic droit sur un onglet propose de le fermer, de fermer les autres, ceux de droite ou tous, et de montrer la note dans la barre latérale.
 - **Affichage** : Cmd+Option+S masque ou affiche la barre latérale. Son bord droit se glisse pour changer sa largeur ; un double-clic dessus revient à la largeur d'origine. Cmd+Plus, Cmd+Moins et Cmd+0 règlent la taille de l'affichage.
 - **Note illisible** : un fichier `.md` qui n'est pas du texte UTF-8 n'est pas ouvert, et n'est jamais modifié.
+
+### Langages des blocs de code
+
+L'étiquette se place juste après les trois accents graves qui ouvrent le bloc, en majuscules ou en minuscules. Sans étiquette, ou avec une étiquette inconnue, le bloc reste d'une seule couleur : Carnet ne devine pas le langage.
+
+````markdown
+```c
+DWORD tid = GetCurrentThreadId(); // identifiant du thread
+```
+````
+
+| Étiquettes | |
+|---|---|
+| Systèmes | `c`, `h`, `cpp`, `c++`, `hpp`, `objc`, `rust`, `rs`, `go`, `swift`, `asm`, `nasm`, `masm` |
+| Applications | `csharp`, `c#`, `cs`, `java`, `kotlin`, `kt`, `scala`, `groovy`, `gradle`, `dart`, `vb`, `haskell` |
+| Web | `javascript`, `js`, `typescript`, `ts`, `jsx`, `tsx`, `html`, `vue`, `svelte`, `css`, `xml`, `svg`, `php` |
+| Scripts | `bash`, `sh`, `zsh`, `powershell`, `ps1`, `python`, `py`, `ruby`, `rb`, `perl`, `lua`, `r`, `vbs`, `vba` |
+| Bases de données | `sql` (T-SQL), `tsql`, `postgres`, `mysql`, `mariadb`, `plsql`, `oracle` |
+| Configuration | `json`, `yaml`, `toml`, `ini`, `env`, `nginx`, `dockerfile`, `cmake`, `diff`, `patch` |
 
 ### Tableaux
 
@@ -231,6 +250,8 @@ Vingt-sept thèmes de couleurs, chacun en clair et en sombre. Ouvrez la fenêtre
 - « Comme le système », « Clair » ou « Sombre » : sur un ordinateur, Carnet peut garder un mode quel que soit celui du système. Un téléphone suit toujours le sien.
 - Le choix reste sur l'appareil : il ne part pas dans le dépôt. Un document exporté ou imprimé garde ses couleurs claires habituelles.
 - Les thèmes s'inspirent de palettes appréciées dans les éditeurs de texte (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), ajustées pour que les textes restent lisibles. « Contraste élevé » est fait pour les yeux fatigués ou un écran en plein soleil. « Braise », « Aurore » et « Nébuleuse » ont un fond nuageux, franc dans la barre latérale et discret sous la note. « Phosphore », « Ambre », « Intrusion » et « Réseau » donnent à Carnet l'allure d'un vieux terminal, police à chasse fixe comprise, avec les lignes d'un écran en sombre et les rangées d'un papier d'imprimante en clair.
+
+Pour créer vos propres couleurs, enregistrez un thème dans un fichier, modifiez-le et importez-le : voir [Créer son thème](themes.md).
 
 ### Langue
 

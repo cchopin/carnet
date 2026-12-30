@@ -12,10 +12,10 @@ export interface Theme {
   id: string;
   /** Une fonction : la langue n'est connue qu'après le chargement de ce fichier. */
   nom: () => string;
-  /** Absentes pour le thème « Carnet ». */
-  palettes?: { clair: Palette; sombre: Palette };
+  /** Absentes pour le thème « Carnet », qui donne aussi ses couleurs au mode qu'un thème personnel n'a pas. */
+  palettes?: { clair?: Palette; sombre?: Palette };
   /** Texture du fond, pour les thèmes qui en ont une. */
-  nappes?: { clair: Nappes; sombre: Nappes };
+  nappes?: { clair?: Nappes; sombre?: Nappes };
   /** Allure de terminal : police à chasse fixe et lignes d'écran. */
   terminal?: boolean;
 }
@@ -118,7 +118,8 @@ export const FAMILLES: { nom: () => string; themes: Theme[] }[] = [
   { nom: () => tr("Terminal"), themes: THEMES.filter((t) => t.terminal) },
 ];
 
-export const themeDe = (id: string | null | undefined): Theme => THEMES.find((t) => t.id === id) ?? THEMES[0];
+export const themeDe = (id: string | null | undefined, personnels: Theme[] = []): Theme =>
+  [...THEMES, ...personnels].find((t) => t.id === id) ?? THEMES[0];
 
 /** Contraste minimal d'un texte : celui que le W3C demande pour un texte de taille courante. */
 export const CONTRASTE_TEXTE = 4.5;
@@ -128,18 +129,18 @@ export const TEXTURE_LATERALE = 0.5;
 export const TEXTURE_PAGE = 0.2;
 export const TRAME = 0.06;
 
-/** Variables CSS d'un thème, ou `null` pour « Carnet », dont les couleurs sont dans `app.css`. */
+/** Variables CSS d'un thème, ou `null` quand ce sont les couleurs de « Carnet », écrites dans `app.css`. */
 export function variables(theme: Theme, sombre: boolean): Record<string, string> | null {
-  if (!theme.palettes) return null;
-  const [fond, lateral, texte, discret, accent, rouge, orange, jaune, vert, cyan, bleu, violet] = (
-    sombre ? theme.palettes.sombre : theme.palettes.clair
-  ).split(" ").map((c) => `#${c}`);
+  const mode = sombre ? "sombre" : "clair";
+  const palette = theme.palettes?.[mode];
+  if (!palette) return null;
+  const [fond, lateral, texte, discret, accent, rouge, orange, jaune, vert, cyan, bleu, violet] = palette.split(" ").map((c) => `#${c}`);
   const flottant = sombre ? melanger(fond, texte, 0.06) : melanger(fond, "#ffffff", 0.5);
   const survol = melanger(lateral, texte, 0.07);
   const actif = melanger(lateral, accent, sombre ? 0.24 : 0.18);
   const codeFond = melanger(fond, texte, 0.045);
   const erreurFond = melanger(fond, rouge, 0.16);
-  const nappes = theme.nappes?.[sombre ? "sombre" : "clair"];
+  const nappes = theme.nappes?.[mode];
   const avecTrame = (couleur: string) => (theme.terminal ? [couleur, melanger(couleur, accent, TRAME)] : [couleur]);
   const pages = nappes ? extremes(fond, nappes, TEXTURE_PAGE) : avecTrame(fond);
   const cotes = nappes ? extremes(lateral, nappes, TEXTURE_LATERALE) : avecTrame(lateral);

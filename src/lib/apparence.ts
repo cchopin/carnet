@@ -3,7 +3,8 @@
 
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { mobile } from "./plateforme";
-import { THEME_CARNET, themeDe, variables } from "./themes";
+import { THEME_CARNET, variables } from "./themes";
+import { CLE_THEMES, themeChoisi } from "./themes-perso";
 
 export type Mode = "systeme" | "clair" | "sombre";
 export interface Apparence {
@@ -23,7 +24,7 @@ export function lireApparence(texte = localStorage.getItem(CLE)): Apparence {
   } catch {
     // Réglage abîmé : celui de départ.
   }
-  return { theme: themeDe(lu?.theme).id, mode: lu?.mode === "clair" || lu?.mode === "sombre" ? lu.mode : "systeme" };
+  return { theme: themeChoisi(lu?.theme).id, mode: lu?.mode === "clair" || lu?.mode === "sombre" ? lu.mode : "systeme" };
 }
 
 const media = () => (typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null);
@@ -33,7 +34,7 @@ let posees: string[] = [];
 
 function poserCouleurs() {
   const style = document.documentElement.style;
-  const couleurs = variables(themeDe(lireApparence().theme), enSombre()) ?? {};
+  const couleurs = variables(themeChoisi(lireApparence().theme), enSombre()) ?? {};
   for (const nom of posees) if (!(nom in couleurs)) style.removeProperty(nom);
   for (const [nom, valeur] of Object.entries(couleurs)) style.setProperty(nom, valeur);
   posees = Object.keys(couleurs);
@@ -60,7 +61,7 @@ export function suivreApparence(): void {
   if (mode !== "systeme") void poserMode(mode).catch(() => {});
   media()?.addEventListener("change", poserCouleurs);
   window.addEventListener("storage", (e) => {
-    if (e.key === CLE) poserCouleurs();
+    if (e.key === CLE || e.key === CLE_THEMES) poserCouleurs();
   });
 }
 
@@ -68,24 +69,22 @@ export function suivreApparence(): void {
 export function couleursDiagramme(clair: boolean): { cle: string; theme: "default" | "dark" | "base"; couleurs: Record<string, string | boolean> } {
   const sombre = !clair && enSombre();
   const { theme } = lireApparence();
-  const v = clair ? null : variables(themeDe(theme), sombre);
+  const v = clair ? null : variables(themeChoisi(theme), sombre);
   if (!v) return { cle: `${THEME_CARNET}-${sombre}`, theme: sombre ? "dark" : "default", couleurs: {} };
-  return {
-    cle: `${theme}-${sombre}`,
-    theme: "base",
-    couleurs: {
-      darkMode: sombre,
-      background: v["--fond"],
-      primaryColor: v["--fond-actif"],
-      primaryTextColor: v["--texte"],
-      primaryBorderColor: v["--accent"],
-      secondaryColor: v["--fond-survol"],
-      tertiaryColor: v["--fond-lateral"],
-      lineColor: v["--texte-discret"],
-      textColor: v["--texte"],
-      noteBkgColor: v["--code-fond"],
-      noteTextColor: v["--texte"],
-      noteBorderColor: v["--bord"],
-    },
+  const couleurs = {
+    darkMode: sombre,
+    background: v["--fond"],
+    primaryColor: v["--fond-actif"],
+    primaryTextColor: v["--texte"],
+    primaryBorderColor: v["--accent"],
+    secondaryColor: v["--fond-survol"],
+    tertiaryColor: v["--fond-lateral"],
+    lineColor: v["--texte-discret"],
+    textColor: v["--texte"],
+    noteBkgColor: v["--code-fond"],
+    noteTextColor: v["--texte"],
+    noteBorderColor: v["--bord"],
   };
+  // Les couleurs font partie de la clé : un thème personnel réimporté garde son nom et en change.
+  return { cle: Object.values(couleurs).join(" "), theme: "base", couleurs };
 }

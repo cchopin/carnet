@@ -2,6 +2,11 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## Upcoming
+
+- Code blocks: about thirty more languages are highlighted, including C and C++, C#, Rust, Go, Java, JavaScript, TypeScript, HTML, CSS, PHP, Ruby and assembly. The list of labels is in the [guide](docs/guide.en.md#languages-of-code-blocks).
+- Appearance: you can import your own themes. Save a theme to a file, change its colors and import it. Everything is explained in [Making your own theme](docs/themes.en.md).
+
 ## 0.8.0 - 2026-12-30
 
 - Appearance: twenty-seven color themes, each in light and dark, chosen with a preview. On a computer, Carnet can also stay light or dark whatever the system setting.

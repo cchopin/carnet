@@ -25,11 +25,11 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 
 - Markdown is rendered in place: headings, lists, checkboxes, links and images are shown as you type, and the syntax comes back on the line where the cursor is.
 - **Visual tables**: edit the cells directly, sort, add rows and columns; the file keeps a clean Markdown table.
-- **Highlighted code blocks**: SQL (T-SQL, PostgreSQL, MySQL, PL/SQL), PowerShell, Bash, Python, JSON, YAML and others, with a copy button.
+- **Highlighted code blocks**: about forty languages, including SQL, C and C++, C#, Rust, Go, Java, JavaScript, Python, PowerShell, Bash and assembly, with a copy button.
 - **Mermaid diagrams** rendered live, exportable as SVG and PNG.
 - **Images and attachments**: paste a screenshot or drag a file, it is stored next to the note and linked.
 - Find and replace in the note, note outline, sections folded by heading, keyboard formatting.
-- **Twenty-seven color themes**, each in light and dark, chosen with a preview.
+- **Twenty-seven color themes**, each in light and dark, chosen with a preview, and [your own](docs/themes.en.md), written in a small file.
 
 | Tables edited like a grid | Highlighted code, ready to copy |
 |---|---|
@@ -172,6 +172,7 @@ npm run tauri build    # produce the app
 
 - [Syncing across several devices](docs/synchronisation.en.md): the setup step by step, on computers and phones.
 - [Full guide](docs/guide.en.md): how each feature works, shortcuts, where the data is, tests.
+- [Making your own theme](docs/themes.en.md): the file format, with examples to copy.
 - [Command line](docs/cli.md): the reference of the API for scripts.
 - [Changelog](CHANGELOG.en.md).
 - [Project rules](docs/regles.en.md): security and code quality, and how they are checked.
