@@ -35,6 +35,8 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 |---|---|
 | ![A Markdown table shown as a grid, with code and formatting in the cells](docs/captures/tableaux-en.png) | ![Highlighted SQL, Bash, PowerShell and JSON code blocks](docs/captures/code-en.png) |
 
+![One note in the colors of eight Carnet themes](docs/captures/themes-en.png)
+
 ![Two Mermaid diagrams rendered in the note: a flowchart and a sequence diagram](docs/captures/diagrammes-en.png)
 
 ### Find and link
@@ -150,7 +152,7 @@ The AppImage updates itself from Carnet; the `.deb` package announces new versio
 
 A first version exists for Android 9 or later (64-bit, ARM). It has been tried on an emulator, not yet on a real phone: keep your notes synced.
 
-1. On the phone, download the APK from the [page of the trial version](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1).
+1. On the phone, download the APK from the [page of the trial version](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.2).
 2. Open it. Android asks you to allow installs from your browser, and may show a warning: the app does not come from the Play Store.
 3. "Get my notes" asks for the `https://` address of the repository and a GitHub token.
 

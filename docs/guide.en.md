@@ -232,7 +232,7 @@ Twenty-seven color themes, each in light and dark. Open the "Appearance" window 
 
 - "Same as system", "Light" or "Dark": on a computer, Carnet can keep one mode whatever the system uses. A phone always follows its own.
 - The choice stays on the device: it is not sent to the repository. An exported or printed document keeps its usual light colors.
-- The themes are inspired by palettes people like in text editors (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), adjusted so that text stays readable. "High contrast" is made for tired eyes or a screen in full sunlight. "Ember", "Aurora" and "Nebula" have a cloudy background, bold in the sidebar and faint behind the note. "Phosphor", "Amber", "Intrusion" and "Network" make Carnet look like an old terminal, with a fixed-width font and screen lines.
+- The themes are inspired by palettes people like in text editors (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), adjusted so that text stays readable. "High contrast" is made for tired eyes or a screen in full sunlight. "Ember", "Aurora" and "Nebula" have a cloudy background, bold in the sidebar and faint behind the note. "Phosphor", "Amber", "Intrusion" and "Network" make Carnet look like an old terminal, with a fixed-width font, screen lines in dark mode and the striped rows of printer paper in light mode.
 
 ### Language
 
@@ -427,7 +427,7 @@ To build on Linux: Rust, Node.js 20 or later, the `libwebkit2gtk-4.1-dev`, `liba
 
 ## Carnet on Android
 
-The Android version is a trial version, to download as an APK from [its page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1). It requires Android 9 or later, on a 64-bit ARM device. It has been tried on an emulator, not yet on a real phone.
+The Android version is a trial version, to download as an APK from [its page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.2). It requires Android 9 or later, on a 64-bit ARM device. It has been tried on an emulator, not yet on a real phone.
 
 - **Installing**: Android asks you to allow installs from the browser, and may show a warning, because the app does not come from the Play Store. A new version is installed over the previous one, without touching the notes. Uninstalling Carnet erases the notes from the device: sync first.
 - **Sync**: Carnet contains its own Git, there is nothing else to install. The repository must have an `https://` address; SSH keys are not supported.

@@ -117,6 +117,9 @@ pre { overflow-x: auto; line-height: 1.6; margin: 0; }
 .fonctions p { margin: 0; color: var(--discret); }
 .vues { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
 .vues figure { margin: 0; }
+.vues.themes { grid-template-columns: repeat(3, 1fr); gap: 1.75rem 1.5rem; margin-top: 2rem; }
+.eventail { margin-top: 2.5rem; }
+.eventail img { width: 100%; border-radius: 12px; box-shadow: 0 24px 60px -24px rgb(8 20 33 / .5); }
 .vues figcaption { margin-top: .7rem; color: var(--discret); font-size: .97rem; }
 .terminal { background: #101820; color: #dbe6f0; padding: 1.5rem; border-radius: 12px; line-height: 1.9; }
 ol { padding-left: 1.3rem; }
@@ -173,7 +176,7 @@ th, td { text-align: left; vertical-align: top; padding: .55rem .9rem .55rem 0; 
   .couverture { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding-top: 2rem; padding-bottom: 7rem; }
   .grande { margin-top: -5rem; }
   .bloc { padding-top: 4rem; }
-  .trois, .paire, .cote, .vues { grid-template-columns: minmax(0, 1fr); }
+  .trois, .paire, .cote, .vues, .vues.themes { grid-template-columns: minmax(0, 1fr); }
   .trois { gap: 1rem; }
   .cote { gap: 1.75rem; }
   .paire .chiffre { border-left: 0; border-top: 1px solid var(--bord); }

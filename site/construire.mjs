@@ -11,7 +11,7 @@ import { PAGES, TEXTES } from "./textes.mjs";
 
 const SITE = "https://carnet.tely.info";
 const DEPOT = "https://github.com/cchopin/carnet";
-const ANDROID = `${DEPOT}/releases/tag/android-v0.8.0-beta.1`;
+const ANDROID = `${DEPOT}/releases/tag/android-v0.8.0-beta.2`;
 const ici = dirname(fileURLToPath(import.meta.url));
 const racine = join(ici, "..");
 const sortie = join(ici, "dist");
@@ -169,6 +169,18 @@ function publiee(langue) {
   return `<a href="${pageDe(langue, "nouveautes").url}">${texte}</a>`;
 }
 
+/** Les thèmes : une grande image qui en montre huit, puis quelques captures. */
+function sectionThemes(langue) {
+  const t = TEXTES[langue];
+  const vues = t.themesVues.map(([nom, alt, legende]) => `<figure>${image([nom, alt], "(min-width: 900px) 360px, 92vw")}<figcaption>${legende}</figcaption></figure>`);
+  return `<section class="bloc" id="${langue === "fr" ? "themes" : "color-themes"}">
+<h2>${t.themesTitre}</h2>
+${t.themes.map((p) => `<p>${p}</p>`).join("")}
+<div class="eventail">${image(t.themesImage, "(min-width: 1180px) 1120px, 94vw")}</div>
+<div class="vues themes">${vues.join("\n")}</div>
+</section>`;
+}
+
 /** L'accueil en Markdown, pour les outils qui préfèrent le texte à la page. */
 function accueilMarkdown(langue) {
   const t = TEXTES[langue];
@@ -183,6 +195,7 @@ function accueilMarkdown(langue) {
     `## ${t.partageTitre}`, liste(t.partage),
     `## ${t.secretTitre}`, t.secret,
     `## ${t.fonctionsTitre}`, t.fonctions.map(([nom, texte]) => `- **${nom}**${fr ? " :" : ":"} ${texte}`).join("\n"),
+    `## ${t.themesTitre}`, t.themes.join("\n\n"),
     `## ${t.scriptTitre}`, t.script, "```sh\n" + t.scriptCode + "\n```", `[${t.scriptLien}](${page("cli")})`,
     `## ${t.obsidianTitre}`, t.obsidian.join("\n\n"), `[${t.obsidianLien}](${page("guide")})`,
     `## ${t.installerTitre}`, t.etapes.map((e, i) => `${i + 1}. ${e}`).join("\n"),
@@ -240,6 +253,8 @@ ${ech(t.secretLignes[2])}</pre><p><i></i>${t.secretEtat}</p></div>
 <div class="fonctions">${t.fonctions.map(([nom, texte]) => `<div><h3>${nom}</h3><p>${enLigne(texte)}</p></div>`).join("\n")}</div>
 ${t.vues.length ? `<div class="vues">${t.vues.map(([nom, alt, legende]) => `<figure>${image([nom, alt], "(min-width: 900px) 550px, 92vw")}<figcaption>${legende}</figcaption></figure>`).join("\n")}</div>` : ""}
 </section>
+
+${sectionThemes(langue)}
 
 <section class="bloc cote">
 <div><h2>${t.scriptTitre}</h2><p>${t.script}</p><p><a href="${pageDe(langue, "cli").url}">${t.scriptLien}</a></p></div>

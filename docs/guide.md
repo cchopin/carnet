@@ -230,7 +230,7 @@ Vingt-sept thèmes de couleurs, chacun en clair et en sombre. Ouvrez la fenêtre
 
 - « Comme le système », « Clair » ou « Sombre » : sur un ordinateur, Carnet peut garder un mode quel que soit celui du système. Un téléphone suit toujours le sien.
 - Le choix reste sur l'appareil : il ne part pas dans le dépôt. Un document exporté ou imprimé garde ses couleurs claires habituelles.
-- Les thèmes s'inspirent de palettes appréciées dans les éditeurs de texte (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), ajustées pour que les textes restent lisibles. « Contraste élevé » est fait pour les yeux fatigués ou un écran en plein soleil. « Braise », « Aurore » et « Nébuleuse » ont un fond nuageux, franc dans la barre latérale et discret sous la note. « Phosphore », « Ambre », « Intrusion » et « Réseau » donnent à Carnet l'allure d'un vieux terminal, police à chasse fixe et lignes d'écran comprises.
+- Les thèmes s'inspirent de palettes appréciées dans les éditeurs de texte (Catppuccin, Nord, Gruvbox, Solarized, Rosé Pine, Everforest, Tokyo Night, Dracula, Kanagawa, Ayu, One, Flexoki, Night Owl, Monokai...), ajustées pour que les textes restent lisibles. « Contraste élevé » est fait pour les yeux fatigués ou un écran en plein soleil. « Braise », « Aurore » et « Nébuleuse » ont un fond nuageux, franc dans la barre latérale et discret sous la note. « Phosphore », « Ambre », « Intrusion » et « Réseau » donnent à Carnet l'allure d'un vieux terminal, police à chasse fixe comprise, avec les lignes d'un écran en sombre et les rangées d'un papier d'imprimante en clair.
 
 ### Langue
 
@@ -425,7 +425,7 @@ Pour compiler sous Linux : Rust, Node.js 20 ou plus récent, les bibliothèques 
 
 ## Carnet sous Android
 
-La version Android est une version d'essai, à télécharger en APK depuis [sa page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.1). Elle demande Android 9 ou plus récent, sur un appareil ARM 64 bits. Elle a été essayée sur un émulateur, pas encore sur un vrai téléphone.
+La version Android est une version d'essai, à télécharger en APK depuis [sa page](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.2). Elle demande Android 9 ou plus récent, sur un appareil ARM 64 bits. Elle a été essayée sur un émulateur, pas encore sur un vrai téléphone.
 
 - **Installation** : Android demande d'autoriser l'installation depuis le navigateur, et peut afficher un avertissement, car l'application ne vient pas du Play Store. Une nouvelle version s'installe par-dessus la précédente, sans toucher aux notes. Désinstaller Carnet efface les notes de l'appareil : synchronisez avant.
 - **Synchronisation** : Carnet contient son propre Git, il n'y a rien d'autre à installer. Le dépôt doit avoir une adresse `https://` ; les clés SSH ne sont pas prises en charge.
