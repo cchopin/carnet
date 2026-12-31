@@ -2,7 +2,7 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
-## À venir
+## 0.10.0 - 2026-12-31
 
 - Blocs de code : un menu en haut à droite du bloc permet de choisir son langage, sans avoir à écrire l'étiquette à la main.
 - Blocs de code : trois accents graves puis Entrée ouvrent un bloc déjà refermé. Cmd+Entrée (Ctrl+Entrée sous Windows et Linux) en sort, comme Entrée sur deux lignes vides à la fin du bloc.

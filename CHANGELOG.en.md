@@ -2,7 +2,7 @@
 
 [Français](CHANGELOG.md) | **English**
 
-## Upcoming
+## 0.10.0 - 2026-12-31
 
 - Code blocks: a menu at the top right of the block lets you choose its language, without writing the label by hand.
 - Code blocks: three backticks then Enter open a block that is already closed. Cmd+Enter (Ctrl+Enter on Windows and Linux) leaves it, as does Enter on two empty lines at the end of the block.
