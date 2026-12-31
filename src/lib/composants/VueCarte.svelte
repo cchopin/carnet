@@ -452,7 +452,7 @@
     fill: var(--accent-doux);
     stroke: var(--accent);
   }
-  .note.centre circle:not(.alerte) {
+  .note.centre:not(.retard) circle {
     fill: var(--accent);
   }
   .note.centre text {

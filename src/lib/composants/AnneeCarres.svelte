@@ -10,7 +10,8 @@
 
   const aujourdhui = jour(new Date());
   const debut = premierJour(aujourdhui);
-  let activite = $state<api.JourActif[]>([]);
+  /** `null` tant que l'historique n'est pas lu : un compte partiel tromperait. */
+  let activite = $state<api.JourActif[] | null>(null);
   let choisi = $state<string | null>(null);
   /** Jour qui porte le clavier : la grille ne compte que pour un arrêt de la touche Tab. */
   let vise = $state(aujourdhui);
@@ -18,7 +19,7 @@
 
   const parJour = $derived.by(() => {
     void etat.revision;
-    return notesParJour(activite, etat.espaceActif ? annuaire(etat.espaceActif).chemins : []);
+    return activite === null ? new Map<string, string[]>() : notesParJour(activite, etat.espaceActif ? annuaire(etat.espaceActif).chemins : []);
   });
   const annee = $derived(anneeEnCarres(parJour, aujourdhui));
   const duJour = $derived(choisi ? (parJour.get(choisi) ?? []) : []);
@@ -105,7 +106,9 @@
     </div>
   {:else}
     <p>
-      {annee.joursActifs === 0
+      {activite === null
+        ? ""
+        : annee.joursActifs === 0
         ? tr("Les jours où vous écrivez se colorent ici.")
         : annee.joursActifs === 1
           ? tr("1 jour d'écriture ces douze derniers mois. Choisissez un carré pour voir ses notes.")
