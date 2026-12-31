@@ -52,9 +52,9 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 |---|---|
 | ![La palette de commandes propose des notes, des commandes et la création d'une note](docs/captures/palette.png) | ![Le panneau des rétroliens liste les notes qui citent la note ouverte](docs/captures/retroliens.png) |
 
-| La carte d'une exploitation : projets, serveurs et bases | La carte d'un pentest : machines, scans et constats |
+| La carte d'une exploitation : projets, serveurs et bases | La carte d'un pentest : du scan aux ports ouverts et aux constats |
 |---|---|
-| ![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](docs/captures/carte-espace.png) | ![Une autre carte, celle d'un pentest : les machines, le scan de l'une d'elles, et les constats qui en découlent](docs/captures/carte-pentest.png) |
+| ![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](docs/captures/carte-espace.png) | ![Une autre carte, celle d'un pentest : chaque scan mène aux ports ouverts, et chaque port à son constat](docs/captures/carte-pentest.png) |
 
 ### Suivre ce qui est à faire
 

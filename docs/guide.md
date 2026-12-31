@@ -367,7 +367,7 @@ Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les
 
 **Ce que montre la carte :**
 
-![Une autre carte, celle d'un pentest : les machines, le scan de l'une d'elles, et les constats qui en découlent](captures/carte-pentest.png)
+![Une autre carte, celle d'un pentest : chaque scan mène aux ports ouverts, et chaque port à son constat](captures/carte-pentest.png)
 
 ![La carte autour d'une note : à gauche celle qui la cite, à droite les cinq qu'elle cite](captures/carte.png)
 
@@ -397,11 +397,11 @@ Les modèles sont des fichiers Markdown rangés dans `.carnet/modeles/` d'un esp
 Deux modèles méritent un mot :
 
 - **Chronogramme** : un déploiement de serveur minuté, du début de la sauvegarde à la fin de la surveillance. Le [diagramme](#diagrammes-mermaid) donne les heures : changez l'heure de départ sur sa première ligne, toutes les étapes se décalent. Le tableau dit qui fait quoi et à quoi on voit que c'est bon, avec une colonne pour l'heure réelle. Si vous changez une durée, reportez-la dans les deux.
-- **Pentest** : l'autorisation et le périmètre d'abord, puis la reconnaissance, les constats, la remise en état et la restitution. Écrivez l'adresse de la machine dans le champ `cible` : les commandes `nmap` se copient déjà complétées (voir [Valeurs à remplir](#valeurs-à-remplir)). Ne testez que des machines pour lesquelles vous avez une autorisation écrite. Ces notes disent où un système est fragile : gardez-les dans un [espace chiffré](#chiffrement-dun-espace).
+- **Pentest** : l'autorisation et le périmètre d'abord, puis la reconnaissance, les constats, la remise en état et la restitution. Écrivez l'adresse de la machine dans le champ `cible` : les commandes `nmap` se copient déjà complétées (voir [Valeurs à remplir](#valeurs-à-remplir)). Faites ensuite une note par port ouvert, avec ses actions à faire : elles apparaissent dans la liste des actions ouvertes, et la carte montre le chemin du scan aux constats. Ne testez que des machines pour lesquelles vous avez une autorisation écrite. Ces notes disent où un système est fragile : gardez-les dans un [espace chiffré](#chiffrement-dun-espace).
 
 ![Le modèle de chronogramme : un déploiement de serveur minuté, dont les heures suivent l'heure de départ](captures/chronogramme.png)
 
-![Une note de pentest : la machine cible en haut, la commande nmap remplie et les ports trouvés](captures/pentest-nmap.png)
+![Un scan nmap : une note par port ouvert, avec sa gravité et sa prochaine action, puis la commande déjà remplie](captures/pentest-nmap.png)
 
 ### Procédures
 

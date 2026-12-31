@@ -369,7 +369,7 @@ The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the spa
 
 **What the map shows:**
 
-![Another map, the one of a pentest: the machines, the scan of one of them, and the findings that come from it](captures/carte-pentest-en.png)
+![Another map, the one of a pentest: each scan leads to the open ports, and each port to its finding](captures/carte-pentest-en.png)
 
 ![The map around a note: on the left the one that links to it, on the right the five it links to](captures/carte-en.png)
 
@@ -399,11 +399,11 @@ Templates are Markdown files kept in `.carnet/modeles/` of a space, and they can
 Two templates deserve a word:
 
 - **Timeline**: a server deployment planned to the minute, from the start of the backup to the end of the watching period. The [diagram](#mermaid-diagrams) gives the times: change the start time on its first line and every step moves. The table says who does what and how to tell it is done, with a column for the actual time. If you change a duration, change it in both.
-- **Pentest**: the authorization and the scope first, then the reconnaissance, the findings, the cleaning up and the report. Write the address of the machine in the `target` field: the `nmap` commands are copied already completed (see [Values to fill in](#values-to-fill-in)). Only test machines you have a written authorization for. These notes say where a system is weak: keep them in an [encrypted space](#encrypting-a-space).
+- **Pentest**: the authorization and the scope first, then the reconnaissance, the findings, the cleaning up and the report. Write the address of the machine in the `target` field: the `nmap` commands are copied already completed (see [Values to fill in](#values-to-fill-in)). Then make one note per open port, with its actions to do: they show up in the list of open actions, and the map shows the way from the scan to the findings. Only test machines you have a written authorization for. These notes say where a system is weak: keep them in an [encrypted space](#encrypting-a-space).
 
 ![The timeline template: a server deployment planned to the minute, whose times follow the start time](captures/chronogramme-en.png)
 
-![A pentest note: the target machine at the top, the nmap command filled in and the ports found](captures/pentest-nmap-en.png)
+![An nmap scan: one note per open port, with its severity and next action, then the command already filled in](captures/pentest-nmap-en.png)
 
 ### Procedures
 

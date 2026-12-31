@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ajouterLien, construireReseau, degres, nomsVisibles, placerTout, placerVoisines, type Reseau } from "./carte";
+import { ajouterLien, construireReseau, degres, placerVoisines, type Reseau } from "./carte";
 
 const note = (chemin: string, ...cibles: string[]) => ({ chemin, tags: [], liens: cibles.map((cible, i) => ({ ligne: i + 1, cible })) });
 const reseau = (...notes: ReturnType<typeof note>[]): Reseau => {
@@ -40,29 +40,6 @@ describe("placement", () => {
     expect(places.get("citante")!.y).toBeLessThan(0);
     expect(places.get("citee")!.y).toBeGreaterThan(0);
     expect([...places.values()].every((p) => p.x === 0)).toBe(true);
-  });
-
-  it("place tout l'espace sans superposer, toujours pareil", () => {
-    const r = reseau(note("a", "b", "c", "d"), note("b", "c"), note("c"), note("d", "e"), note("e"), note("seule"));
-    const places = placerTout(r);
-    expect(places.has("seule")).toBe(false);
-    const points = [...places.values()];
-    for (const [i, p] of points.entries()) {
-      expect(Number.isFinite(p.x + p.y)).toBe(true);
-      for (const q of points.slice(i + 1)) expect(Math.hypot(p.x - q.x, p.y - q.y)).toBeGreaterThan(20);
-    }
-    expect(placerTout(r)).toEqual(places);
-  });
-});
-
-describe("noms affichés", () => {
-  it("laisse de côté un nom qui en recouvrirait un plus important", () => {
-    const places = new Map([["a", { x: 0, y: 0 }], ["b", { x: 20, y: 0 }], ["c", { x: 300, y: 0 }]]);
-    const poids = new Map([["a", 1], ["b", 5], ["c", 1]]);
-    const nom = () => "un nom assez long";
-    expect(nomsVisibles(places, poids, 1, nom, new Set())).toEqual(new Set(["b", "c"]));
-    expect(nomsVisibles(places, poids, 1, nom, new Set(["a"]))).toEqual(new Set(["a", "c"]));
-    expect(nomsVisibles(places, poids, 10, nom, new Set()).size).toBe(3);
   });
 });
 

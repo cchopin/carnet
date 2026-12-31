@@ -53,9 +53,9 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 |---|---|
 | ![The command palette offers notes, commands and the creation of a note](docs/captures/palette-en.png) | ![The backlinks panel lists the notes that mention the open note](docs/captures/retroliens-en.png) |
 
-| The map of an operations team: projects, servers, databases | The map of a pentest: machines, scans and findings |
+| The map of an operations team: projects, servers, databases | The map of a pentest: from the scan to open ports and findings |
 |---|---|
-| ![The map of a whole space: linked notes, one in red with a late action, and isolated notes on the right](docs/captures/carte-espace-en.png) | ![Another map, the one of a pentest: the machines, the scan of one of them, and the findings that come from it](docs/captures/carte-pentest-en.png) |
+| ![The map of a whole space: linked notes, one in red with a late action, and isolated notes on the right](docs/captures/carte-espace-en.png) | ![Another map, the one of a pentest: each scan leads to the open ports, and each port to its finding](docs/captures/carte-pentest-en.png) |
 
 ### Keep track of what is to be done
 

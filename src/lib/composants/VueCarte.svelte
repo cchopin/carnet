@@ -2,12 +2,14 @@
   import { onMount, untrack } from "svelte";
   import { aplatir, enRetard, jour, type ActionSituee } from "../actions";
   import * as api from "../api";
-  import { construireReseau, degres, JOURNAL, nomsVisibles, NOTES_MAX, placerTout, placerVoisines, rayon, type Reseau } from "../carte";
+  import { construireReseau, degres, JOURNAL, placerVoisines, type Reseau } from "../carte";
+  import { nomsVisibles, NOTES_MAX, placerTout, placesDuNom, rayon, type PlaceNom } from "../carte-entiere";
   import { nomDeBase, titre } from "../chemins";
   import { cle } from "../editeur/liens-internes";
   import { texteNu } from "../enligne";
   import { annuaire, etat, informer, lierNotes, ongletActif, ouvrirA, signaler, viser } from "../etat.svelte";
   import { tr } from "../langue";
+  import { mobile } from "../plateforme";
 
   const LISTE_MAX = 30;
   const LARGEUR_PASTILLE = 220;
@@ -41,10 +43,12 @@
   let largeur = $state(0);
   let hauteur = $state(0);
   const empile = $derived(largeur > 0 && largeur < ZONE_ETROITE);
+  /** Arrondi : la carte ne se replace pas à chaque pixel quand la fenêtre change de taille. */
+  const rapport = $derived(hauteur > 0 ? Math.max(0.5, Math.min(2.5, Math.round((largeur / hauteur) * 4) / 4)) : 1.5);
   /** Le journal est laissé de côté, sauf demande. Une note du journal dont on regarde les voisines garde ses liens. */
   const gardee = $derived(mode === "voisines" ? centre : null);
   const affiche = $derived<Reseau>(avecJournal ? reseau : { ...reseau, aretes: reseau.aretes.filter((a) => (a.de === gardee || !JOURNAL.test(a.de)) && (a.vers === gardee || !JOURNAL.test(a.vers))) });
-  const places = $derived(mode === "voisines" && centre ? placerVoisines(affiche, centre, profondeur, empile) : placerTout(affiche));
+  const places = $derived(mode === "voisines" && centre ? placerVoisines(affiche, centre, profondeur, empile) : placerTout(affiche, rapport));
   const aretes = $derived(affiche.aretes.filter((a) => places.has(a.de) && places.has(a.vers)));
   const poids = $derived(degres(affiche.aretes));
   const enRetardPar = $derived(new Set(retards.map((a) => a.chemin)));
@@ -82,17 +86,19 @@
   }
   const touche = (chemin: string) => survolee === null || survolee === chemin || aretes.some((a) => (a.de === survolee && a.vers === chemin) || (a.vers === survolee && a.de === chemin));
   const couper = (texte: string) => (texte.length > 29 ? texte.slice(0, 28).trimEnd() + "…" : texte);
-  const rayonDe = (chemin: string) => rayon(poids.get(chemin) ?? 0);
+  const rayonDe = (chemin: string) => rayon(poids.get(chemin) ?? 0, vue.echelle);
 
   // --- Cadrage ---
 
   let zone: HTMLElement;
   let vue = $state({ x: 0, y: 0, echelle: 1 });
+  /** Place gardée pour les noms, de chaque côté de la carte entière. */
+  const margeCotes = $derived(empile ? 45 : 100);
 
   const noms = $derived.by(() => {
-    if (mode === "voisines") return new Set<string>();
+    if (mode === "voisines") return new Map<string, PlaceNom>();
     const cherchees = recherche.trim() === "" ? [] : [...places.keys()].filter(repond);
-    return nomsVisibles(places, poids, vue.echelle, (c) => couper(nomDe(c)), new Set([...(centre ? [centre] : []), ...cherchees]));
+    return nomsVisibles(places, poids, vue.echelle, (c) => couper(nomDe(c)), new Set([...(centre ? [centre] : []), ...cherchees]), margeCotes - 6, enRetardPar);
   });
   /** Les notes de la carte entière gardent leur taille à l'écran quand on s'éloigne. */
   const taille = $derived(mode === "tout" ? 1 / vue.echelle : 1);
@@ -100,7 +106,7 @@
   function cadrer() {
     if (places.size === 0 || largeur === 0) return;
     // Marges en pixels d'écran : la place des pastilles, ou celle des noms sous les notes et des boutons en bas.
-    const [cotes, haut, bas] = mode === "voisines" ? [empile ? 60 : 52, 24, 24] : [empile ? 45 : 100, 24, 70];
+    const [cotes, haut, bas] = mode === "voisines" ? [empile ? 60 : 52, 24, 24] : [margeCotes, 24, 70];
     const demi = mode === "voisines" ? LARGEUR_PASTILLE / 2 : 0;
     const xs = [...places.values()].map((p) => p.x);
     const ys = [...places.values()].map((p) => p.y);
@@ -235,7 +241,7 @@
 
 <section class="vue" aria-labelledby="titre-carte">
   <header>
-    <h1 id="titre-carte">{tr("Carte des notes")}</h1>
+    <h1 id="titre-carte" class:masque={mobile}>{tr("Carte des notes")}</h1>
     <div class="choix" role="group" aria-label={tr("Notes affichées")}>
       <button aria-pressed={mode === "tout"} onclick={() => (mode = "tout")}>{tr("Tout l'espace")}</button>
       <button aria-pressed={mode === "voisines"} disabled={!centre} onclick={() => (mode = "voisines")}>{tr("Autour d'une note")}</button>
@@ -289,12 +295,19 @@
                 {#if enRetardPar.has(chemin)}<circle class="alerte" cx={LARGEUR_PASTILLE / 2 - 3} cy="-11" r="5" />{/if}
               {:else}
                 <circle r={rayonDe(chemin)} />
-                {#if chemin === survolee || noms.has(chemin)}
-                  <text y={rayonDe(chemin) + 13} text-anchor="middle">{couper(nomDe(chemin))}</text>
-                {/if}
+                <ellipse rx="14" ry="14" />
               {/if}
             </g>
           {/each}
+          <!-- Les noms par-dessus toutes les notes : aucun point ne les cache. -->
+          {#if mode === "tout"}
+            {#each places as [chemin, p] (chemin)}
+              {@const nom = noms.get(chemin) ?? (chemin === survolee ? placesDuNom(rayonDe(chemin))[0] : undefined)}
+              {#if nom}
+                <text class="nom" class:gras={chemin === centre} class:pale={!repond(chemin) || !touche(chemin)} transform="translate({p.x} {p.y}) scale({taille})" x={nom.x} y={nom.y} text-anchor={nom.ancre} aria-hidden="true">{couper(nomDe(chemin))}</text>
+              {/if}
+            {/each}
+          {/if}
         </g>
       </svg>
 
@@ -374,6 +387,11 @@
     margin: 0;
     font-size: 16px;
   }
+  /* Sur un téléphone, la barre du haut porte déjà ce titre : il ne reste que pour la lecture à voix haute. */
+  .masque {
+    position: absolute;
+    clip-path: inset(50%);
+  }
   .choix {
     display: flex;
     gap: 2px;
@@ -447,7 +465,11 @@
     stroke: var(--fond);
     stroke-width: 1.5;
   }
-  .note text {
+  /* Un doigt trouve la note même quand son point est petit. */
+  .note ellipse {
+    fill: transparent;
+  }
+  :is(.note text, .nom) {
     paint-order: stroke;
     stroke: var(--fond);
     stroke-width: 3px;
@@ -473,7 +495,7 @@
   .note.centre:not(.retard) circle {
     fill: var(--accent);
   }
-  .note.centre text {
+  :is(.note.centre text, .gras) {
     font-weight: 600;
   }
   /* Un vrai rouge dans les deux apparences : la couleur du texte d'erreur est pâle en sombre. */
@@ -579,9 +601,17 @@
     }
     .cote {
       width: 100%;
-      max-height: 40%;
+      max-height: 34%;
       border-left: none;
       border-top: 1px solid var(--bord);
+    }
+    input[type="text"] {
+      flex: 1;
+      width: 0;
+      min-width: 150px;
+    }
+    .pousse {
+      display: none;
     }
   }
 </style>
