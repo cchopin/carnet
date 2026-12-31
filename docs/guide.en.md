@@ -359,7 +359,7 @@ The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the spa
 
 **What links two notes.** A line means one thing only: one of the notes contains a `[[...]]` link to the other. Two notes that share a tag or a folder are not linked for that reason. A Markdown link (`[text](note.md)`) and a link to another space (`[[home:Shopping]]`) draw no line either.
 
-![The map around a note: on the left the one that links to it, on the right the five it links to](captures/carte-en.png)
+![The map of a whole space: linked notes, one in red with a late action, and isolated notes on the right](captures/carte-espace-en.png)
 
 **To link two notes**, choose one:
 
@@ -369,10 +369,10 @@ The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the spa
 
 **What the map shows:**
 
-![The map of a whole space: linked notes, one in red with a late action, and isolated notes on the right](captures/carte-espace-en.png)
+![The map around a note: on the left the one that links to it, on the right the five it links to](captures/carte-en.png)
 
-- **Around a note**: the open note is in the center, the notes that link to it on the left, the notes it links to on the right. In a narrow window or on a phone, they are above and below. "One step further" adds the neighbors of these neighbors. Click a note to center it; click the centered note to open it.
-- **Whole space**: every linked note, larger when it has more links. Beyond 800 notes, only the most linked ones are shown.
+- **Whole space**, on opening: every linked note, larger when it has more links. Beyond 800 notes, only the most linked ones are shown. The open note is in bold; click any note to see its neighbors.
+- **Around a note**: the chosen note is in the center, the notes that link to it on the left, the notes it links to on the right. In a narrow window or on a phone, they are above and below. "One step further" adds the neighbors of these neighbors. Click a note to center it; click the centered note to open it.
 - **The journal** is left out unless you tick "With the journal": a note often mentioned from day to day would be surrounded by dates.
 - **On the right** (at the bottom on a phone), what deserves a look: late actions, links that lead to no note, and isolated notes. A click opens the note, at the right line. A note in red has a late action.
 - The search field highlights the notes whose name, folder or tag (`#sql`) matches.

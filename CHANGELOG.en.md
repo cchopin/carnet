@@ -9,7 +9,7 @@
 - Procedures: "Run" makes a dated copy, to follow step by step, with the time of each one and a summary at the end. See the [guide](docs/guide.en.md#procedures).
 - Home: one page gathers today's journal, pressing actions, procedures in progress, recent notes and your year in squares.
 - Presentation: Cmd+Option+P shows the note full screen, one slide per heading.
-- Note map: the notes that link to the open note and the ones it links to, the whole space at a glance, isolated notes and links that lead nowhere. Drag a note onto another one to link them.
+- Note map: the whole space at a glance, then the notes that link to a note and the ones it links to, isolated notes and links that lead nowhere. Drag a note onto another one to link them.
 - Procedure template: it declares a value to fill in and no longer has a table of runs, since each run has its own note.
 
 ## 0.10.1 - 2026-12-31

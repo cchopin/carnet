@@ -20,7 +20,8 @@
   let charge = $state(false);
   let retards = $state.raw<ActionSituee[]>([]);
   let centre = $state<string | null>(ouverte && ouverte.espace === etat.espaceActif ? ouverte.chemin : null);
-  let mode = $state<"voisines" | "tout">(untrack(() => centre) ? "voisines" : "tout");
+  /** La carte s'ouvre sur tout l'espace, la note ouverte en évidence. */
+  let mode = $state<"voisines" | "tout">("tout");
   let profondeur = $state<1 | 2>(1);
   let avecJournal = $state(false);
   let recherche = $state("");
@@ -40,8 +41,9 @@
   let largeur = $state(0);
   let hauteur = $state(0);
   const empile = $derived(largeur > 0 && largeur < ZONE_ETROITE);
-  /** Le journal est laissé de côté, sauf demande. Une note du journal mise au centre garde ses liens. */
-  const affiche = $derived<Reseau>(avecJournal ? reseau : { ...reseau, aretes: reseau.aretes.filter((a) => (a.de === centre || !JOURNAL.test(a.de)) && (a.vers === centre || !JOURNAL.test(a.vers))) });
+  /** Le journal est laissé de côté, sauf demande. Une note du journal dont on regarde les voisines garde ses liens. */
+  const gardee = $derived(mode === "voisines" ? centre : null);
+  const affiche = $derived<Reseau>(avecJournal ? reseau : { ...reseau, aretes: reseau.aretes.filter((a) => (a.de === gardee || !JOURNAL.test(a.de)) && (a.vers === gardee || !JOURNAL.test(a.vers))) });
   const places = $derived(mode === "voisines" && centre ? placerVoisines(affiche, centre, profondeur, empile) : placerTout(affiche));
   const aretes = $derived(affiche.aretes.filter((a) => places.has(a.de) && places.has(a.vers)));
   const poids = $derived(degres(affiche.aretes));
@@ -235,8 +237,8 @@
   <header>
     <h1 id="titre-carte">{tr("Carte des notes")}</h1>
     <div class="choix" role="group" aria-label={tr("Notes affichées")}>
-      <button aria-pressed={mode === "voisines"} disabled={!centre} onclick={() => (mode = "voisines")}>{tr("Autour d'une note")}</button>
       <button aria-pressed={mode === "tout"} onclick={() => (mode = "tout")}>{tr("Tout l'espace")}</button>
+      <button aria-pressed={mode === "voisines"} disabled={!centre} onclick={() => (mode = "voisines")}>{tr("Autour d'une note")}</button>
     </div>
     {#if mode === "voisines"}
       <label><input type="checkbox" checked={profondeur === 2} onchange={(e) => (profondeur = e.currentTarget.checked ? 2 : 1)} /> {tr("Un cran plus loin")}</label>

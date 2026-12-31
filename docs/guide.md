@@ -357,7 +357,7 @@ Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les
 
 **Ce qui relie deux notes.** Un trait veut dire une seule chose : l'une contient un lien `[[...]]` vers l'autre. Deux notes qui partagent un tag ou un dossier ne sont pas reliées pour autant. Un lien Markdown (`[texte](note.md)`) et un lien vers un autre espace (`[[perso:Courses]]`) ne tracent pas de trait non plus.
 
-![La carte autour d'une note : à gauche celle qui la cite, à droite les cinq qu'elle cite](captures/carte.png)
+![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](captures/carte-espace.png)
 
 **Pour relier deux notes**, au choix :
 
@@ -367,10 +367,10 @@ Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les
 
 **Ce que montre la carte :**
 
-![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](captures/carte-espace.png)
+![La carte autour d'une note : à gauche celle qui la cite, à droite les cinq qu'elle cite](captures/carte.png)
 
-- **Autour d'une note** : la note ouverte est au centre, celles qui la citent à gauche, celles qu'elle cite à droite. Dans une fenêtre étroite ou sur un téléphone, elles sont au-dessus et en dessous. « Un cran plus loin » ajoute les voisines de ces voisines. Un clic sur une note la met au centre ; un clic sur la note du centre l'ouvre.
-- **Tout l'espace** : toutes les notes reliées, d'autant plus grosses qu'elles ont de liens. Au-delà de 800 notes, seules les plus reliées sont affichées.
+- **Tout l'espace**, à l'ouverture : toutes les notes reliées, d'autant plus grosses qu'elles ont de liens. Au-delà de 800 notes, seules les plus reliées sont affichées. La note ouverte est en gras ; un clic sur une note montre ses voisines.
+- **Autour d'une note** : la note choisie est au centre, celles qui la citent à gauche, celles qu'elle cite à droite. Dans une fenêtre étroite ou sur un téléphone, elles sont au-dessus et en dessous. « Un cran plus loin » ajoute les voisines de ces voisines. Un clic sur une note la met au centre ; un clic sur la note du centre l'ouvre.
 - **Le journal** est laissé de côté, sauf si vous cochez « Avec le journal » : une note souvent citée au fil des jours serait entourée de dates.
 - **À droite** (en bas sur un téléphone), ce qui mérite un coup d'œil : les actions en retard, les liens qui ne mènent à aucune note, et les notes isolées. Un clic ouvre la note, à la bonne ligne. Une note en rouge a une action en retard.
 - Le champ de recherche met en avant les notes dont le nom, le dossier ou un tag (`#sql`) correspond.
