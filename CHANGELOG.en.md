@@ -2,6 +2,12 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## Upcoming
+
+- Code blocks: a menu at the top right of the block lets you choose its language, without writing the label by hand.
+- Code blocks: three backticks then Enter open a block that is already closed. Cmd+Enter (Ctrl+Enter on Windows and Linux) leaves it, as does Enter on two empty lines at the end of the block.
+- Code blocks: the copy button is an icon that is always visible, including on a phone.
+
 ## 0.9.1 - 2026-12-31
 
 - Personal themes: in a theme file, code colors are named after their role (`keyword`, `string`, `number`...) instead of a color (`purple`, `green`, `orange`...). Files written for 0.9.0 still import. See [Making your own theme](docs/themes.en.md).

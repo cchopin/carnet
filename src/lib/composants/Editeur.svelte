@@ -16,6 +16,7 @@
   import { ecran } from "../ecran.svelte";
   import { mobile } from "../plateforme";
   import { actualiserApercu, apercu } from "../editeur/apercu";
+  import { clavierCode } from "../editeur/clavier-code";
   import { completion } from "../editeur/completion";
   import { titreDe } from "../editeur/liens-internes";
   import { imageCollee, nomImage, nomPiece, preparerImage, separerDeLaSuite } from "../editeur/images";
@@ -212,6 +213,8 @@
       },
       tags: () => etat.tags,
     }),
+    // Après les suggestions : Entrée valide d'abord celle qui est affichée.
+    clavierCode,
     secrets(async (etatEditeur, texte) => {
       const onglet = ongletDe(etatEditeur);
       return onglet ? await api.analyserSecrets(onglet.espace, onglet.chemin, texte) : [];

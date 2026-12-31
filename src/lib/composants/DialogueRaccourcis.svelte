@@ -28,6 +28,7 @@
         ["Cmd+E", tr("Code")],
         ["Cmd+Maj+X", tr("Barré")],
         ["Cmd+Entrée", tr("Cocher, décocher ou créer une case")],
+        ["Cmd+Entrée", tr("Dans un bloc de code : en sortir")],
         ["Cmd+Option+T", tr("Insérer un tableau")],
         ["[[", tr("Lien vers une note, avec suggestions")],
         ["#", tr("Tag, avec suggestions")],

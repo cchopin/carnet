@@ -55,6 +55,7 @@ Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, 
 - **Front matter** : l'en-tête YAML entre `---` est reconnu et affiché en retrait.
 - **Mise en forme** : menu Format, ou Cmd+B (gras), Cmd+I (italique), Cmd+E (code), Cmd+Maj+X (barré). Le même raccourci retire la mise en forme. Sans sélection, les marques sont posées autour du curseur.
 - **Case à cocher au clavier** : Cmd+Entrée coche ou décoche la case de la ligne, ou en crée une si la ligne n'en a pas.
+- **Bloc de code** : tapez trois accents graves, puis Entrée : le bloc se referme tout seul et le curseur attend dedans. Cmd+Entrée en sort, d'où que vous soyez dans le bloc ; Entrée sur deux lignes vides à la fin du bloc aussi. Tab y indente le code. Voir [les langages colorés](#langages-des-blocs-de-code).
 - **Rechercher dans la note** : Cmd+F ouvre la recherche en haut de la note, avec remplacement, casse, mot entier et expression régulière. Cmd+G passe à l'occurrence suivante.
 - **Plan de la note** : Cmd+Maj+O liste les titres de la note dans l'ordre ; Entrée y conduit.
 - **Replier une section** : un chevron apparaît devant un titre au survol ; un clic cache ce qui suit, jusqu'au prochain titre de même niveau ou de niveau supérieur, et laisse « ... » à la place. Un clic sur le chevron ou sur « ... » le montre à nouveau. Cmd+Option+R fait de même pour la section du curseur ; le menu Affichage replie ou déplie toutes les sections. Rien n'est écrit dans la note : le repli vaut pour l'onglet ouvert et s'oublie à sa fermeture. Une section se déplie d'elle-même quand on y arrive par une recherche, un lien ou le plan.
@@ -65,7 +66,9 @@ Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, 
 
 ### Langages des blocs de code
 
-L'étiquette se place juste après les trois accents graves qui ouvrent le bloc, en majuscules ou en minuscules. Sans étiquette, ou avec une étiquette inconnue, le bloc reste d'une seule couleur : Carnet ne devine pas le langage.
+En haut à droite d'un bloc de code, un menu montre son langage et permet d'en choisir un autre. Sur un bloc qui n'en a pas, il affiche « Langage ». Le choix écrit une étiquette dans la note, que GitHub et les autres éditeurs comprennent aussi ; « Aucun » la retire.
+
+L'étiquette peut aussi s'écrire à la main, juste après les trois accents graves qui ouvrent le bloc, en majuscules ou en minuscules. Sans étiquette, ou avec une étiquette inconnue, le bloc reste d'une seule couleur : Carnet ne devine pas le langage.
 
 ````markdown
 ```c
@@ -398,7 +401,7 @@ Les noms des commandes, leurs options, les clés du JSON et les messages d'erreu
 | Cmd+Maj+O | Plan de la note |
 | Cmd+Option+R | Replier ou déplier la section du curseur |
 | Cmd+B / Cmd+I / Cmd+E / Cmd+Maj+X | Gras / italique / code / barré |
-| Cmd+Entrée | Cocher, décocher ou créer une case |
+| Cmd+Entrée | Cocher, décocher ou créer une case ; dans un bloc de code, en sortir |
 | Ctrl+Tab / Ctrl+Maj+Tab | Onglet suivant / précédent |
 | Cmd+1 à Cmd+9 | Aller à un onglet (Cmd+9 : le dernier) |
 | Cmd+Option+S | Afficher ou masquer la barre latérale |

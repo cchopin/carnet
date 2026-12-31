@@ -2,7 +2,7 @@ import { highlightTree, tagHighlighter, tags as t } from "@lezer/highlight";
 import { describe, expect, it } from "vitest";
 import guideEn from "../../../docs/guide.en.md?raw";
 import guideFr from "../../../docs/guide.md?raw";
-import { langageDuBloc } from "./langages";
+import { langageDuBloc, langagesProposes, propositionPour } from "./langages";
 
 const genres = tagHighlighter([
   { tag: [t.keyword, t.operatorKeyword, t.modifier, t.controlKeyword], class: "motcle" },
@@ -54,6 +54,14 @@ describe("coloration des blocs de code", () => {
     ["ini", "; note\na=1", "commentaire:; note"],
     ["vba", "Dim a", "motcle:Dim"],
   ])("colore %s", (nom, code, attendu) => expect(colorer(nom, code)).toContain(attendu));
+
+  it("propose chaque langage une fois, sous un nom que son étiquette retrouve", () => {
+    const proposes = langagesProposes();
+    expect(new Set(proposes.map((p) => p.nom)).size).toBe(proposes.length);
+    for (const p of proposes) expect(propositionPour(p.etiquette)).toEqual(p);
+    expect(propositionPour("H")?.nom).toBe("C");
+    expect(propositionPour("mermaid")).toBeUndefined();
+  });
 
   it("reconnaît toutes les étiquettes citées dans le guide", () => {
     for (const guide of [guideFr, guideEn]) {

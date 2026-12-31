@@ -4,8 +4,9 @@ import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import type { SyntaxNode } from "@lezer/common";
 import { describe, expect, it } from "vitest";
-import { basculerCase, construire, texteDuBloc } from "./apercu";
+import { basculerCase, construire } from "./apercu";
 import { langageDuBloc } from "./langages";
+import { texteDuBloc } from "./outils-code";
 
 const options = {
   urlImage: (_: EditorState, src: string) => (src.startsWith("http") ? null : `asset://${src}`),

@@ -57,6 +57,7 @@ Markdown is rendered in place: headings, bold, italic, strikethrough, inline cod
 - **Front matter**: the YAML header between `---` is recognized and shown in a subdued style.
 - **Formatting**: Format menu, or Cmd+B (bold), Cmd+I (italic), Cmd+E (code), Cmd+Shift+X (strikethrough). The same shortcut removes the formatting. Without a selection, the marks are placed around the cursor.
 - **Checkbox from the keyboard**: Cmd+Enter checks or unchecks the box of the line, or creates one if the line has none.
+- **Code block**: type three backticks, then Enter: the block closes by itself and the cursor waits inside. Cmd+Enter leaves it, wherever you are in the block; so does Enter on two empty lines at the end of the block. Tab indents the code. See [the highlighted languages](#languages-of-code-blocks).
 - **Find in the note**: Cmd+F opens the search at the top of the note, with replace, match case, whole word and regular expression. Cmd+G goes to the next match.
 - **Note outline**: Cmd+Shift+O lists the headings of the note in order; Enter goes there.
 - **Folding a section**: a chevron appears in front of a heading on hover; a click hides what follows, up to the next heading of the same or a higher level, and leaves "..." in its place. A click on the chevron or on "..." shows it again. Cmd+Option+R does the same for the section under the cursor; the View menu folds or unfolds all sections. Nothing is written in the note: the folding applies to the open tab and is forgotten when it is closed. A section unfolds by itself when you reach it through a search, a link or the outline.
@@ -67,7 +68,9 @@ Markdown is rendered in place: headings, bold, italic, strikethrough, inline cod
 
 ### Languages of code blocks
 
-The label goes right after the three backticks that open the block, in upper or lower case. Without a label, or with an unknown one, the block stays in a single color: Carnet does not guess the language.
+At the top right of a code block, a menu shows its language and lets you choose another one. On a block that has none, it reads "Language". Your choice writes a label in the note, which GitHub and other editors understand too; "None" removes it.
+
+You can also write the label by hand, right after the three backticks that open the block, in upper or lower case. Without a label, or with an unknown one, the block stays in a single color: Carnet does not guess the language.
 
 ````markdown
 ```c
@@ -400,7 +403,7 @@ The names of the commands, their options, the JSON keys and the error messages a
 | Cmd+Shift+O | Note outline |
 | Cmd+Option+R | Fold or unfold the section under the cursor |
 | Cmd+B / Cmd+I / Cmd+E / Cmd+Shift+X | Bold / italic / code / strikethrough |
-| Cmd+Enter | Check, uncheck or create a box |
+| Cmd+Enter | Check, uncheck or create a box; in a code block, leave it |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous tab |
 | Cmd+1 to Cmd+9 | Go to a tab (Cmd+9: the last one) |
 | Cmd+Option+S | Show or hide the sidebar |

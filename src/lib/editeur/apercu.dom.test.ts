@@ -65,7 +65,7 @@ describe("live preview dans le DOM", () => {
     expect(v.dom.querySelector(".cm-puce")).not.toBeNull();
     expect(v.dom.querySelector(".cm-lien")!.textContent).toBe("lien");
     expect(v.dom.querySelectorAll(".cm-bloc-code")).toHaveLength(3);
-    expect(v.dom.querySelector(".cm-code-langue")!.textContent).toBe("sql");
+    expect(v.dom.querySelector(".cm-code-langue")!.textContent).toBe("SQL");
     expect(v.dom.querySelector<HTMLImageElement>(".cm-image img")!.src).toBe("asset://localhost/assets/a.png");
   });
 
@@ -94,7 +94,7 @@ describe("live preview dans le DOM", () => {
     const bouton = v.dom.querySelector<HTMLButtonElement>(".cm-code-outils button")!;
     bouton.click();
     expect(ecrire).toHaveBeenCalledWith("SELECT name FROM sys.databases;");
-    expect(bouton.textContent).toBe("Copié");
+    expect(bouton.title).toBe("Copié");
   });
 
   it("ouvre un lien rendu au clic", () => {

@@ -9,6 +9,7 @@ import type { SyntaxNode, SyntaxNodeRef, Tree } from "@lezer/common";
 import { analyser } from "../tableaux/modele";
 import { liensDeLigne, tagsDeLigne } from "./liens-internes";
 import { DiagrammeWidget, type Exporter, stylesMermaid } from "./mermaid";
+import { OutilsCode, stylesOutilsCode, texteDuBloc } from "./outils-code";
 import { type OuvrirMenu, stylesTableau, TableauWidget, type LargeursTableau } from "./tableau";
 import { tr } from "../langue";
 
@@ -91,62 +92,6 @@ class Case extends WidgetType {
       vue.dispatch({ changes: { from, to: from + 3, insert: basculerCase(trouve[0]) } });
     });
     return case_;
-  }
-}
-
-async function copier(texte: string) {
-  try {
-    await navigator.clipboard.writeText(texte);
-  } catch {
-    const zone = document.createElement("textarea");
-    zone.value = texte;
-    zone.style.position = "fixed";
-    zone.style.opacity = "0";
-    document.body.append(zone);
-    zone.select();
-    document.execCommand("copy");
-    zone.remove();
-  }
-}
-
-/** Contenu d'un bloc de code, sans ses clôtures. */
-export function texteDuBloc(etat: EditorState, bloc: SyntaxNode): string {
-  const morceaux = bloc.getChildren("CodeText");
-  if (morceaux.length === 0) return "";
-  return etat.sliceDoc(morceaux[0].from, morceaux[morceaux.length - 1].to);
-}
-
-class OutilsCode extends WidgetType {
-  constructor(readonly langue: string) {
-    super();
-  }
-  override eq(autre: OutilsCode) {
-    return autre.langue === this.langue;
-  }
-  toDOM(vue: EditorView) {
-    const outils = document.createElement("span");
-    outils.className = "cm-code-outils";
-    if (this.langue) {
-      const langue = document.createElement("span");
-      langue.className = "cm-code-langue";
-      langue.textContent = this.langue;
-      outils.append(langue);
-    }
-    const bouton = document.createElement("button");
-    bouton.type = "button";
-    bouton.textContent = tr("Copier");
-    bouton.title = tr("Copier le bloc de code");
-    bouton.addEventListener("mousedown", (e) => e.preventDefault());
-    bouton.addEventListener("click", () => {
-      let noeud: SyntaxNode | null = syntaxTree(vue.state).resolveInner(vue.posAtDOM(outils), -1);
-      while (noeud && noeud.name !== "FencedCode") noeud = noeud.parent;
-      if (!noeud) return;
-      void copier(texteDuBloc(vue.state, noeud));
-      bouton.textContent = tr("Copié");
-      setTimeout(() => (bouton.textContent = tr("Copier")), 1500);
-    });
-    outils.append(bouton);
-    return outils;
   }
 }
 
@@ -498,28 +443,7 @@ const styles = EditorView.baseTheme({
   },
   ".cm-bloc-code-debut": { borderTopLeftRadius: "6px", borderTopRightRadius: "6px" },
   ".cm-bloc-code-fin": { borderBottomLeftRadius: "6px", borderBottomRightRadius: "6px" },
-  ".cm-code-outils": {
-    position: "absolute",
-    top: "2px",
-    right: "6px",
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-    fontFamily: "-apple-system, BlinkMacSystemFont, sans-serif",
-    fontSize: "11px",
-    color: "var(--texte-discret)",
-    userSelect: "none",
-    "-webkit-user-select": "none",
-  },
-  ".cm-code-langue": { textTransform: "uppercase", letterSpacing: "0.05em", fontSize: "10px" },
-  ".cm-code-outils button": {
-    padding: "1px 8px",
-    fontSize: "11px",
-    cursor: "pointer",
-    opacity: "0",
-    transition: "opacity 0.1s",
-  },
-  ".cm-bloc-code-debut:hover .cm-code-outils button, .cm-code-outils button:focus-visible": { opacity: "1" },
+  ...stylesOutilsCode,
   ".cm-citation": {
     borderLeft: "3px solid var(--accent)",
     paddingLeft: "14px",

@@ -2,6 +2,12 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
+## À venir
+
+- Blocs de code : un menu en haut à droite du bloc permet de choisir son langage, sans avoir à écrire l'étiquette à la main.
+- Blocs de code : trois accents graves puis Entrée ouvrent un bloc déjà refermé. Cmd+Entrée (Ctrl+Entrée sous Windows et Linux) en sort, comme Entrée sur deux lignes vides à la fin du bloc.
+- Blocs de code : le bouton pour copier est une icône toujours visible, y compris sur un téléphone.
+
 ## 0.9.1 - 2026-12-31
 
 - Thèmes personnels : dans le fichier d'un thème, les couleurs du code portent le nom de leur rôle (`keyword`, `string`, `number`...) au lieu d'un nom de couleur (`purple`, `green`, `orange`...). Les fichiers écrits pour la 0.9.0 s'importent toujours. Voir [Créer son thème](docs/themes.md).
