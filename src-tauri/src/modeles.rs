@@ -97,20 +97,22 @@ tags: [incident]
 ";
 
 /// Modèles fournis d'office. Un fichier du même nom dans l'espace les remplace.
-pub fn fournis() -> [(&'static str, &'static str); 11] {
+pub fn fournis() -> [(&'static str, &'static str); 13] {
     fournis_en(crate::langue::actuelle())
 }
 
 /// Modèles fournis dans une langue donnée.
-pub fn fournis_en(langue: crate::langue::Langue) -> [(&'static str, &'static str); 11] {
+pub fn fournis_en(langue: crate::langue::Langue) -> [(&'static str, &'static str); 13] {
     if langue == crate::langue::Langue::En {
         return [
             ("simple note", NOTE_SIMPLE),
             ("meeting", crate::reunions::MODELE_EN),
             ("incident", INCIDENT_EN),
             ("journal", crate::journal::MODELE),
+            ("timeline", include_str!("../modeles/en/timeline.md")),
             ("decision", include_str!("../modeles/en/decision.md")),
             ("release", include_str!("../modeles/en/release.md")),
+            ("pentest", include_str!("../modeles/en/pentest.md")),
             ("one-on-one", include_str!("../modeles/en/one-on-one.md")),
             ("post-mortem", include_str!("../modeles/en/post-mortem.md")),
             ("procedure", include_str!("../modeles/en/procedure.md")),
@@ -123,8 +125,10 @@ pub fn fournis_en(langue: crate::langue::Langue) -> [(&'static str, &'static str
         ("réunion", crate::reunions::MODELE),
         ("incident", INCIDENT),
         ("journal", crate::journal::MODELE),
+        ("chronogramme", include_str!("../modeles/chronogramme.md")),
         ("décision", include_str!("../modeles/décision.md")),
         ("mise en production", include_str!("../modeles/mise en production.md")),
+        ("pentest", include_str!("../modeles/pentest.md")),
         ("point individuel", include_str!("../modeles/point individuel.md")),
         ("post-mortem", include_str!("../modeles/post-mortem.md")),
         ("procédure", include_str!("../modeles/procédure.md")),
@@ -411,7 +415,7 @@ mod tests {
     #[test]
     fn propose_les_modeles_fournis_puis_ceux_de_l_espace() {
         let d = tempfile::tempdir().unwrap();
-        assert_eq!(lister(d.path()).iter().map(|m| m.nom.as_str()).collect::<Vec<_>>(), ["note simple", "réunion", "incident", "journal", "décision", "mise en production", "point individuel", "post-mortem", "procédure", "projet", "revue hebdomadaire"]);
+        assert_eq!(lister(d.path()).iter().map(|m| m.nom.as_str()).collect::<Vec<_>>(), ["note simple", "réunion", "incident", "journal", "chronogramme", "décision", "mise en production", "pentest", "point individuel", "post-mortem", "procédure", "projet", "revue hebdomadaire"]);
         fs::create_dir_all(d.path().join(DOSSIER)).unwrap();
         fs::write(d.path().join(DOSSIER).join("reunion.md"), "à moi").unwrap();
         fs::write(d.path().join(DOSSIER).join("Audit.md"), "# Audit {{titre}}").unwrap();
@@ -423,8 +427,10 @@ mod tests {
                 ("réunion".into(), true, true),
                 ("incident".into(), true, false),
                 ("journal".into(), true, false),
+                ("chronogramme".into(), true, false),
                 ("décision".into(), true, false),
                 ("mise en production".into(), true, false),
+                ("pentest".into(), true, false),
                 ("point individuel".into(), true, false),
                 ("post-mortem".into(), true, false),
                 ("procédure".into(), true, false),
@@ -442,23 +448,23 @@ mod tests {
     #[test]
     fn un_modele_d_un_espace_sert_dans_les_autres() {
         let (a, b, c) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
-        for (d, nom, texte) in [(&a, "audit", "audit de a"), (&b, "Audit", "audit de b"), (&b, "pentest", "pentest de b"), (&b, "réunion", "réunion de b")] {
+        for (d, nom, texte) in [(&a, "audit", "audit de a"), (&b, "Audit", "audit de b"), (&b, "astreinte", "astreinte de b"), (&b, "réunion", "réunion de b")] {
             fs::create_dir_all(d.path().join(DOSSIER)).unwrap();
             fs::write(d.path().join(DOSSIER).join(format!("{nom}.md")), texte).unwrap();
         }
         definir_espaces(vec![("a".into(), a.path().into()), ("b".into(), b.path().into()), ("c".into(), c.path().into())]);
         // Depuis a : son audit l'emporte, le reste vient de b.
         assert_eq!(lire(a.path(), "audit").as_deref(), Some("audit de a"));
-        assert_eq!(lire(a.path(), "pentest").as_deref(), Some("pentest de b"));
+        assert_eq!(lire(a.path(), "astreinte").as_deref(), Some("astreinte de b"));
         assert_eq!(lire(a.path(), "réunion").as_deref(), Some("réunion de b"));
         let vus: Vec<(String, Option<String>)> = lister(a.path()).into_iter().filter(|m| m.personnalise).map(|m| (m.nom, m.espace)).collect();
-        assert_eq!(vus, [("réunion".into(), Some("b".into())), ("audit".into(), None), ("pentest".into(), Some("b".into()))]);
+        assert_eq!(vus, [("réunion".into(), Some("b".into())), ("astreinte".into(), Some("b".into())), ("audit".into(), None)]);
         // Depuis c, qui n'en a aucun : le premier espace qui en a un.
         assert_eq!(lire(c.path(), "audit").as_deref(), Some("audit de a"));
-        assert_eq!(preparer(c.path(), "Pentest").unwrap(), Emplacement { espace: Some("b".into()), chemin: format!("{DOSSIER}/pentest.md") });
+        assert_eq!(preparer(c.path(), "Astreinte").unwrap(), Emplacement { espace: Some("b".into()), chemin: format!("{DOSSIER}/astreinte.md") });
         // Un modèle neuf est rangé dans l'espace où l'on se trouve.
         assert_eq!(preparer(c.path(), "veille").unwrap(), Emplacement { espace: None, chemin: format!("{DOSSIER}/veille.md") });
-        assert!(associer(c.path(), "Tests", Some("pentest")).is_ok());
+        assert!(associer(c.path(), "Tests", Some("astreinte")).is_ok());
         definir_espaces(Vec::new());
     }
 

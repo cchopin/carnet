@@ -10,6 +10,7 @@
 - Accueil : une page réunit le journal du jour, les actions pressées, les procédures en cours, les notes récentes et votre année en carrés.
 - Présentation : Cmd+Option+P montre la note en plein écran, une diapositive par titre.
 - Carte des notes : tout l'espace d'un coup d'œil, puis les notes qui citent une note et celles qu'elle cite, les notes isolées et les liens qui ne mènent nulle part. Glisser une note sur une autre les relie.
+- Deux modèles de plus : « chronogramme », un déploiement de serveur minuté dont les heures suivent l'heure de départ, et « pentest », du périmètre autorisé à la restitution. Voir le [guide](docs/guide.md#modèles).
 - Modèle de procédure : il déclare une valeur à remplir et n'a plus de tableau des déroulements, chaque déroulement ayant sa note.
 
 ## 0.10.1 - 2026-12-31

@@ -1,6 +1,6 @@
 # Modèles
 
-Un modèle est une note préremplie. Carnet en fournit plusieurs : note simple, réunion, incident, journal, décision, mise en production, point individuel, post-mortem, procédure, projet, revue hebdomadaire.
+Un modèle est une note préremplie. Carnet en fournit plusieurs : note simple, réunion, incident, journal, chronogramme, décision, mise en production, pentest, point individuel, post-mortem, procédure, projet, revue hebdomadaire.
 
 ## Créer une note depuis un modèle
 

@@ -367,6 +367,8 @@ Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les
 
 **Ce que montre la carte :**
 
+![Une autre carte, celle d'un pentest : les machines, le scan de l'une d'elles, et les constats qui en découlent](captures/carte-pentest.png)
+
 ![La carte autour d'une note : à gauche celle qui la cite, à droite les cinq qu'elle cite](captures/carte.png)
 
 - **Tout l'espace**, à l'ouverture : toutes les notes reliées, d'autant plus grosses qu'elles ont de liens. Au-delà de 800 notes, seules les plus reliées sont affichées. La note ouverte est en gras ; un clic sur une note montre ses voisines.
@@ -384,13 +386,22 @@ La vue « Tags » (barre latérale, ou Cmd+Maj+T) liste les tags de l'espace aff
 
 ### Modèles
 
-Les modèles sont des fichiers Markdown rangés dans `.carnet/modeles/` d'un espace, et ils servent dans tous les espaces. Si deux espaces ont un modèle du même nom, celui de l'espace affiché l'emporte, puis le premier dans l'ordre des espaces. Un modèle créé est rangé dans l'espace affiché ; il se modifie et se supprime depuis n'importe lequel. Onze sont fournis : note simple, réunion, incident, journal, décision, mise en production, point individuel, post-mortem, procédure, projet, revue hebdomadaire.
+Les modèles sont des fichiers Markdown rangés dans `.carnet/modeles/` d'un espace, et ils servent dans tous les espaces. Si deux espaces ont un modèle du même nom, celui de l'espace affiché l'emporte, puis le premier dans l'ordre des espaces. Un modèle créé est rangé dans l'espace affiché ; il se modifie et se supprime depuis n'importe lequel. Treize sont fournis : note simple, réunion, incident, journal, chronogramme, décision, mise en production, pentest, point individuel, post-mortem, procédure, projet, revue hebdomadaire.
 
 - **Section « Modèles »** : en bas de la barre latérale, la liste des modèles, communs à tous les espaces. Un clic sur un modèle l'ouvre dans un onglet pour le lire ou le modifier, sans créer de note. Un modèle fourni n'a pas de fichier tant qu'on ne l'a pas ouvert : au premier clic, il est copié dans `.carnet/modeles/` de l'espace, où il se modifie comme les autres. Au survol d'une ligne : créer une note depuis ce modèle, le renommer (crayon), le mettre à la corbeille. Renommer un modèle le garde comme modèle par défaut des dossiers qui s'en servaient. Le « + » du titre crée un modèle.
 - **Créer depuis un modèle** : la flèche à côté du bouton « Nouvelle note », le clic droit sur un dossier (« Nouvelle note depuis un modèle... »), le menu Fichier ou la palette.
 - **Modèle par défaut d'un dossier** : clic droit sur le dossier, « Modèle par défaut... ». Toute note créée dans ce dossier ou ses sous-dossiers le reçoit (par exemple le modèle d'incident pour `Incidents/`). La palette propose aussi « Modèle par défaut de l'espace... ». Ces choix sont notés dans `.carnet/reglages.json`, donc synchronisés avec l'espace.
 - **Modifier ou créer un modèle** : « Modifier un modèle... » dans la palette. Un modèle fourni est d'abord copié dans l'espace ; taper un nouveau nom crée un modèle.
 - **Variables** : `{{titre}}`, `{{date}}`, `{{heure}}`, et pour les notes de réunion `{{participants}}`, `{{lien_teams}}`, `{{precedente}}`. Une ligne dont le lien Teams ou la réunion précédente est vide disparaît.
+
+Deux modèles méritent un mot :
+
+- **Chronogramme** : un déploiement de serveur minuté, du début de la sauvegarde à la fin de la surveillance. Le [diagramme](#diagrammes-mermaid) donne les heures : changez l'heure de départ sur sa première ligne, toutes les étapes se décalent. Le tableau dit qui fait quoi et à quoi on voit que c'est bon, avec une colonne pour l'heure réelle. Si vous changez une durée, reportez-la dans les deux.
+- **Pentest** : l'autorisation et le périmètre d'abord, puis la reconnaissance, les constats, la remise en état et la restitution. Écrivez l'adresse de la machine dans le champ `cible` : les commandes `nmap` se copient déjà complétées (voir [Valeurs à remplir](#valeurs-à-remplir)). Ne testez que des machines pour lesquelles vous avez une autorisation écrite. Ces notes disent où un système est fragile : gardez-les dans un [espace chiffré](#chiffrement-dun-espace).
+
+![Le modèle de chronogramme : un déploiement de serveur minuté, dont les heures suivent l'heure de départ](captures/chronogramme.png)
+
+![Une note de pentest : la machine cible en haut, la commande nmap remplie et les ports trouvés](captures/pentest-nmap.png)
 
 ### Procédures
 

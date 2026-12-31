@@ -75,6 +75,8 @@ export const TEXTES = {
       ["procedure", "Une procédure en cours : l'étape 3 sur 5, sa commande déjà remplie, et le formulaire des valeurs", "Une procédure, étape par étape"],
       ["carte-espace", "La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite", "La carte des notes d'un espace"],
       ["presentation", "Une note présentée en plein écran, une diapositive par titre", "Une note en plein écran"],
+      ["carte-pentest", "Une autre carte, celle d'un pentest : les machines, le scan de l'une d'elles, et les constats qui en découlent", "La carte d'un pentest : machines, scans et constats"],
+      ["chronogramme", "Le modèle de chronogramme : un déploiement de serveur minuté, dont les heures suivent l'heure de départ", "Un déploiement minuté, dans un modèle fourni"],
     ],
     themesTitre: "Vingt-sept thèmes, en clair et en sombre",
     themes: [
@@ -208,6 +210,8 @@ carnet sync`,
       ["procedure-en", "A procedure in progress: step 3 of 5, its command already filled in, and the form with the values", "A procedure, step by step"],
       ["carte-espace-en", "The map of a whole space: linked notes, one in red with a late action, and isolated notes on the right", "The note map of a space"],
       ["presentation-en", "A note presented full screen, one slide per heading", "A note, full screen"],
+      ["carte-pentest-en", "Another map, the one of a pentest: the machines, the scan of one of them, and the findings that come from it", "The map of a pentest: machines, scans and findings"],
+      ["chronogramme-en", "The timeline template: a server deployment planned to the minute, whose times follow the start time", "A deployment planned to the minute, from a built-in template"],
     ],
     themesTitre: "Twenty-seven themes, light and dark",
     themes: [

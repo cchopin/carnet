@@ -369,6 +369,8 @@ The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the spa
 
 **What the map shows:**
 
+![Another map, the one of a pentest: the machines, the scan of one of them, and the findings that come from it](captures/carte-pentest-en.png)
+
 ![The map around a note: on the left the one that links to it, on the right the five it links to](captures/carte-en.png)
 
 - **Whole space**, on opening: every linked note, larger when it has more links. Beyond 800 notes, only the most linked ones are shown. The open note is in bold; click any note to see its neighbors.
@@ -386,13 +388,22 @@ The "Tags" view (sidebar, or Cmd+Shift+T) lists the tags of the displayed space,
 
 ### Templates
 
-Templates are Markdown files kept in `.carnet/modeles/` of a space, and they can be used in all spaces. If two spaces have a template with the same name, the one of the displayed space wins, then the first in the order of the spaces. A template you create is kept in the displayed space; it can be edited and deleted from any of them. Eleven are built in: simple note, meeting, incident, journal, decision, release, one-on-one, post-mortem, procedure, project, weekly review.
+Templates are Markdown files kept in `.carnet/modeles/` of a space, and they can be used in all spaces. If two spaces have a template with the same name, the one of the displayed space wins, then the first in the order of the spaces. A template you create is kept in the displayed space; it can be edited and deleted from any of them. Thirteen are built in: simple note, meeting, incident, journal, timeline, decision, release, pentest, one-on-one, post-mortem, procedure, project, weekly review.
 
 - **"Templates" section**: at the bottom of the sidebar, the list of templates, shared by all spaces. A click on a template opens it in a tab to read or edit it, without creating a note. A built-in template has no file until it has been opened: at the first click, it is copied into `.carnet/modeles/` of the space, where it is edited like the others. When hovering a row: create a note from this template, rename it (pencil), move it to the trash. Renaming a template keeps it as the default template of the folders that used it. The "+" of the title creates a template.
 - **Creating from a template**: the arrow next to the "New note" button, right-clicking a folder ("New note from a template..."), the File menu or the palette.
 - **Default template of a folder**: right-click the folder, "Default template...". Every note created in this folder or its subfolders gets it (for example the incident template for `Incidents/`). The palette also offers "Default template of the space...". These choices are recorded in `.carnet/reglages.json`, so they are synced with the space.
 - **Editing or creating a template**: "Edit a template..." in the palette. A built-in template is first copied into the space; typing a new name creates a template.
 - **Variables**, in French in both languages: `{{titre}}` (title), `{{date}}`, `{{heure}}` (time), and for meeting notes `{{participants}}`, `{{lien_teams}}` (Teams link), `{{precedente}}` (previous meeting). A line whose Teams link or previous meeting is empty disappears.
+
+Two templates deserve a word:
+
+- **Timeline**: a server deployment planned to the minute, from the start of the backup to the end of the watching period. The [diagram](#mermaid-diagrams) gives the times: change the start time on its first line and every step moves. The table says who does what and how to tell it is done, with a column for the actual time. If you change a duration, change it in both.
+- **Pentest**: the authorization and the scope first, then the reconnaissance, the findings, the cleaning up and the report. Write the address of the machine in the `target` field: the `nmap` commands are copied already completed (see [Values to fill in](#values-to-fill-in)). Only test machines you have a written authorization for. These notes say where a system is weak: keep them in an [encrypted space](#encrypting-a-space).
+
+![The timeline template: a server deployment planned to the minute, whose times follow the start time](captures/chronogramme-en.png)
+
+![A pentest note: the target machine at the top, the nmap command filled in and the ports found](captures/pentest-nmap-en.png)
 
 ### Procedures
 

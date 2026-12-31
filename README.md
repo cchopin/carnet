@@ -52,7 +52,9 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 |---|---|
 | ![La palette de commandes propose des notes, des commandes et la création d'une note](docs/captures/palette.png) | ![Le panneau des rétroliens liste les notes qui citent la note ouverte](docs/captures/retroliens.png) |
 
-![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](docs/captures/carte-espace.png)
+| La carte d'une exploitation : projets, serveurs et bases | La carte d'un pentest : machines, scans et constats |
+|---|---|
+| ![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](docs/captures/carte-espace.png) | ![Une autre carte, celle d'un pentest : les machines, le scan de l'une d'elles, et les constats qui en découlent](docs/captures/carte-pentest.png) |
 
 ### Suivre ce qui est à faire
 
@@ -63,7 +65,7 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 - **Notes de réunion** : un raccourci global, depuis n'importe quelle application, crée la note de la réunion en cours à partir du Calendrier, avec ses participants.
 - **Compte rendu par mail** préparé à partir de la note.
 - **Journal quotidien** (Cmd+J), avec un calendrier pour ouvrir ou créer la note d'une autre date, et **capture rapide** depuis la barre de menus, pour noter une idée sans ouvrir la fenêtre.
-- **Modèles** de notes, par dossier si besoin : onze sont fournis (réunion, incident, décision, projet, procédure...).
+- **Modèles** de notes, par dossier si besoin : treize sont fournis (réunion, incident, projet, procédure, chronogramme de déploiement, pentest...).
 
 | L'accueil : votre journée, et votre année en carrés | Une procédure, déroulée étape par étape |
 |---|---|

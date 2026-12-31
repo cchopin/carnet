@@ -10,6 +10,7 @@
 - Home: one page gathers today's journal, pressing actions, procedures in progress, recent notes and your year in squares.
 - Presentation: Cmd+Option+P shows the note full screen, one slide per heading.
 - Note map: the whole space at a glance, then the notes that link to a note and the ones it links to, isolated notes and links that lead nowhere. Drag a note onto another one to link them.
+- Two more templates: "timeline", a server deployment planned to the minute whose times follow the start time, and "pentest", from the authorized scope to the report. See the [guide](docs/guide.en.md#templates).
 - Procedure template: it declares a value to fill in and no longer has a table of runs, since each run has its own note.
 
 ## 0.10.1 - 2026-12-31

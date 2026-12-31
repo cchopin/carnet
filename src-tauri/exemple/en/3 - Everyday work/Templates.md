@@ -1,6 +1,6 @@
 # Templates
 
-A template is a prefilled note. Carnet comes with several: simple note, meeting, incident, journal, decision, release, one-on-one, post-mortem, procedure, project, weekly review.
+A template is a prefilled note. Carnet comes with several: simple note, meeting, incident, journal, timeline, decision, release, pentest, one-on-one, post-mortem, procedure, project, weekly review.
 
 ## Creating a note from a template
 
