@@ -94,7 +94,9 @@ RESTORE DATABASE [{{base}}] FROM DISK = '\\{{server}}\backups\{{base}}.bak';
 ```
 ````
 
-- The header becomes a form at the top of the note, with one field per value used. "Edit the header" shows it as written.
+- The header becomes a form at the top of the note, with one field per value. A field appears only once its name is used in the text: declaring `server:` without writing `{{server}}` anywhere shows nothing. "Edit the header" shows it as written.
+- The name must be the same on both sides, capitals and accents included. It starts with a letter and has no space: `base_name` or `base-name`, not `base name`.
+- In a procedure, avoid `type`, `start` and `end`: Carnet uses them in the header of the copy.
 - The note shows the values in place of the names. A name still empty stays visible and highlighted.
 - Copying a code block copies the filled command. If a value is missing, Carnet says so.
 - Exports, sharing and the presentation also use the filled values.
@@ -351,10 +353,20 @@ These links remain ordinary text elsewhere: GitHub shows them as they are, betwe
 
 The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the space relate to each other.
 
-- **Around a note**: the open note is in the center, the notes that link to it on the left, the notes it links to on the right. "One step further" adds the neighbors of these neighbors. Click a note to center it; click the centered note to open it.
-- **Whole space**: every linked note, larger when it has more links. The journal is left out unless you tick "With the journal". Beyond 800 notes, only the most linked ones are shown.
-- **On the right**, what deserves a look: late actions, links that lead to no note, and isolated notes. A click opens the note, at the right line. A note in red has a late action.
-- **Link two notes**: drag a note onto another one. Carnet asks for confirmation, then adds the link at the end of the first one, under "See also".
+**What links two notes.** A line means one thing only: one of the notes contains a `[[...]]` link to the other. Two notes that share a tag or a folder are not linked for that reason. A Markdown link (`[text](note.md)`) and a link to another space (`[[home:Shopping]]`) draw no line either.
+
+**To link two notes**, choose one:
+
+- in the note, type `[[`, pick the other note in the list, then press Enter;
+- on the map, drag a note onto another one: Carnet asks for confirmation, then adds the link at the end of the first one, under "See also";
+- in the backlinks, "Link" turns a line that already mentions the title of the note into a link (see [Internal links and backlinks](#internal-links-and-backlinks)).
+
+**What the map shows:**
+
+- **Around a note**: the open note is in the center, the notes that link to it on the left, the notes it links to on the right. In a narrow window or on a phone, they are above and below. "One step further" adds the neighbors of these neighbors. Click a note to center it; click the centered note to open it.
+- **Whole space**: every linked note, larger when it has more links. Beyond 800 notes, only the most linked ones are shown.
+- **The journal** is left out unless you tick "With the journal": a note often mentioned from day to day would be surrounded by dates.
+- **On the right** (at the bottom on a phone), what deserves a look: late actions, links that lead to no note, and isolated notes. A click opens the note, at the right line. A note in red has a late action.
 - The search field highlights the notes whose name, folder or tag (`#sql`) matches.
 - Two fingers or the wheel move the map; a pinch, or Cmd with the wheel, zooms. "Fit" brings it all back on screen.
 
@@ -378,7 +390,51 @@ Templates are Markdown files kept in `.carnet/modeles/` of a space, and they can
 
 A procedure is a note of type `procedure` (`type: procedure` or `tags: [procedure]` in the header), like those of the template provided. The "Run" button above the note lets you follow it step by step. The "Run the procedure" command, in the palette and the File menu, does the same for any note that contains steps.
 
-- **Steps** are numbered lines (`1.`) and checkboxes. Text and code blocks indented under a step belong to it. A "Rollback" section is kept, but its steps are not counted.
+**Write your first procedure**
+
+1. Click the small arrow to the right of "New note", choose "Procedure", then give the note a title.
+2. In the header, between the two `---` lines, write one line per value that changes from one time to the next: `server:`, `service:`. Leave them empty, or give the most common value.
+3. Write the steps as a numbered list. Where the value should appear, write its name between braces: `{{server}}`.
+4. For a code block to belong to a step, indent it by three spaces, under the text of the step.
+
+A complete example, to copy into a note:
+
+````markdown
+---
+tags: [procedure]
+server:
+service: Spooler
+---
+# Restart a service
+
+## Before starting
+
+- [ ] Warn the users of {{server}}
+
+## Steps
+
+1. Restart {{service}}
+
+   ```powershell
+   Get-Service -ComputerName {{server}} -Name {{service}} | Restart-Service
+   ```
+
+2. Read the error log
+
+## Checks
+
+- [ ] The {{service}} service responds
+
+## Rollback
+
+1. Restart the server {{server}}
+````
+
+To follow it, click "Run". Fill in `server` in the form of the copy: the original procedure keeps its empty fields, ready for next time. The panel then offers four steps, those of the rollback being kept apart.
+
+**How it works**
+
+- **Steps** are numbered lines (`1.`) and checkboxes. What follows a step belongs to it, until the next one or the next heading. A "Rollback" section is kept, but its steps are not counted.
 - **A dated copy** is created in the `Runs` folder, next to the procedure. The original is not changed.
 - **The panel** above the copy shows the current step, its code ready to copy, and the progress. "Done" ticks the step and writes the time, "Skip" writes that it was skipped. A remark is written under the step.
 - You can also tick a box directly in the copy: the time is added, and goes away if you untick it.

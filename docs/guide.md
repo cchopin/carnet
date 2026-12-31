@@ -92,7 +92,9 @@ RESTORE DATABASE [{{base}}] FROM DISK = '\\{{serveur}}\sauvegardes\{{base}}.bak'
 ```
 ````
 
-- L'en-tête devient un formulaire en haut de la note, avec un champ par valeur employée. « Modifier l'en-tête » le montre tel qu'il est écrit.
+- L'en-tête devient un formulaire en haut de la note, avec un champ par valeur. Un champ n'apparaît qu'une fois son nom employé dans le texte : déclarer `serveur:` sans écrire `{{serveur}}` nulle part ne montre rien. « Modifier l'en-tête » le montre tel qu'il est écrit.
+- Le nom doit être le même des deux côtés, majuscules et accents compris. Il commence par une lettre et ne contient pas d'espace : `nom_base` ou `nom-base`, pas `nom base`.
+- Dans une procédure, évitez `type`, `début` et `fin` : Carnet s'en sert dans l'en-tête de la copie.
 - La note affiche les valeurs à la place des noms. Un nom encore vide reste visible et surligné.
 - Copier un bloc de code copie la commande remplie. S'il manque une valeur, Carnet le dit.
 - Les exports, le partage et la présentation utilisent aussi les valeurs remplies.
@@ -349,10 +351,20 @@ Ces liens restent du texte ordinaire ailleurs : GitHub les affiche tels quels, e
 
 Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les notes de l'espace se répondent.
 
-- **Autour d'une note** : la note ouverte est au centre, celles qui la citent à gauche, celles qu'elle cite à droite. « Un cran plus loin » ajoute les voisines de ces voisines. Un clic sur une note la met au centre ; un clic sur la note du centre l'ouvre.
-- **Tout l'espace** : toutes les notes reliées, d'autant plus grosses qu'elles ont de liens. Le journal est laissé de côté, sauf si vous cochez « Avec le journal ». Au-delà de 800 notes, seules les plus reliées sont affichées.
-- **À droite**, ce qui mérite un coup d'œil : les actions en retard, les liens qui ne mènent à aucune note, et les notes isolées. Un clic ouvre la note, à la bonne ligne. Une note en rouge a une action en retard.
-- **Relier deux notes** : glissez une note sur une autre. Carnet demande confirmation, puis ajoute le lien à la fin de la première, sous « Voir aussi ».
+**Ce qui relie deux notes.** Un trait veut dire une seule chose : l'une contient un lien `[[...]]` vers l'autre. Deux notes qui partagent un tag ou un dossier ne sont pas reliées pour autant. Un lien Markdown (`[texte](note.md)`) et un lien vers un autre espace (`[[perso:Courses]]`) ne tracent pas de trait non plus.
+
+**Pour relier deux notes**, au choix :
+
+- dans la note, tapez `[[`, choisissez l'autre note dans la liste, puis Entrée ;
+- sur la carte, glissez une note sur une autre : Carnet demande confirmation, puis ajoute le lien à la fin de la première, sous « Voir aussi » ;
+- dans les rétroliens, « Lier » change en lien une ligne qui cite déjà le titre de la note (voir [Liens internes et rétroliens](#liens-internes-et-rétroliens)).
+
+**Ce que montre la carte :**
+
+- **Autour d'une note** : la note ouverte est au centre, celles qui la citent à gauche, celles qu'elle cite à droite. Dans une fenêtre étroite ou sur un téléphone, elles sont au-dessus et en dessous. « Un cran plus loin » ajoute les voisines de ces voisines. Un clic sur une note la met au centre ; un clic sur la note du centre l'ouvre.
+- **Tout l'espace** : toutes les notes reliées, d'autant plus grosses qu'elles ont de liens. Au-delà de 800 notes, seules les plus reliées sont affichées.
+- **Le journal** est laissé de côté, sauf si vous cochez « Avec le journal » : une note souvent citée au fil des jours serait entourée de dates.
+- **À droite** (en bas sur un téléphone), ce qui mérite un coup d'œil : les actions en retard, les liens qui ne mènent à aucune note, et les notes isolées. Un clic ouvre la note, à la bonne ligne. Une note en rouge a une action en retard.
 - Le champ de recherche met en avant les notes dont le nom, le dossier ou un tag (`#sql`) correspond.
 - Deux doigts ou la molette déplacent la carte ; un pincement, ou Cmd avec la molette, l'agrandit. « Cadrer » la remet en entier à l'écran.
 
@@ -376,7 +388,51 @@ Les modèles sont des fichiers Markdown rangés dans `.carnet/modeles/` d'un esp
 
 Une procédure est une note de type `procédure` (`type: procédure` ou `tags: [procedure]` dans l'en-tête), comme celles du modèle fourni. Le bouton « Dérouler », au-dessus de la note, permet de la suivre pas à pas. La commande « Dérouler la procédure » de la palette et du menu Fichier fait de même pour toute note qui contient des étapes.
 
-- **Les étapes** sont les lignes numérotées (`1.`) et les cases à cocher. Le texte et les blocs de code en retrait sous une étape en font partie. Une section « Retour arrière » ou « Annulation » est gardée, mais ses étapes ne sont pas comptées.
+**Écrire sa première procédure**
+
+1. Cliquez sur la petite flèche à droite de « Nouvelle note », choisissez « Procédure », puis donnez un titre à la note.
+2. Dans l'en-tête, entre les deux lignes `---`, écrivez une ligne par valeur qui change d'une fois à l'autre : `serveur:`, `service:`. Laissez-les vides, ou donnez la valeur la plus courante.
+3. Écrivez les étapes en liste numérotée. Là où la valeur doit apparaître, écrivez son nom entre accolades : `{{serveur}}`.
+4. Pour qu'un bloc de code fasse partie d'une étape, décalez-le de trois espaces, sous le texte de l'étape.
+
+Un exemple complet, à copier dans une note :
+
+````markdown
+---
+tags: [procedure]
+serveur:
+service: Spooler
+---
+# Redémarrer un service
+
+## Avant de commencer
+
+- [ ] Prévenir les utilisateurs de {{serveur}}
+
+## Étapes
+
+1. Redémarrer {{service}}
+
+   ```powershell
+   Get-Service -ComputerName {{serveur}} -Name {{service}} | Restart-Service
+   ```
+
+2. Lire le journal des erreurs
+
+## Vérifications
+
+- [ ] Le service {{service}} répond
+
+## Retour arrière
+
+1. Redémarrer le serveur {{serveur}}
+````
+
+Pour la suivre, cliquez sur « Dérouler ». Remplissez `serveur` dans le formulaire de la copie : la procédure d'origine garde ses champs vides, prête pour la fois suivante. Le panneau propose alors quatre étapes, celles du retour arrière restant à part.
+
+**Comment ça marche**
+
+- **Les étapes** sont les lignes numérotées (`1.`) et les cases à cocher. Ce qui suit une étape en fait partie, jusqu'à la suivante ou au prochain titre. Une section « Retour arrière » ou « Annulation » est gardée, mais ses étapes ne sont pas comptées.
 - **Une copie datée** est créée dans le dossier `Déroulements`, à côté de la procédure. L'originale n'est pas modifiée.
 - **Le panneau** au-dessus de la copie montre l'étape en cours, son code prêt à copier et l'avancement. « Fait » coche l'étape et note l'heure, « Passer » note qu'elle a été sautée. Une remarque s'écrit sous l'étape.
 - Vous pouvez aussi cocher une case directement dans la copie : l'heure s'y ajoute, et repart si vous la décochez.

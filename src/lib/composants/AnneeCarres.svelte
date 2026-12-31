@@ -17,6 +17,14 @@
   let vise = $state(aujourdhui);
   let grille: HTMLElement | undefined = $state();
 
+  let zone: HTMLElement | undefined = $state();
+  let largeur = $state(0);
+
+  // Sur un écran étroit, l'année s'ouvre sur aujourd'hui. Sur un téléphone, la page est d'abord montée cachée, sans largeur.
+  $effect(() => {
+    if (zone && largeur > 0) zone.scrollLeft = zone.scrollWidth;
+  });
+
   const parJour = $derived.by(() => {
     void etat.revision;
     return activite === null ? new Map<string, string[]>() : notesParJour(activite, etat.espaceActif ? annuaire(etat.espaceActif).chemins : []);
@@ -64,7 +72,7 @@
 
 <section aria-labelledby="titre-annee">
   <h2 id="titre-annee">{tr("Votre année")}</h2>
-  <div class="defile">
+  <div class="defile" bind:this={zone} bind:clientWidth={largeur}>
     <div class="mois" aria-hidden="true">
       {#each annee.mois as m (m.jour)}<span style:grid-column={m.colonne + 1}>{mois(m.jour)}</span>{/each}
     </div>

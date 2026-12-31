@@ -3,7 +3,7 @@
 
 import { cle } from "./editeur/liens-internes";
 import { langueActuelle } from "./langue";
-import { champsDeclares, finEntete, valeursDe } from "./trous";
+import { champsDeclares, finEntete, remplirTrous, valeursDe } from "./trous";
 
 export type EtatEtape = "afaire" | "faite" | "passee";
 
@@ -148,17 +148,22 @@ export function corpsEtape(texte: string, etape: Etape): string {
   return [etape.texte, ...dedans].join("\n");
 }
 
+/** Champs que Carnet écrit dans l'en-tête d'un déroulement. */
+const RESERVES = /^(type|début|debut|start|fin|end)$/i;
+
 function enteteDeCopie(texte: string, debut: string): string {
   const lignes = texte.slice(0, finEntete(texte)).split("\n").slice(1, -1);
   if (/^(---|\.\.\.)\s*$/.test(lignes.at(-1) ?? "")) lignes.pop();
   const gardees = lignes
-    .filter((ligne) => !/^(type|début|debut|start|fin|end):/i.test(ligne))
+    .filter((ligne) => !RESERVES.test(ligne.split(":", 1)[0]))
     .map((ligne) => (/^(tags?:|\s*-\s)/.test(ligne) ? ligne.replace(/(?<![\p{L}\d_-])proc[eé]dure(?![\p{L}\d_-])/giu, mots().type) : ligne));
   return ["---", `type: ${mots().type}`, `${mots().debut}: ${debut}`, ...gardees, "---", ""].join("\n");
 }
 
 /** Copie datée d'une procédure : cases vidées, étapes numérotées changées en cases, renvoi vers l'originale. */
-export function preparerDeroulement(texte: string, titre: string, lien: string, date: Date): string {
+export function preparerDeroulement(procedure: string, titre: string, lien: string, date: Date): string {
+  // Une note écrite sous Windows a d'autres fins de ligne, que les motifs ne lisent pas.
+  const texte = procedure.replace(/\r\n/g, "\n");
   const debut = instant(date);
   const lignes = horsSections(lire(texte), DEROULEMENTS);
   const secours = new Set(lignes.map((l) => l.numero));
@@ -173,7 +178,10 @@ export function preparerDeroulement(texte: string, titre: string, lien: string, 
   if (rang >= 0) corps.splice(rang, 1);
   while (corps[0]?.trim() === "") corps.shift();
   while (corps.at(-1)?.trim() === "") corps.pop();
-  return `${enteteDeCopie(texte, debut)}# ${nom}, ${lisible(debut)}\n\n${mots().procedure} [[${lien}]]\n\n${corps.join("\n")}\n`;
+  // Une valeur dont Carnet reprend le nom (« fin: 22:00 ») quitte l'en-tête : elle est écrite dans le texte.
+  const reprises = new Map(champsDeclares(texte).flatMap((c) => (RESERVES.test(c.nom) ? [[c.nom, c.valeur]] : [])));
+  const suite = remplirTrous(`# ${nom}, ${lisible(debut)}\n\n${mots().procedure} [[${lien}]]\n\n${corps.join("\n")}\n`, reprises).texte;
+  return enteteDeCopie(texte, debut) + suite;
 }
 
 /** Nom de fichier d'un déroulement : les deux-points y sont interdits. */
@@ -232,7 +240,7 @@ export function terminer(texte: string, date: Date): Changement[] {
   const entete = finEntete(texte);
   const cloture = texte.slice(0, entete).trimEnd().lastIndexOf("\n") + 1;
   // Un « fin: » déjà écrit et vide est rempli, pas doublé.
-  const vide = /^(?:fin|end):[ \t]*\n/m.exec(texte.slice(0, entete));
+  const vide = /^(?:fin|end):[ \t]*\r?\n/m.exec(texte.slice(0, entete));
   const [de, a] = vide ? [vide.index, vide.index + vide[0].length] : [cloture, cloture];
   const renvoi = lignes.findIndex((l) => l.startsWith(MOTS.fr.procedure) || l.startsWith(MOTS.en.procedure));
   const titre = lignes.findIndex((l, i) => places[i] >= entete && /^#\s/.test(l));

@@ -28,6 +28,20 @@ describe("placement", () => {
     expect(placerVoisines(r, "centre", 2).get("loin")!.x).toBeGreaterThan(proches.get("citee")!.x);
   });
 
+  it("continue une longue colonne plus loin, sans superposer deux notes", () => {
+    const r = reseau(note("centre"), ...Array.from({ length: 40 }, (_, i) => note(`n${i}`, "centre")));
+    const places = [...placerVoisines(r, "centre", 1).values()];
+    expect(new Set(places.map((p) => `${p.x} ${p.y}`)).size).toBe(41);
+    expect(Math.max(...places.map((p) => Math.abs(p.y)))).toBeLessThan(300);
+  });
+
+  it("empile les voisines dans une zone étroite", () => {
+    const places = placerVoisines(reseau(note("centre", "citee"), note("citee"), note("citante", "centre")), "centre", 1, true);
+    expect(places.get("citante")!.y).toBeLessThan(0);
+    expect(places.get("citee")!.y).toBeGreaterThan(0);
+    expect([...places.values()].every((p) => p.x === 0)).toBe(true);
+  });
+
   it("place tout l'espace sans superposer, toujours pareil", () => {
     const r = reseau(note("a", "b", "c", "d"), note("b", "c"), note("c"), note("d", "e"), note("e"), note("seule"));
     const places = placerTout(r);
@@ -61,6 +75,8 @@ describe("lien ajouté depuis la carte", () => {
   it("complète la section existante, dans une langue ou l'autre, hors du code", () => {
     expect(ajouterLien("## See also\n\n- [[A]]\n\n## Suite\nx\n", "B", "Voir aussi")).toBe("## See also\n\n- [[A]]\n- [[B]]\n\n## Suite\nx\n");
     expect(ajouterLien("```\n## Voir aussi\n```\n", "B", "Voir aussi")).toContain("```\n\n## Voir aussi\n\n- [[B]]");
+    expect(ajouterLien("## Voir aussi\n\n- [[B]]\n", "B", "Voir aussi")).toBe("## Voir aussi\n\n- [[B]]\n");
+    expect(ajouterLien("## Voir aussi\r\n\r\n- [[A]]\r\n", "B", "Voir aussi")).toBe("## Voir aussi\r\n\r\n- [[A]]\r\n- [[B]]\r\n");
     expect(ajouterLien("## Voir aussi", "B", "Voir aussi")).toBe("## Voir aussi\n\n- [[B]]\n");
   });
 });

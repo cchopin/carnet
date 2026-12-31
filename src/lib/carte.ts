@@ -67,29 +67,46 @@ export function degres(aretes: Arete[]): Map<string, number> {
 
 const LARGEUR_COLONNE = 300;
 const HAUTEUR_LIGNE = 38;
+/** Au-delà, une colonne continue dans une autre, plus loin du centre : la carte reste lisible. */
+const LIGNES_MAX = 14;
 
 /**
  * Voisines d'une note, en colonnes : à gauche celles qui la citent, à droite celles qu'elle cite.
  * Avec une profondeur de 2, les voisines de ces voisines forment une colonne de plus de chaque côté.
+ * Dans une zone étroite, tout s'empile : celles qui la citent au-dessus, celles qu'elle cite en dessous.
  */
-export function placerVoisines(reseau: Reseau, centre: string, profondeur: 1 | 2): Map<string, Place> {
+export function placerVoisines(reseau: Reseau, centre: string, profondeur: 1 | 2, empile = false): Map<string, Place> {
   const places = new Map<string, Place>([[centre, { x: 0, y: 0 }]]);
   const citees = (c: string) => reseau.aretes.filter((a) => a.de === c).map((a) => a.vers);
   const citantes = (c: string) => reseau.aretes.filter((a) => a.vers === c).map((a) => a.de);
+  const ranger = empile ? empiler : enColonnes;
   let gauche = [centre];
   let droite = [centre];
   for (let rang = 1; rang <= profondeur; rang++) {
     // La droite d'abord : une note liée dans les deux sens est rangée avec celles que l'on cite.
-    droite = colonne(places, droite.flatMap(citees), rang * LARGEUR_COLONNE);
-    gauche = colonne(places, gauche.flatMap(citantes), -rang * LARGEUR_COLONNE);
+    droite = ranger(places, droite.flatMap(citees), 1);
+    gauche = ranger(places, gauche.flatMap(citantes), -1);
   }
   return places;
 }
 
-/** Empile les notes pas encore placées dans une colonne centrée, et les renvoie. */
-function colonne(places: Map<string, Place>, candidates: string[], x: number): string[] {
+/** Range les notes pas encore placées en colonnes centrées, au-delà de celles de ce côté, et les renvoie. */
+function enColonnes(places: Map<string, Place>, candidates: string[], cote: 1 | -1): string[] {
   const nouvelles = [...new Set(candidates)].filter((c) => !places.has(c));
-  nouvelles.forEach((c, i) => places.set(c, { x, y: (i - (nouvelles.length - 1) / 2) * HAUTEUR_LIGNE }));
+  const bord = Math.max(...[...places.values()].map((p) => p.x * cote));
+  nouvelles.forEach((c, i) => {
+    const colonne = Math.floor(i / LIGNES_MAX);
+    const hauteur = Math.min(LIGNES_MAX, nouvelles.length - colonne * LIGNES_MAX);
+    places.set(c, { x: cote * (bord + (colonne + 1) * LARGEUR_COLONNE), y: ((i % LIGNES_MAX) - (hauteur - 1) / 2) * HAUTEUR_LIGNE });
+  });
+  return nouvelles;
+}
+
+/** Empile les notes pas encore placées au-dessus ou au-dessous de celles qui le sont, et les renvoie. */
+function empiler(places: Map<string, Place>, candidates: string[], cote: 1 | -1): string[] {
+  const nouvelles = [...new Set(candidates)].filter((c) => !places.has(c));
+  const bord = Math.max(...[...places.values()].map((p) => p.y * cote)) + HAUTEUR_LIGNE / 2;
+  nouvelles.forEach((c, i) => places.set(c, { x: 0, y: cote * (bord + (i + 1) * HAUTEUR_LIGNE) }));
   return nouvelles;
 }
 
@@ -179,6 +196,8 @@ const VOIR_AUSSI = /^#{1,6}\s+(voir aussi|see also)\s*#*\s*$/i;
 /** Ajoute un lien à la section « Voir aussi » d'une note, créée à la fin si elle manque. */
 export function ajouterLien(texte: string, lien: string, titreSection: string): string {
   const entree = `- [[${lien}]]`;
+  // Une note écrite sous Windows garde ses fins de ligne.
+  if (texte.includes("\r\n")) return ajouterLien(texte.replace(/\r\n/g, "\n"), lien, titreSection).replace(/\n/g, "\r\n");
   const lignes = texte.split("\n");
   const debut = texte.slice(0, finEntete(texte)).split("\n").length - 1;
   let code = false;
@@ -197,6 +216,7 @@ export function ajouterLien(texte: string, lien: string, titreSection: string): 
     const corps = texte.trimEnd();
     return `${corps}${corps === "" ? "" : "\n\n"}## ${titreSection}\n\n${entree}\n`;
   }
+  if (lignes.slice(section, fin).some((l) => l.trim() === entree)) return texte;
   let apres = fin;
   while (apres > section + 1 && lignes[apres - 1].trim() === "") apres--;
   const ajout = apres === section + 1 ? ["", entree] : [entree];

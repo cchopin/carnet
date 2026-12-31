@@ -96,6 +96,24 @@ Procédure suivie : [[Bascule]]
     expect(nomDeroulement("Nom", QUAND)).toBe("Nom - 2026-12-31 14h05");
   });
 
+  it("lit une procédure aux fins de ligne Windows", () => {
+    const texte = preparerDeroulement("---\r\nbase: X\r\n---\r\n# P\r\n\r\n1. Arrêter {{base}}\r\n2. Relancer\r\n", "P", "P", QUAND);
+    expect(texte).not.toContain("\r");
+    expect(suivre(texte)!.etapes.map((e) => e.texte)).toEqual(["Arrêter {{base}}", "Relancer"]);
+  });
+
+  it("remplit une ligne de fin vide aux fins de ligne Windows, sans la doubler", () => {
+    const texte = "---\r\ntype: run\r\nfin:\r\n---\r\n- [x] a\r\n";
+    const [entete] = terminer(texte, QUAND);
+    expect(texte.slice(entete.from, entete.to)).toBe("fin:\r\n");
+  });
+
+  it("ne perd pas une valeur qui porte le nom d'un champ de Carnet", () => {
+    const texte = preparerDeroulement("---\nfin: 22:00\nbase: X\n---\n1. Avant {{fin}}, sur {{base}}\n", "P", "P", QUAND);
+    expect(texte).toContain("1. [ ] Avant 22:00, sur {{base}}");
+    expect(suivre(texte)!.fin).toBeNull();
+  });
+
   it("suit les étapes dans l'ordre, sans celles du retour arrière", () => {
     const texte = copie();
     const suivi = suivre(texte)!;

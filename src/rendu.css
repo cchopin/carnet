@@ -34,12 +34,15 @@
 .rendu-note li > :is(ul, ol) {
   margin-bottom: 0;
 }
-.rendu-note li:has(> input[type="checkbox"]) {
+/* Une case tient lieu de puce, à la taille du texte. */
+.rendu-note li:has(> input[type="checkbox"], > p > input[type="checkbox"]) {
   list-style: none;
-  margin-left: -1.3em;
 }
 .rendu-note input[type="checkbox"] {
-  margin: 0 0.4em 0 0;
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.2em 0 -1.3em;
+  vertical-align: -0.05em;
   accent-color: var(--accent);
 }
 .rendu-note :is(a, .lien-interne) {

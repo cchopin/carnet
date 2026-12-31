@@ -805,6 +805,8 @@ export const EN: Record<string, string> = {
   "Notes affichées": "Notes shown",
   "Autour d'une note": "Around a note",
   "Tout l'espace": "Whole space",
+  "« {0} » cite déjà « {1} ».": "“{0}” already links to “{1}”.",
+  "Au-dessus, les notes qui la citent ; en dessous, celles qu'elle cite.": "Above, the notes that link to it; below, the notes it links to.",
   "Avec le journal": "With the journal",
   "Un cran plus loin": "One step further",
   "Mettre en avant": "Highlight",

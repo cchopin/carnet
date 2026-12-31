@@ -6,11 +6,13 @@
   import { nomDeBase, titre } from "../chemins";
   import { cle } from "../editeur/liens-internes";
   import { texteNu } from "../enligne";
-  import { annuaire, etat, lierNotes, ongletActif, ouvrirA, signaler, viser } from "../etat.svelte";
+  import { annuaire, etat, informer, lierNotes, ongletActif, ouvrirA, signaler, viser } from "../etat.svelte";
   import { tr } from "../langue";
 
   const LISTE_MAX = 30;
   const LARGEUR_PASTILLE = 220;
+  /** En dessous, trois colonnes ne tiennent pas : les voisines s'empilent. */
+  const ZONE_ETROITE = 560;
 
   const espace = $derived(etat.espaceActif);
   const ouverte = ongletActif();
@@ -35,10 +37,13 @@
       return vise.espace === id ? annuaire(id).resoudre(vise.cible, vise.depuis) : undefined;
     });
   });
-  /** La carte entière laisse le journal de côté, sauf demande. */
-  const affiche = $derived<Reseau>(avecJournal ? reseau : { ...reseau, aretes: reseau.aretes.filter((a) => !JOURNAL.test(a.de) && !JOURNAL.test(a.vers)) });
-  const places = $derived(mode === "voisines" && centre ? placerVoisines(reseau, centre, profondeur) : placerTout(affiche));
-  const aretes = $derived(reseau.aretes.filter((a) => places.has(a.de) && places.has(a.vers)));
+  let largeur = $state(0);
+  let hauteur = $state(0);
+  const empile = $derived(largeur > 0 && largeur < ZONE_ETROITE);
+  /** Le journal est laissé de côté, sauf demande. Une note du journal mise au centre garde ses liens. */
+  const affiche = $derived<Reseau>(avecJournal ? reseau : { ...reseau, aretes: reseau.aretes.filter((a) => (a.de === centre || !JOURNAL.test(a.de)) && (a.vers === centre || !JOURNAL.test(a.vers))) });
+  const places = $derived(mode === "voisines" && centre ? placerVoisines(affiche, centre, profondeur, empile) : placerTout(affiche));
+  const aretes = $derived(affiche.aretes.filter((a) => places.has(a.de) && places.has(a.vers)));
   const poids = $derived(degres(affiche.aretes));
   const enRetardPar = $derived(new Set(retards.map((a) => a.chemin)));
   const tagsDe = $derived(new Map(notes.map((n) => [n.chemin, n.tags])));
@@ -80,8 +85,6 @@
   // --- Cadrage ---
 
   let zone: HTMLElement;
-  let largeur = $state(0);
-  let hauteur = $state(0);
   let vue = $state({ x: 0, y: 0, echelle: 1 });
 
   const noms = $derived.by(() => {
@@ -94,12 +97,17 @@
 
   function cadrer() {
     if (places.size === 0 || largeur === 0) return;
-    const marge = mode === "voisines" ? LARGEUR_PASTILLE / 2 + 24 : 110;
+    // Marges en pixels d'écran : la place des pastilles, ou celle des noms sous les notes.
+    const [cotes, haut] = mode === "voisines" ? [empile ? 60 : 24, 24] : [100, 34];
+    const demi = mode === "voisines" ? LARGEUR_PASTILLE / 2 : 0;
     const xs = [...places.values()].map((p) => p.x);
     const ys = [...places.values()].map((p) => p.y);
-    const [gauche, droite, haut, bas] = [Math.min(...xs) - marge, Math.max(...xs) + marge, Math.min(...ys) - 40, Math.max(...ys) + 40];
-    const echelle = Math.max(0.15, Math.min(1.15, largeur / (droite - gauche), hauteur / (bas - haut)));
-    vue = { echelle, x: largeur / 2 - ((gauche + droite) / 2) * echelle, y: hauteur / 2 - ((haut + bas) / 2) * echelle };
+    const [x1, x2, y1, y2] = [Math.min(...xs) - demi, Math.max(...xs) + demi, Math.min(...ys) - 16, Math.max(...ys) + 16];
+    const tient = Math.min((largeur - 2 * cotes) / Math.max(x2 - x1, 1), (hauteur - 2 * haut) / Math.max(y2 - y1, 1));
+    // Une pastille illisible ne sert à rien : mieux vaut une carte qui dépasse, centrée sur sa note.
+    const echelle = Math.max(mode === "voisines" ? 0.6 : 0.12, Math.min(1.15, tient));
+    const [cx, cy] = tient < echelle ? [0, 0] : [(x1 + x2) / 2, (y1 + y2) / 2];
+    vue = { echelle, x: largeur / 2 - cx * echelle, y: hauteur / 2 - cy * echelle };
   }
   $effect(() => {
     void places;
@@ -109,7 +117,7 @@
   });
 
   function zoomer(facteur: number, x = largeur / 2, y = hauteur / 2) {
-    const echelle = Math.max(0.15, Math.min(3, vue.echelle * facteur));
+    const echelle = Math.max(0.12, Math.min(3, vue.echelle * facteur));
     const rapport = echelle / vue.echelle;
     vue = { echelle, x: x - (x - vue.x) * rapport, y: y - (y - vue.y) * rapport };
   }
@@ -161,8 +169,13 @@
 
   function lacher() {
     if (prise && !prise.bouge && prise.note) choisir(prise.note);
-    if (trait?.sur) propose = { de: trait.de, vers: trait.sur };
+    if (trait?.sur) proposer(trait.de, trait.sur);
     abandonner();
+  }
+
+  function proposer(de: string, vers: string) {
+    if (reseau.aretes.some((a) => a.de === de && a.vers === vers)) informer(tr("« {0} » cite déjà « {1} ».", nomDe(de), nomDe(vers)));
+    else propose = { de, vers };
   }
 
   function abandonner() {
@@ -196,8 +209,8 @@
     }
     if (a.x === b.x) {
       const bord = a.x + (Math.sign(a.x) || 1) * (LARGEUR_PASTILLE / 2);
-      const creux = bord + (Math.sign(a.x) || 1) * 34;
-      return `M${bord} ${a.y}C${creux} ${a.y} ${creux} ${b.y} ${bord + Math.sign(a.x) * 5} ${b.y}`;
+      const creux = bord + (Math.sign(a.x) || 1) * Math.min(80, 20 + Math.abs(b.y - a.y) * 0.2);
+      return `M${bord} ${a.y}C${creux} ${a.y} ${creux} ${b.y} ${bord + (Math.sign(a.x) || 1) * 5} ${b.y}`;
     }
     const sens = Math.sign(b.x - a.x);
     const [x1, x2] = [a.x + (sens * LARGEUR_PASTILLE) / 2, b.x - sens * (LARGEUR_PASTILLE / 2 + 5)];
@@ -227,11 +240,10 @@
     </div>
     {#if mode === "voisines"}
       <label><input type="checkbox" checked={profondeur === 2} onchange={(e) => (profondeur = e.currentTarget.checked ? 2 : 1)} /> {tr("Un cran plus loin")}</label>
-    {:else}
-      <label><input type="checkbox" bind:checked={avecJournal} /> {tr("Avec le journal")}</label>
     {/if}
+    <label><input type="checkbox" bind:checked={avecJournal} /> {tr("Avec le journal")}</label>
     <span class="pousse"></span>
-    <input type="search" aria-label={tr("Mettre en avant")} placeholder={tr("Nom ou #tag à mettre en avant")} bind:value={recherche} />
+    <input type="text" aria-label={tr("Mettre en avant")} placeholder={tr("Nom ou #tag à mettre en avant")} bind:value={recherche} />
   </header>
 
   <div class="corps">
@@ -309,7 +321,11 @@
       {#if mode === "voisines" && centre}
         <section class="choisie">
           <h2>{nomDe(centre)}</h2>
-          <p>{tr("À gauche, les notes qui la citent ; à droite, celles qu'elle cite.")}</p>
+          <p>
+            {empile
+              ? tr("Au-dessus, les notes qui la citent ; en dessous, celles qu'elle cite.")
+              : tr("À gauche, les notes qui la citent ; à droite, celles qu'elle cite.")}
+          </p>
           <button class="principal" onclick={() => centre && espace && void ouvrirA(espace, centre)}>{tr("Ouvrir la note")}</button>
         </section>
       {:else}
@@ -376,7 +392,7 @@
   .pousse {
     flex: 1;
   }
-  input[type="search"] {
+  input[type="text"] {
     width: 260px;
   }
   .corps {
@@ -458,8 +474,9 @@
   .note.centre text {
     font-weight: 600;
   }
+  /* Un vrai rouge dans les deux apparences : la couleur du texte d'erreur est pâle en sombre. */
   .note.retard circle {
-    fill: var(--erreur-texte);
+    fill: color-mix(in srgb, var(--erreur-texte) 30%, #e5352b);
   }
   .tire .note {
     cursor: crosshair;
