@@ -25,13 +25,13 @@ On a phone, you can import a theme but not save one: prepare the file on a compu
     "text": "#d9e8df",
     "muted": "#8fa89a",
     "accent": "#6fcf97",
-    "red": "#f28b82",
-    "orange": "#f2a65a",
-    "yellow": "#e8d174",
-    "green": "#8fd694",
-    "cyan": "#74d3c9",
-    "blue": "#82b7f0",
-    "purple": "#c3a1f0"
+    "error": "#f28b82",
+    "number": "#f2a65a",
+    "property": "#e8d174",
+    "string": "#8fd694",
+    "type": "#74d3c9",
+    "function": "#82b7f0",
+    "keyword": "#c3a1f0"
   },
   "light": {
     "background": "#f6faf6",
@@ -39,13 +39,13 @@ On a phone, you can import a theme but not save one: prepare the file on a compu
     "text": "#22332a",
     "muted": "#5f7366",
     "accent": "#1f7a4d",
-    "red": "#b3372f",
-    "orange": "#b05a14",
-    "yellow": "#8a6d00",
-    "green": "#2f7d3b",
-    "cyan": "#0f7c78",
-    "blue": "#2a63b5",
-    "purple": "#7b46b8"
+    "error": "#b3372f",
+    "number": "#b05a14",
+    "property": "#8a6d00",
+    "string": "#2f7d3b",
+    "type": "#0f7c78",
+    "function": "#2a63b5",
+    "keyword": "#7b46b8"
   }
 }
 ```
@@ -59,13 +59,15 @@ All twelve colors are required in each mode you include, written as `#rrggbb`.
 | `text` | text |
 | `muted` | secondary text, comments in code |
 | `accent` | links, selection, active buttons |
-| `red` | errors, inline code |
-| `orange` | numbers in code, sync pending |
-| `yellow` | folder icons, properties in code |
-| `green` | strings in code, sync done |
-| `cyan` | types in code |
-| `blue` | functions in code |
-| `purple` | keywords in code |
+| `error` | error messages, inline code |
+| `number` | numbers in code, sync pending |
+| `property` | folder icons, properties in code |
+| `string` | strings in code, sync done |
+| `type` | types in code |
+| `function` | functions in code |
+| `keyword` | keywords in code |
+
+The names used in version 0.9.0 (`red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, in the order of the last seven rows) are still accepted: a theme you already wrote imports unchanged. Conversely, a file that uses the new names requires Carnet 0.9.1 or later.
 
 ## One mode only
 
@@ -87,13 +89,13 @@ Two optional keys:
     "text": "#dfe3f0",
     "muted": "#959cb5",
     "accent": "#8fb4ff",
-    "red": "#ff8a8a",
-    "orange": "#ffb07a",
-    "yellow": "#f0d880",
-    "green": "#9adfa0",
-    "cyan": "#7fdcec",
-    "blue": "#8fb4ff",
-    "purple": "#c9a6ff"
+    "error": "#ff8a8a",
+    "number": "#ffb07a",
+    "property": "#f0d880",
+    "string": "#9adfa0",
+    "type": "#7fdcec",
+    "function": "#8fb4ff",
+    "keyword": "#c9a6ff"
   },
   "clouds": { "dark": ["#2f4a8a", "#5a3a7a"] }
 }
@@ -110,7 +112,7 @@ The message says what to fix, and nothing is changed.
 | Message | What to do |
 |---|---|
 | "This file is not valid JSON" | Often a comma is missing between two lines, or there is one too many after the last. |
-| "dark.red: a color like #1a2b3c is expected" | The color is missing or badly written. `red`, `#f00` and `rgb(...)` are not accepted. |
+| "dark.error: a color like #1a2b3c is expected" | The color is missing or badly written. `red`, `#f00` and `rgb(...)` are not accepted. |
 | "name: a name of 1 to 40 characters is expected" | Give the theme a name, or shorten it. |
 | "no text is readable on both..." | Bring `background` and `sidebar` closer together. |
 

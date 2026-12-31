@@ -2,6 +2,10 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## 0.9.1 - 2026-12-31
+
+- Personal themes: in a theme file, code colors are named after their role (`keyword`, `string`, `number`...) instead of a color (`purple`, `green`, `orange`...). Files written for 0.9.0 still import. See [Making your own theme](docs/themes.en.md).
+
 ## 0.9.0 - 2026-12-31
 
 - Code blocks: about thirty more languages are highlighted, including C and C++, C#, Rust, Go, Java, JavaScript, TypeScript, HTML, CSS, PHP, Ruby and assembly. The list of labels is in the [guide](docs/guide.en.md#languages-of-code-blocks).

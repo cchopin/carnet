@@ -26,6 +26,17 @@ describe("thèmes personnels", () => {
     expect(PALETTES_CARNET).toEqual({ clair: lire(css.slice(0, coupe)), sombre: lire(css.slice(coupe)) });
   });
 
+  it("accepte encore les noms de couleurs de la 0.9.0", async () => {
+    const anciens = { error: "red", number: "orange", property: "yellow", string: "green", type: "cyan", function: "blue", keyword: "purple" };
+    let texte = versFichier(themeDe("moka"));
+    for (const [nom, ancien] of Object.entries(anciens)) texte = texte.replaceAll(`"${nom}":`, `"${ancien}":`);
+    expect(texte).not.toContain('"keyword"');
+    const relu = await importer(texte);
+    for (const sombre of [false, true]) expect(variables(relu, sombre)).toEqual(variables(themeDe("moka"), sombre));
+    expect(localStorage.getItem(CLE_THEMES)).toContain('"keyword"');
+    await expect(importer(texte.replace(/"red": "[^"]*"/, '"red": "x"'))).rejects.toThrow(".red");
+  });
+
   it("remplace le thème du même nom, et le retire", async () => {
     const theme = moka();
     await importer(theme);
@@ -57,9 +68,9 @@ describe("thèmes personnels", () => {
       [avec({ name: "a".repeat(41) }), "name"],
       [{ name: "x" }, "light"],
       [avec({ dark: [] }), "dark"],
-      [avec({ dark: { ...moka().dark, red: "red" } }), "dark.red"],
+      [avec({ dark: { ...moka().dark, error: "red" } }), "dark.error"],
       // Une valeur ne doit rien pouvoir ajouter à la feuille de style ni au dessin du fond.
-      [avec({ dark: { ...moka().dark, red: "#ff0000;background:url(//x)" } }), "dark.red"],
+      [avec({ dark: { ...moka().dark, error: "#ff0000;background:url(//x)" } }), "dark.error"],
       [avec({ clouds: { dark: ["#ff0000"] } }), "clouds.dark"],
       [avec({ clouds: { dark: ["#ff0000", '"/><script>'] } }), "clouds.dark"],
       [avec({ dark: { ...moka().dark, background: "#ffffff", sidebar: "#000000" } }), "sidebar"],

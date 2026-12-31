@@ -8,7 +8,9 @@ import type { Nappes } from "./textures";
 import { CONTRASTE_TEXTE, themeDe, variables, type Theme } from "./themes";
 
 /** Dans l'ordre des palettes de `themes.ts`. */
-const COULEURS = ["background", "sidebar", "text", "muted", "accent", "red", "orange", "yellow", "green", "cyan", "blue", "purple"];
+const COULEURS = ["background", "sidebar", "text", "muted", "accent", "error", "number", "property", "string", "type", "function", "keyword"];
+/** Noms de la 0.9.0, encore acceptés : des thèmes ont pu être écrits et gardés avec eux. */
+const ANCIENS_NOMS: Record<string, string> = { error: "red", number: "orange", property: "yellow", string: "green", type: "cyan", function: "blue", keyword: "purple" };
 const MODES = [["clair", "light"], ["sombre", "dark"]] as const;
 
 /** Clé du stockage local, suivie par toutes les fenêtres. */
@@ -34,7 +36,11 @@ function couleur(valeur: unknown, endroit: string): string {
 function lirePalette(valeur: unknown, mode: string): string | undefined {
   if (valeur === undefined) return undefined;
   if (!estObjet(valeur)) throw new Error(tr("{0} : une liste de couleurs est attendue", mode));
-  return COULEURS.map((nom) => couleur(valeur[nom], `${mode}.${nom}`).slice(1)).join(" ");
+  return COULEURS.map((nom) => {
+    const ancien = ANCIENS_NOMS[nom];
+    const cle = ancien && !(nom in valeur) && ancien in valeur ? ancien : nom;
+    return couleur(valeur[cle], `${mode}.${cle}`).slice(1);
+  }).join(" ");
 }
 
 function lireNappes(valeur: unknown, mode: string): Nappes | undefined {

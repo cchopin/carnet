@@ -2,6 +2,10 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
+## 0.9.1 - 2026-12-31
+
+- Thèmes personnels : dans le fichier d'un thème, les couleurs du code portent le nom de leur rôle (`keyword`, `string`, `number`...) au lieu d'un nom de couleur (`purple`, `green`, `orange`...). Les fichiers écrits pour la 0.9.0 s'importent toujours. Voir [Créer son thème](docs/themes.md).
+
 ## 0.9.0 - 2026-12-31
 
 - Blocs de code : une trentaine de langages de plus sont colorés, dont C et C++, C#, Rust, Go, Java, JavaScript, TypeScript, HTML, CSS, PHP, Ruby et l'assembleur. La liste des étiquettes est dans le [guide](docs/guide.md#langages-des-blocs-de-code).

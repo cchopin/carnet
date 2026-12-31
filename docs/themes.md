@@ -25,13 +25,13 @@ Sur un téléphone, on peut importer un thème, pas en enregistrer un : prépare
     "text": "#d9e8df",
     "muted": "#8fa89a",
     "accent": "#6fcf97",
-    "red": "#f28b82",
-    "orange": "#f2a65a",
-    "yellow": "#e8d174",
-    "green": "#8fd694",
-    "cyan": "#74d3c9",
-    "blue": "#82b7f0",
-    "purple": "#c3a1f0"
+    "error": "#f28b82",
+    "number": "#f2a65a",
+    "property": "#e8d174",
+    "string": "#8fd694",
+    "type": "#74d3c9",
+    "function": "#82b7f0",
+    "keyword": "#c3a1f0"
   },
   "light": {
     "background": "#f6faf6",
@@ -39,13 +39,13 @@ Sur un téléphone, on peut importer un thème, pas en enregistrer un : prépare
     "text": "#22332a",
     "muted": "#5f7366",
     "accent": "#1f7a4d",
-    "red": "#b3372f",
-    "orange": "#b05a14",
-    "yellow": "#8a6d00",
-    "green": "#2f7d3b",
-    "cyan": "#0f7c78",
-    "blue": "#2a63b5",
-    "purple": "#7b46b8"
+    "error": "#b3372f",
+    "number": "#b05a14",
+    "property": "#8a6d00",
+    "string": "#2f7d3b",
+    "type": "#0f7c78",
+    "function": "#2a63b5",
+    "keyword": "#7b46b8"
   }
 }
 ```
@@ -59,13 +59,15 @@ Les douze couleurs sont obligatoires dans chaque mode présent, au format `#rrgg
 | `text` | texte |
 | `muted` | texte discret, commentaires dans le code |
 | `accent` | liens, sélection, boutons actifs |
-| `red` | erreurs, code en ligne |
-| `orange` | nombres dans le code, synchronisation en attente |
-| `yellow` | icônes de dossier, propriétés dans le code |
-| `green` | chaînes de caractères dans le code, synchronisation réussie |
-| `cyan` | types dans le code |
-| `blue` | fonctions dans le code |
-| `purple` | mots-clés dans le code |
+| `error` | messages d'erreur, code en ligne |
+| `number` | nombres dans le code, synchronisation en attente |
+| `property` | icônes de dossier, propriétés dans le code |
+| `string` | chaînes de caractères dans le code, synchronisation réussie |
+| `type` | types dans le code |
+| `function` | fonctions dans le code |
+| `keyword` | mots-clés dans le code |
+
+Les noms de la version 0.9.0 (`red`, `orange`, `yellow`, `green`, `cyan`, `blue`, `purple`, dans l'ordre des sept dernières lignes) sont encore acceptés : un thème déjà écrit s'importe sans changement. À l'inverse, un fichier qui emploie les nouveaux noms demande Carnet 0.9.1 ou plus récent.
 
 ## Un seul mode
 
@@ -87,13 +89,13 @@ Deux clés facultatives :
     "text": "#dfe3f0",
     "muted": "#959cb5",
     "accent": "#8fb4ff",
-    "red": "#ff8a8a",
-    "orange": "#ffb07a",
-    "yellow": "#f0d880",
-    "green": "#9adfa0",
-    "cyan": "#7fdcec",
-    "blue": "#8fb4ff",
-    "purple": "#c9a6ff"
+    "error": "#ff8a8a",
+    "number": "#ffb07a",
+    "property": "#f0d880",
+    "string": "#9adfa0",
+    "type": "#7fdcec",
+    "function": "#8fb4ff",
+    "keyword": "#c9a6ff"
   },
   "clouds": { "dark": ["#2f4a8a", "#5a3a7a"] }
 }
@@ -110,7 +112,7 @@ Le message dit quoi corriger, et rien n'est changé.
 | Message | Que faire |
 |---|---|
 | « Ce fichier n'est pas du JSON valide » | Il manque souvent une virgule entre deux lignes, ou il y en a une de trop après la dernière. |
-| « dark.red : une couleur comme #1a2b3c est attendue » | La couleur est absente ou mal écrite. `red`, `#f00` et `rgb(...)` ne sont pas acceptés. |
+| « dark.error : une couleur comme #1a2b3c est attendue » | La couleur est absente ou mal écrite. `red`, `#f00` et `rgb(...)` ne sont pas acceptés. |
 | « name : un nom de 1 à 40 caractères est attendu » | Donnez un nom au thème, ou raccourcissez-le. |
 | « aucun texte ne se lit à la fois sur... » | Rapprochez `background` et `sidebar`. |
 
