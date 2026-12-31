@@ -2,7 +2,7 @@
 
 [Français](CHANGELOG.md) | **English**
 
-## Upcoming
+## 0.10.1 - 2026-12-31
 
 - Selection: it also shows inside a code block, and no longer spills into the margins of the note.
 

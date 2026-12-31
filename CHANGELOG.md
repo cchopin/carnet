@@ -2,7 +2,7 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
-## À venir
+## 0.10.1 - 2026-12-31
 
 - Sélection : elle se voit aussi dans un bloc de code, et ne déborde plus dans les marges de la note.
 

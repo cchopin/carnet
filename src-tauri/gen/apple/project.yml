@@ -61,8 +61,8 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleShortVersionString: 0.10.0
-        CFBundleVersion: "0.10.0"
+        CFBundleShortVersionString: 0.10.1
+        CFBundleVersion: "0.10.1"
     entitlements:
       path: carnet_iOS/carnet_iOS.entitlements
     scheme:
