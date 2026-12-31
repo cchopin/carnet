@@ -2,10 +2,11 @@
 
 [Français](CHANGELOG.md) | **English**
 
-## Upcoming
+## 0.9.0 - 2026-12-31
 
 - Code blocks: about thirty more languages are highlighted, including C and C++, C#, Rust, Go, Java, JavaScript, TypeScript, HTML, CSS, PHP, Ruby and assembly. The list of labels is in the [guide](docs/guide.en.md#languages-of-code-blocks).
 - Appearance: you can import your own themes. Save a theme to a file, change its colors and import it. Everything is explained in [Making your own theme](docs/themes.en.md).
+- Android: the trial version stays at 0.8.0-beta.2, without these changes for now.
 
 ## 0.8.0 - 2026-12-30
 

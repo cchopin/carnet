@@ -2,10 +2,11 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
-## À venir
+## 0.9.0 - 2026-12-31
 
 - Blocs de code : une trentaine de langages de plus sont colorés, dont C et C++, C#, Rust, Go, Java, JavaScript, TypeScript, HTML, CSS, PHP, Ruby et l'assembleur. La liste des étiquettes est dans le [guide](docs/guide.md#langages-des-blocs-de-code).
 - Apparence : vous pouvez importer vos propres thèmes. Enregistrez un thème dans un fichier, changez ses couleurs et importez-le. Tout est expliqué dans [Créer son thème](docs/themes.md).
+- Android : la version d'essai reste la 0.8.0-beta.2, sans ces nouveautés pour l'instant.
 
 ## 0.8.0 - 2026-12-30
 
