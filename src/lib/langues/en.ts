@@ -748,4 +748,9 @@ export const EN: Record<string, string> = {
   "Le thème doit contenir « light », « dark » ou les deux": "The theme must contain “light”, “dark” or both",
   "{0} : aucun texte ne se lit à la fois sur « background » et « sidebar ». Prenez deux fonds clairs, ou deux fonds sombres.": "{0}: no text is readable on both “background” and “sidebar”. Choose two light backgrounds, or two dark ones.",
   "Carnet garde {0} thèmes personnels au plus : retirez-en un": "Carnet keeps at most {0} personal themes: remove one",
+  "Copié, mais il reste à remplir : {0}": "Copied, but still to fill in: {0}",
+  "à remplir": "to fill in",
+  "Modifier l'en-tête": "Edit the header",
+  "Cette note est vide.": "This note is empty.",
+  "« {0} » n'existe pas encore : ouvrir le lien la crée.": "“{0}” does not exist yet: opening the link creates it.",
 };

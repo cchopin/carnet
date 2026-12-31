@@ -27,7 +27,7 @@ pour l'exécuter, le flux « Relance » (`.github/workflows/relance.yml`) le rel
 | Règle | Pourquoi | Vérification |
 |---|---|---|
 | L'interface n'interprète jamais de texte comme du code : pas de `{@html}`, `eval`, `new Function`. | Une note peut contenir n'importe quoi, y compris du texte collé ou reçu d'un dépôt partagé. | `regles.test.ts` |
-| `innerHTML` ne sert qu'à deux endroits : l'export (HTML produit par `corpsHtml`, qui échappe le HTML des notes et ne garde que les balises des blocs repliables, réécrites sans attribut) et les diagrammes (SVG de Mermaid en mode « strict », sans libellés HTML). | Tout autre usage ouvrirait une injection. | `regles.test.ts` |
+| `innerHTML` ne sert qu'à deux endroits : le rendu d'une note hors de l'éditeur, pour l'export, l'aperçu d'un lien et la présentation (`rendu.ts`, HTML produit par `corpsHtml`, qui échappe le HTML des notes et ne garde que les balises des blocs repliables, réécrites sans attribut) et les diagrammes (SVG de Mermaid en mode « strict », sans libellés HTML). | Tout autre usage ouvrirait une injection. | `regles.test.ts` |
 | Un thème importé ne donne à l'interface que des couleurs `#rrggbb` et un nom court ; tout le reste du fichier est ignoré ou refusé. | Un thème reçu d'un inconnu ne doit pas pouvoir ajouter de styles ni charger une adresse. | `themes-perso.dom.test.ts` |
 | Un document exporté ne garde que les liens vers le web, le mail ou une adresse relative. | Un lien `javascript:` écrit dans une note s'exécuterait chez la personne qui ouvre le fichier. | `export.test.ts` |
 | Un lien de note ne s'ouvre que s'il commence par `http`, `https` ou `mailto`. | Les autres schémas lancent des applications du système. | `liens.test.ts`, `regles.test.ts` |

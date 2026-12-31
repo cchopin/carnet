@@ -6,8 +6,9 @@ import { type EditorView, WidgetType } from "@codemirror/view";
 import type { SyntaxNode } from "@lezer/common";
 import { tr } from "../langue";
 import { langagesProposes, motEtiquette, propositionPour } from "./langages";
+import { annoncer, remplirDepuis } from "./trous";
 
-async function copier(texte: string) {
+export async function copier(texte: string) {
   try {
     await navigator.clipboard.writeText(texte);
   } catch {
@@ -86,7 +87,9 @@ function boutonCopier(vue: EditorView, outils: HTMLElement): HTMLElement {
   bouton.addEventListener("click", () => {
     const bloc = blocDe(vue, outils);
     if (!bloc) return;
-    void copier(texteDuBloc(vue.state, bloc));
+    const { texte, manquants } = remplirDepuis(vue.state, texteDuBloc(vue.state, bloc));
+    void copier(texte);
+    if (manquants.length > 0) vue.state.facet(annoncer)(tr("Copié, mais il reste à remplir : {0}", manquants.join(", ")));
     montrer(FAIT, tr("Copié"));
     setTimeout(() => montrer(COPIER, tr("Copier le bloc de code")), 1500);
   });

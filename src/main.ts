@@ -2,6 +2,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { invoke } from "@tauri-apps/api/core";
 import { mount } from "svelte";
 import "./app.css";
+import "./rendu.css";
 import { suivreApparence } from "./lib/apparence";
 import { definirLangue } from "./lib/langue";
 import { horsMac } from "./lib/plateforme";

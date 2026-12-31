@@ -35,9 +35,9 @@ describe("sécurité de l'interface", () => {
   });
 
   it("n'écrit du HTML que là où il vient d'un rendu maîtrisé", () => {
-    // exports.ts : corps produit par `corpsHtml`, qui échappe le HTML des notes.
+    // rendu.ts : corps produit par `corpsHtml`, qui échappe le HTML des notes.
     // mermaid.ts : SVG rendu par Mermaid en mode « strict ».
-    expect(fautifs(INTERFACE, /\.innerHTML\b/, ["/exports.ts", "/editeur/mermaid.ts"])).toEqual([]);
+    expect(fautifs(INTERFACE, /\.innerHTML\b/, ["/rendu.ts", "/editeur/mermaid.ts"])).toEqual([]);
     const mermaid = INTERFACE.find(([chemin]) => chemin.endsWith("editeur/mermaid.ts"))![1];
     expect(mermaid).toContain('securityLevel: "strict"');
     expect(mermaid).toContain("htmlLabels: false");

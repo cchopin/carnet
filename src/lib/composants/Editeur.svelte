@@ -29,10 +29,12 @@
   import { cheminImage, classerLien, encoderCible, lienColle } from "../editeur/liens";
   import { insertionBloc, reformaterTableaux } from "../editeur/tableau";
   import { theme } from "../editeur/theme";
+  import { annoncer, debutDeSaisie, trous } from "../editeur/trous";
   import { statistiques } from "../espaces";
   import {
     annuaire,
     etat,
+    informer,
     marquerModifie,
     nouvelleNote,
     ouvrirLienInterne,
@@ -213,6 +215,8 @@
       },
       tags: () => etat.tags,
     }),
+    trous,
+    annoncer.of(informer),
     // Après les suggestions : Entrée valide d'abord celle qui est affichée.
     clavierCode,
     secrets(async (etatEditeur, texte) => {
@@ -319,7 +323,7 @@
   const MARQUES: Record<string, Marque> = { gras: "**", italique: "*", code: "`", barre: "~~" };
 
   const creerEtat = (texte: string, id: number) =>
-    EditorState.create({ doc: texte, extensions: [extensions, idOnglet.of(id)] });
+    EditorState.create({ doc: texte, selection: { anchor: debutDeSaisie(texte) }, extensions: [extensions, idOnglet.of(id)] });
 
   onMount(() => {
     vue = new EditorView({ parent: hote, state: creerEtat("", -1) });

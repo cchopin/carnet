@@ -5,7 +5,7 @@ import type { Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { tags as t } from "@lezer/highlight";
 
-const couleurs = HighlightStyle.define([
+export const couleurs = HighlightStyle.define([
   { tag: [t.processingInstruction, t.meta, t.contentSeparator], color: "var(--texte-discret)" },
   { tag: t.monospace, fontFamily: "var(--police-code)" },
   { tag: [t.keyword, t.operatorKeyword, t.modifier, t.controlKeyword], color: "var(--code-motcle)" },

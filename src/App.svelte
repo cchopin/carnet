@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tr } from "./lib/langue";
   import { onMount } from "svelte";
+  import ApercuSurvol from "./lib/composants/ApercuSurvol.svelte";
   import BarreEcriture from "./lib/composants/BarreEcriture.svelte";
   import BarreEtat from "./lib/composants/BarreEtat.svelte";
   import BarreLaterale from "./lib/composants/BarreLaterale.svelte";
@@ -98,6 +99,7 @@
   </div>
 {/if}
 
+<ApercuSurvol />
 {#if etat.menu}<MenuContextuel />{/if}
 {#if etat.dialogueEspace}<DialogueEspace />{/if}
 {#if etat.dialogueCapture}<DialogueCapture />{/if}

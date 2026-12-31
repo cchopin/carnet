@@ -4,6 +4,7 @@
 import { sansFermeture } from "./titres";
 import { Marked, type Tokens } from "marked";
 import { tr } from "./langue";
+import { remplirNote } from "./trous";
 import { analyser, texteDuResume } from "./editeur/repliable";
 
 export interface Ressources {
@@ -139,7 +140,7 @@ export async function corpsHtml(markdown: string, ressources: Ressources): Promi
       },
     },
   });
-  return await moteur.parse(preparerRepliables(sansEntete(markdown)));
+  return await moteur.parse(preparerRepliables(sansEntete(remplirNote(markdown))));
 }
 
 /** Styles du document exporté. Tout est sous `.carnet-export`, pour servir aussi à l'impression. */
@@ -292,7 +293,7 @@ interface ImageTrouvee {
 
 /** Remplace les liens internes par leur texte et chaque image par ce que renvoie `surImage` (`null` : inchangée). */
 async function horsDeCarnet(markdown: string, surImage: (image: ImageTrouvee) => Promise<string | null>): Promise<string> {
-  const lignes = markdown.split("\n");
+  const lignes = remplirNote(markdown).split("\n");
   let cloture: string | null = null;
   for (let i = 0; i < lignes.length; i++) {
     const barriere = /^\s{0,3}(`{3,}|~{3,})/.exec(lignes[i]);

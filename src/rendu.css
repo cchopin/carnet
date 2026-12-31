@@ -1,0 +1,101 @@
+/* Note rendue hors de l'éditeur, aux couleurs du thème : aperçu d'un lien, présentation. */
+.rendu-note {
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.rendu-note > :first-child {
+  margin-top: 0;
+}
+.rendu-note > :last-child {
+  margin-bottom: 0;
+}
+.rendu-note h1,
+.rendu-note h2,
+.rendu-note h3,
+.rendu-note h4 {
+  margin: 1em 0 0.4em;
+  line-height: 1.25;
+}
+.rendu-note h1 {
+  font-size: 1.5em;
+}
+.rendu-note h2 {
+  font-size: 1.3em;
+}
+.rendu-note h3 {
+  font-size: 1.12em;
+}
+.rendu-note :is(p, ul, ol, blockquote, table, pre, figure, details) {
+  margin: 0 0 0.8em;
+}
+.rendu-note :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.rendu-note li > :is(ul, ol) {
+  margin-bottom: 0;
+}
+.rendu-note li:has(> input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -1.3em;
+}
+.rendu-note input[type="checkbox"] {
+  margin: 0 0.4em 0 0;
+  accent-color: var(--accent);
+}
+.rendu-note :is(a, .lien-interne) {
+  color: var(--accent);
+}
+.rendu-note blockquote {
+  padding: 0.2em 0.9em;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-doux);
+  color: var(--texte-discret);
+}
+.rendu-note blockquote > :last-child {
+  margin-bottom: 0;
+}
+.rendu-note code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--code-voile);
+  color: var(--code-en-ligne);
+  font-family: var(--police-code);
+  font-size: 0.9em;
+}
+.rendu-note pre {
+  padding: 0.7em 0.9em;
+  border-radius: 6px;
+  background: var(--code-voile);
+  white-space: pre-wrap;
+}
+.rendu-note pre code {
+  padding: 0;
+  background: none;
+  color: var(--texte);
+}
+.rendu-note table {
+  border-collapse: collapse;
+}
+.rendu-note :is(th, td) {
+  padding: 0.35em 0.7em;
+  border: 1px solid var(--bord);
+  text-align: left;
+  vertical-align: top;
+}
+.rendu-note th {
+  background: var(--fond-lateral);
+}
+.rendu-note :is(img, svg) {
+  max-width: 100%;
+  height: auto;
+}
+.rendu-note figure {
+  text-align: center;
+}
+.rendu-note hr {
+  border: 0;
+  border-top: 1px solid var(--bord);
+}
+.rendu-note summary {
+  font-weight: 600;
+}

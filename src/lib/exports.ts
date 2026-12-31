@@ -1,29 +1,13 @@
 // Export de la note ouverte en page HTML autonome, en PDF ou en Markdown.
 
 import * as api from "./api";
-import { dossierParent, nomDeBase, titre } from "./chemins";
-import { cheminImage } from "./editeur/liens";
-import { rendre } from "./editeur/mermaid";
+import { nomDeBase, titre } from "./chemins";
 import { enregistrer, informer, ongletActif, pont, signaler } from "./etat.svelte";
-import { markdownAutonome } from "./export";
-import { corpsHtml, enBase64, pageHtml, STYLES, titreDocument, typeImage, type Ressources } from "./export";
+import { corpsHtml, markdownAutonome, pageHtml, STYLES, titreDocument } from "./export";
 import { tr } from "./langue";
+import { poser, ressources } from "./rendu";
 
 let enCours = false;
-
-function ressources(espace: string, chemin: string): Ressources {
-  const dossier = dossierParent(chemin);
-  return {
-    async image(src) {
-      const local = cheminImage(src, dossier);
-      const type = local && typeImage(local);
-      if (!local || !type) return null;
-      return `data:${type};base64,${enBase64(new Uint8Array(await api.lireImage(espace, local)))}`;
-    },
-    // Thème clair imposé : le document est fait pour être lu sur fond blanc ou imprimé.
-    diagramme: (code) => rendre(code, true),
-  };
-}
 
 /** Imprime le corps de la note dans un PDF, par une zone que seule l'impression montre. */
 async function enPdf(nom: string, corps: string): Promise<string | null> {
@@ -32,8 +16,7 @@ async function enPdf(nom: string, corps: string): Promise<string | null> {
   zone.className = "carnet-export";
   const styles = document.createElement("style");
   styles.textContent = STYLES;
-  // Le corps vient de `corpsHtml`, qui ne laisse passer du HTML écrit dans la note que les blocs repliables, réécrits.
-  zone.innerHTML = corps;
+  poser(zone, corps);
   // Sur le papier, rien ne se déplie : les blocs repliables sont imprimés ouverts.
   for (const bloc of zone.querySelectorAll("details")) bloc.open = true;
   zone.prepend(styles);
