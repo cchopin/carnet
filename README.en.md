@@ -163,9 +163,9 @@ The AppImage updates itself from Carnet; the `.deb` package announces new versio
 
 ### Android (trial version)
 
-A first version exists for Android 9 or later (64-bit, ARM). It has been tried on an emulator, not yet on a real phone: keep your notes synced.
+A trial version exists for Android 9 or later (64-bit, ARM). It has been tried on an emulator, not yet on a real phone: keep your notes synced.
 
-1. On the phone, download the APK from the [page of the trial version](https://github.com/cchopin/carnet/releases/tag/android-v0.8.0-beta.2).
+1. On the phone, download the APK from the [page of the trial version](https://github.com/cchopin/carnet/releases/tag/android-v0.11.0-beta.1).
 2. Open it. Android asks you to allow installs from your browser, and may show a warning: the app does not come from the Play Store.
 3. "Get my notes" asks for the `https://` address of the repository and a GitHub token.
 

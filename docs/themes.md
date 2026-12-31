@@ -12,7 +12,7 @@ Un thème de Carnet est un petit fichier JSON : un nom et douze couleurs, pour l
 4. Cliquez « Importer un thème... » et choisissez le fichier. Le thème s'applique aussitôt et apparaît sous « Mes thèmes ».
 5. Pour le retoucher, modifiez le fichier et importez-le à nouveau : un thème du même nom est remplacé.
 
-Sur un téléphone, on peut importer un thème, pas en enregistrer un : préparez le fichier sur un ordinateur. La version d'essai Android 0.8.0-beta.2 ne propose pas encore l'import.
+Sur un téléphone, on peut importer un thème, pas en enregistrer un : préparez le fichier sur un ordinateur.
 
 ## Un exemple complet
 

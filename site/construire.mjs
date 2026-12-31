@@ -11,7 +11,7 @@ import { PAGES, TEXTES } from "./textes.mjs";
 
 const SITE = "https://carnet.tely.info";
 const DEPOT = "https://github.com/cchopin/carnet";
-const ANDROID = `${DEPOT}/releases/tag/android-v0.8.0-beta.2`;
+const ANDROID = `${DEPOT}/releases/tag/android-v0.11.0-beta.1`;
 const ici = dirname(fileURLToPath(import.meta.url));
 const racine = join(ici, "..");
 const sortie = join(ici, "dist");

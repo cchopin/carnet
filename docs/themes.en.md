@@ -12,7 +12,7 @@ A Carnet theme is a small JSON file: a name and twelve colors, for dark mode, li
 4. Click "Import a theme..." and choose the file. The theme applies at once and appears under "My themes".
 5. To adjust it, edit the file and import it again: a theme with the same name is replaced.
 
-On a phone, you can import a theme but not save one: prepare the file on a computer. The Android trial version 0.8.0-beta.2 does not offer importing yet.
+On a phone, you can import a theme but not save one: prepare the file on a computer.
 
 ## A complete example
 
