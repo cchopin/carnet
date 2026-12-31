@@ -2,6 +2,10 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## Upcoming
+
+- Selection: it also shows inside a code block, and no longer spills into the margins of the note.
+
 ## 0.10.0 - 2026-12-31
 
 - Code blocks: a menu at the top right of the block lets you choose its language, without writing the label by hand.

@@ -2,6 +2,10 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
+## À venir
+
+- Sélection : elle se voit aussi dans un bloc de code, et ne déborde plus dans les marges de la note.
+
 ## 0.10.0 - 2026-12-31
 
 - Blocs de code : un menu en haut à droite du bloc permet de choisir son langage, sans avoir à écrire l'étiquette à la main.

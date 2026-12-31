@@ -128,6 +128,8 @@ export const CONTRASTE_TEXTE = 4.5;
 export const TEXTURE_LATERALE = 0.5;
 export const TEXTURE_PAGE = 0.2;
 export const TRAME = 0.06;
+/** Part de la couleur du texte dans le fond du code. */
+const VOILE_CODE = 0.045;
 
 /** Variables CSS d'un thème, ou `null` quand ce sont les couleurs de « Carnet », écrites dans `app.css`. */
 export function variables(theme: Theme, sombre: boolean): Record<string, string> | null {
@@ -138,14 +140,14 @@ export function variables(theme: Theme, sombre: boolean): Record<string, string>
   const flottant = sombre ? melanger(fond, texte, 0.06) : melanger(fond, "#ffffff", 0.5);
   const survol = melanger(lateral, texte, 0.07);
   const actif = melanger(lateral, accent, sombre ? 0.24 : 0.18);
-  const codeFond = melanger(fond, texte, 0.045);
+  const codeFond = melanger(fond, texte, VOILE_CODE);
   const erreurFond = melanger(fond, rouge, 0.16);
   const nappes = theme.nappes?.[mode];
   const avecTrame = (couleur: string) => (theme.terminal ? [couleur, melanger(couleur, accent, TRAME)] : [couleur]);
   const pages = nappes ? extremes(fond, nappes, TEXTURE_PAGE) : avecTrame(fond);
   const cotes = nappes ? extremes(lateral, nappes, TEXTURE_LATERALE) : avecTrame(lateral);
   const surFonds = (couleur: string) => lisible(couleur, [...pages, ...cotes, flottant, survol, actif], CONTRASTE_TEXTE);
-  const code = (couleur: string) => lisible(couleur, [codeFond, ...pages], CONTRASTE_TEXTE);
+  const code = (couleur: string) => lisible(couleur, [codeFond, ...pages, ...pages.map((page) => melanger(page, texte, VOILE_CODE))], CONTRASTE_TEXTE);
   const accentLisible = surFonds(accent);
   return {
     "--fond": fond,
@@ -163,6 +165,7 @@ export function variables(theme: Theme, sombre: boolean): Record<string, string>
     "--succes": vert,
     "--attente": orange,
     "--code-fond": codeFond,
+    "--code-voile": transparente(texte, VOILE_CODE),
     "--code-en-ligne": code(rouge),
     "--code-motcle": code(violet),
     "--code-chaine": code(vert),

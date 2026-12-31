@@ -40,6 +40,24 @@ describe("thèmes", () => {
     for (const couleur of lire(sombres)) expect(lire(css.slice(coupe))).toContain(couleur);
   });
 
+  it("donne au voile du code la couleur de son fond, sur celui de la note", () => {
+    const octets = (hexa: string) => [1, 3, 5].map((i) => parseInt(hexa.slice(i, i + 2), 16));
+    const accordes = (fond: string, voile: string, code: string) => {
+      const [r, v, b, opacite] = voile.match(/[\d.]+/g)!.map(Number);
+      octets(fond).forEach((f, i) => expect(Math.abs(f + ([r, v, b][i] - f) * opacite - octets(code)[i]), `${voile} sur ${fond}`).toBeLessThanOrEqual(1));
+    };
+    const coupe = css.indexOf("@media");
+    for (const texte of [css.slice(0, coupe), css.slice(coupe)]) {
+      const lire = (nom: string) => new RegExp(`--${nom}: ([^;]+);`).exec(texte)![1];
+      accordes(lire("fond"), lire("code-voile"), lire("code-fond"));
+    }
+    for (const theme of THEMES)
+      for (const sombre of [false, true]) {
+        const v = variables(theme, sombre);
+        if (v) accordes(v["--fond"], v["--code-voile"], v["--code-fond"]);
+      }
+  });
+
   const cas = THEMES.filter((t) => t.palettes).flatMap((t) => [false, true].map((sombre) => ({ id: t.id, sombre, t })));
 
   it.each(cas)("$id (sombre : $sombre) : complet et lisible", ({ t, sombre }) => {
@@ -50,7 +68,7 @@ describe("thèmes", () => {
     const lisibles = (texte: string, fond: string) => expect(contraste(v[texte], v[fond]), `${texte} sur ${fond}`).toBeGreaterThanOrEqual(CONTRASTE_TEXTE);
     for (const fond of ["--fond", "--fond-lateral", "--fond-flottant", "--fond-survol", "--fond-actif"])
       for (const texte of ["--texte", "--texte-discret", "--accent"]) lisibles(texte, fond);
-    for (const texte of Object.keys(v).filter((n) => /^--code-(?!fond)/.test(n))) lisibles(texte, "--code-fond");
+    for (const texte of Object.keys(v).filter((n) => /^--code-(?!fond|voile)/.test(n))) lisibles(texte, "--code-fond");
     lisibles("--accent-texte", "--accent");
     lisibles("--erreur-texte", "--erreur-fond");
     expect(contraste(v["--fond"], "#ffffff") > 7).toBe(sombre);

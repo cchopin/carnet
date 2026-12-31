@@ -18,6 +18,8 @@
   --attente: #d9822b;
   --ombre: 0 8px 28px rgba(30, 30, 40, 0.16), 0 1px 3px rgba(30, 30, 40, 0.1);
   --code-fond: #f3f1ec;
+  /* La même couleur sur le fond de la note, mais qui laisse voir la sélection dessous. */
+  --code-voile: rgba(105, 80, 17, 0.08);
   --code-en-ligne: #a03a52;
   --code-motcle: #a626a4;
   --code-chaine: #2f7d32;
@@ -52,6 +54,7 @@
     --attente: #e8a45a;
     --ombre: 0 10px 32px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
     --code-fond: #26282e;
+    --code-voile: rgba(153, 166, 195, 0.08);
     --code-en-ligne: #f09bb0;
     --code-motcle: #d19ae6;
     --code-chaine: #9bcf8a;
@@ -214,8 +217,11 @@ kbd {
 .tactile .cm-editor {
   font-size: 17px;
 }
+.etroit .cm-editor {
+  --marge-note: 16px;
+}
 .etroit .cm-editor .cm-content {
-  padding: 16px 16px 40vh;
+  padding-top: 16px;
 }
 .etroit .voile {
   padding: 8px;
