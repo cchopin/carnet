@@ -2,6 +2,16 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
+## À venir
+
+- Aperçu : laisser le pointeur sur un lien `[[...]]` montre le début de la note, sans l'ouvrir.
+- Valeurs à remplir : une valeur déclarée dans l'en-tête (`base:`, `serveur:`) remplace son nom entre accolades dans le texte et les blocs de code. Copier un bloc copie la commande remplie. Voir le [guide](docs/guide.md#valeurs-à-remplir).
+- Procédures : « Dérouler » en fait une copie datée, à suivre étape par étape, avec l'heure de chacune et un bilan à la fin. Voir le [guide](docs/guide.md#procédures).
+- Accueil : une page réunit le journal du jour, les actions pressées, les procédures en cours, les notes récentes et votre année en carrés.
+- Présentation : Cmd+Option+P montre la note en plein écran, une diapositive par titre.
+- Carte des notes : les notes qui citent la note ouverte et celles qu'elle cite, tout l'espace d'un coup d'œil, les notes isolées et les liens qui ne mènent nulle part. Glisser une note sur une autre les relie.
+- Modèle de procédure : il déclare une valeur à remplir et n'a plus de tableau des déroulements, chaque déroulement ayant sa note.
+
 ## 0.10.1 - 2026-12-31
 
 - Sélection : elle se voit aussi dans un bloc de code, et ne déborde plus dans les marges de la note.

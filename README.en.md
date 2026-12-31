@@ -26,6 +26,7 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 - Markdown is rendered in place: headings, lists, checkboxes, links and images are shown as you type, and the syntax comes back on the line where the cursor is.
 - **Visual tables**: edit the cells directly, sort, add rows and columns; the file keeps a clean Markdown table.
 - **Highlighted code blocks**: about forty languages, including SQL, C and C++, C#, Rust, Go, Java, JavaScript, Python, PowerShell, Bash and assembly, with a copy button.
+- **Values to fill in**: declare `base:` or `server:` in the header, and your commands are copied already filled.
 - **Mermaid diagrams** rendered live, exportable as SVG and PNG.
 - **Images and attachments**: paste a screenshot or drag a file, it is stored next to the note and linked.
 - Find and replace in the note, note outline, sections folded by heading, keyboard formatting.
@@ -45,6 +46,7 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 - **Full-text search** in all spaces or in a single one.
 - **Links between notes** `[[Title]]`, including from one space to another, with suggestions as you type. Renaming a note or a folder fixes the links that lead to it.
 - **Backlinks**: each note shows the ones that mention it, and the ones that write its title without a link, to be linked in one click.
+- **Preview on hover** of a link, and a **note map**: what links to what, isolated notes, links that lead nowhere.
 - **Tags**, favorites, recent notes, and back / forward navigation as in a browser.
 
 | The palette: everything is a few letters away | Backlinks: what mentions this note |
@@ -53,6 +55,8 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 
 ### Keep track of what is to be done
 
+- **Home**: today's journal, what is pressing, procedures in progress and your year in squares.
+- **Procedures** run step by step, in a dated copy where the time of each step is written for you.
 - **Open actions**: every unchecked box of a space, or of all of them, in a single view, sorted by due date, filterable by person, overdue ones highlighted.
 - **Morning reminder**: a system notification for the actions due today and the overdue ones.
 - **Meeting notes**: a global shortcut, from any app, creates the note of the meeting in progress from Calendar, with its participants.
@@ -72,6 +76,7 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 
 ### Share
 
+- **Presentation**: a note full screen, one slide per heading.
 - Export a note as **standalone HTML**, **PDF** or **Markdown** readable outside Carnet, images and diagrams included.
 - **Sharing by link**: a note becomes a web page at an unlisted address (a secret gist of your GitHub account), which follows the note at each sync and which you stop from Carnet.
 

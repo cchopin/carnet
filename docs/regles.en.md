@@ -63,6 +63,7 @@ The permissions granted to the interface, and their reason:
 - `core:default`: basic events and windows.
 - `core:window:allow-destroy`, `core:window:allow-start-dragging`: close the window, move it by the tab bar.
 - `core:window:allow-set-theme`: ask the system for a light or dark window, following the chosen appearance.
+- `core:window:allow-set-fullscreen`: go full screen for the length of a presentation.
 - `core:webview:allow-set-webview-zoom`: enlarge and reduce the text.
 - `dialog:default`: choose a folder or a file, confirm a deletion.
 - `opener:allow-open-url`, `opener:allow-default-urls`: open a link in the browser or the mail app.

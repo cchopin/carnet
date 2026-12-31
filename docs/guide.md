@@ -42,17 +42,29 @@ Le menu Aide > « Espace d'exemple » (ou la palette, ou le lien de l'écran de 
 
 Un bilan s'affiche à la fin, avec la liste des images absentes du coffre. Si l'import échoue, la copie commencée est retirée.
 
+### Accueil
+
+L'accueil s'affiche quand aucune note n'est ouverte. Le bouton « Accueil » de la barre latérale ou Cmd+Maj+D y ramène à tout moment, sans fermer vos onglets. Il réunit, pour l'espace affiché :
+
+- le journal du jour, à commencer ou à reprendre ;
+- les actions à faire aujourd'hui ou en retard ;
+- les procédures en cours, avec leur avancement ;
+- les notes ouvertes récemment et les favoris ;
+- **votre année** : un carré par jour, d'autant plus soutenu que vous avez écrit dans de nombreuses notes. Un clic sur un carré montre les notes de ce jour et propose d'en écrire le journal. Les flèches du clavier passent d'un jour à l'autre.
+
+Les carrés sont tirés de l'historique Git de l'espace, sur votre ordinateur : rien de plus n'est enregistré. Une note renommée ou supprimée depuis n'y compte plus sous son ancien nom. Sur un téléphone, seuls les jours du journal sont comptés.
+
 ### Éditeur
 
 Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, listes, citations, filets, liens et images. La syntaxe d'un élément réapparaît dès que le curseur arrive sur sa ligne. Le fichier reste du Markdown standard, rien n'est ajouté.
 
 - **Cases à cocher** : `- [ ] tâche` affiche une case cliquable.
 - **Liens** : un clic ouvre le lien (navigateur pour `http`, `https` et `mailto`, nouvel onglet pour une note `.md` de l'espace). Sur la ligne en cours d'édition, le clic place le curseur et Cmd+clic ouvre le lien.
-- **Blocs de code** : coloration d'une quarantaine de langages, d'après l'étiquette écrite après les trois accents graves (voir [Langages des blocs de code](#langages-des-blocs-de-code)). Le bouton « Copier » apparaît au survol de la première ligne du bloc.
+- **Blocs de code** : coloration d'une quarantaine de langages, d'après l'étiquette écrite après les trois accents graves (voir [Langages des blocs de code](#langages-des-blocs-de-code)). L'icône en haut à droite du bloc copie son contenu.
 - **Images** : glisser une image depuis un dossier la copie dans `assets/` sous son nom d'origine et insère le lien à l'endroit du dépôt. Coller une capture d'écran l'enregistre dans le dossier `assets/` voisin de la note, sous un nom horodaté (`capture-AAAAMMJJ-HHMMSS.png`), et insère le lien. Seules les images locales de l'espace sont affichées ; une image distante reste sous forme de lien.
 - **Pièces jointes** : glisser tout autre fichier (script SQL, PDF, archive, 50 Mo au plus) le copie aussi dans `assets/` et insère un lien `[nom](assets/nom)`. Un clic l'ouvre dans son application habituelle ; un fichier que macOS exécuterait (script, application, fichier exécutable) est seulement montré dans le Finder.
 - **Coller un lien** : coller une adresse `https://...` ou `mailto:...` sur un texte sélectionné en fait un lien Markdown.
-- **Front matter** : l'en-tête YAML entre `---` est reconnu et affiché en retrait.
+- **Front matter** : l'en-tête YAML entre `---` est reconnu et affiché en retrait. Ses valeurs peuvent remplir le texte de la note : voir [Valeurs à remplir](#valeurs-à-remplir).
 - **Mise en forme** : menu Format, ou Cmd+B (gras), Cmd+I (italique), Cmd+E (code), Cmd+Maj+X (barré). Le même raccourci retire la mise en forme. Sans sélection, les marques sont posées autour du curseur.
 - **Case à cocher au clavier** : Cmd+Entrée coche ou décoche la case de la ligne, ou en crée une si la ligne n'en a pas.
 - **Bloc de code** : tapez trois accents graves, puis Entrée : le bloc se referme tout seul et le curseur attend dedans. Cmd+Entrée en sort, d'où que vous soyez dans le bloc ; Entrée sur deux lignes vides à la fin du bloc aussi. Tab y indente le code. Voir [les langages colorés](#langages-des-blocs-de-code).
@@ -63,6 +75,30 @@ Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, 
 - **Onglets** : Ctrl+Tab et Ctrl+Maj+Tab passent d'un onglet à l'autre, Cmd+1 à Cmd+8 vont à un onglet précis, Cmd+9 au dernier. Une note ouverte d'un simple clic s'affiche dans un onglet de passage, au titre en italique : la note suivante prend sa place. Cliquer dans la note, y écrire, double-cliquer sur la note ou sur son onglet le garde ouvert. Les onglets ouverts sont retrouvés au lancement suivant. Un clic droit sur un onglet propose de le fermer, de fermer les autres, ceux de droite ou tous, et de montrer la note dans la barre latérale.
 - **Affichage** : Cmd+Option+S masque ou affiche la barre latérale. Son bord droit se glisse pour changer sa largeur ; un double-clic dessus revient à la largeur d'origine. Cmd+Plus, Cmd+Moins et Cmd+0 règlent la taille de l'affichage.
 - **Note illisible** : un fichier `.md` qui n'est pas du texte UTF-8 n'est pas ouvert, et n'est jamais modifié.
+
+### Valeurs à remplir
+
+Une commande que l'on réutilise change souvent d'un serveur ou d'une base à l'autre. Déclarez ces valeurs dans l'en-tête de la note, puis écrivez leur nom entre deux paires d'accolades :
+
+````markdown
+---
+base: PAIE
+serveur:
+---
+# Restaurer une base
+
+```sql
+RESTORE DATABASE [{{base}}] FROM DISK = '\\{{serveur}}\sauvegardes\{{base}}.bak';
+```
+````
+
+- L'en-tête devient un formulaire en haut de la note, avec un champ par valeur employée. « Modifier l'en-tête » le montre tel qu'il est écrit.
+- La note affiche les valeurs à la place des noms. Un nom encore vide reste visible et surligné.
+- Copier un bloc de code copie la commande remplie. S'il manque une valeur, Carnet le dit.
+- Les exports, le partage et la présentation utilisent aussi les valeurs remplies.
+- Seuls les noms déclarés dans l'en-tête sont remplacés : les `{{...}}` d'un fichier Ansible ou Jinja restent intacts.
+
+N'écrivez pas de mot de passe dans ces champs : ils sont enregistrés en clair dans la note, comme le reste.
 
 ### Langages des blocs de code
 
@@ -302,11 +338,23 @@ F2 renomme l'élément sélectionné dans l'arborescence. Dans l'éditeur, F2 (o
 - `[[espace:Titre]]` désigne une note d'un autre espace, nommé par son nom ou son identifiant (par exemple `[[perso:Courses]]`). L'autocomplétion propose aussi ces notes, et elles apparaissent dans les rétroliens de la note visée. Limite : renommer une note ne corrige pas les liens écrits dans un autre espace.
 - Taper `[[` propose les notes de l'espace ; Entrée complète le lien.
 - Un clic suit le lien (Cmd+clic sur la ligne en cours d'édition). Si la note n'existe pas, le lien est en pointillés et le clic la crée à côté de la note courante.
+- **Aperçu** : laisser le pointeur un instant sur un lien montre le début de la note visée, sans l'ouvrir. L'aperçu disparaît quand le pointeur s'en va.
 - **Rétroliens** : le bas de la fenêtre indique combien de notes citent la note ouverte. Un clic sur ce compteur (ou Cmd+Maj+B) ouvre la liste, avec la ligne de chaque citation.
 - **Citations sans lien** : sous les rétroliens, les lignes des autres notes de l'espace qui écrivent le titre de la note ouverte sans lien (casse et accents ignorés, hors blocs de code et adresses). « Lier » transforme la citation en lien `[[...]]` dans la note qui cite. Les titres de moins de trois caractères ne sont pas cherchés.
 - Renommer ou déplacer une note met à jour les liens qui la désignent. Renommer ou déplacer un dossier met à jour les liens écrits avec ce dossier (`[[Dossier/Titre]]`).
 
 Ces liens restent du texte ordinaire ailleurs : GitHub les affiche tels quels, entre crochets.
+
+### Carte des notes
+
+Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les notes de l'espace se répondent.
+
+- **Autour d'une note** : la note ouverte est au centre, celles qui la citent à gauche, celles qu'elle cite à droite. « Un cran plus loin » ajoute les voisines de ces voisines. Un clic sur une note la met au centre ; un clic sur la note du centre l'ouvre.
+- **Tout l'espace** : toutes les notes reliées, d'autant plus grosses qu'elles ont de liens. Le journal est laissé de côté, sauf si vous cochez « Avec le journal ». Au-delà de 800 notes, seules les plus reliées sont affichées.
+- **À droite**, ce qui mérite un coup d'œil : les actions en retard, les liens qui ne mènent à aucune note, et les notes isolées. Un clic ouvre la note, à la bonne ligne. Une note en rouge a une action en retard.
+- **Relier deux notes** : glissez une note sur une autre. Carnet demande confirmation, puis ajoute le lien à la fin de la première, sous « Voir aussi ».
+- Le champ de recherche met en avant les notes dont le nom, le dossier ou un tag (`#sql`) correspond.
+- Deux doigts ou la molette déplacent la carte ; un pincement, ou Cmd avec la molette, l'agrandit. « Cadrer » la remet en entier à l'écran.
 
 ### Tags
 
@@ -323,6 +371,26 @@ Les modèles sont des fichiers Markdown rangés dans `.carnet/modeles/` d'un esp
 - **Modèle par défaut d'un dossier** : clic droit sur le dossier, « Modèle par défaut... ». Toute note créée dans ce dossier ou ses sous-dossiers le reçoit (par exemple le modèle d'incident pour `Incidents/`). La palette propose aussi « Modèle par défaut de l'espace... ». Ces choix sont notés dans `.carnet/reglages.json`, donc synchronisés avec l'espace.
 - **Modifier ou créer un modèle** : « Modifier un modèle... » dans la palette. Un modèle fourni est d'abord copié dans l'espace ; taper un nouveau nom crée un modèle.
 - **Variables** : `{{titre}}`, `{{date}}`, `{{heure}}`, et pour les notes de réunion `{{participants}}`, `{{lien_teams}}`, `{{precedente}}`. Une ligne dont le lien Teams ou la réunion précédente est vide disparaît.
+
+### Procédures
+
+Une procédure est une note de type `procédure` (`type: procédure` ou `tags: [procedure]` dans l'en-tête), comme celles du modèle fourni. Le bouton « Dérouler », au-dessus de la note, permet de la suivre pas à pas. La commande « Dérouler la procédure » de la palette et du menu Fichier fait de même pour toute note qui contient des étapes.
+
+- **Les étapes** sont les lignes numérotées (`1.`) et les cases à cocher. Le texte et les blocs de code en retrait sous une étape en font partie. Une section « Retour arrière » ou « Annulation » est gardée, mais ses étapes ne sont pas comptées.
+- **Une copie datée** est créée dans le dossier `Déroulements`, à côté de la procédure. L'originale n'est pas modifiée.
+- **Le panneau** au-dessus de la copie montre l'étape en cours, son code prêt à copier et l'avancement. « Fait » coche l'étape et note l'heure, « Passer » note qu'elle a été sautée. Une remarque s'écrit sous l'étape.
+- Vous pouvez aussi cocher une case directement dans la copie : l'heure s'y ajoute, et repart si vous la décochez.
+- **À la fin**, « Terminer et écrire le bilan » ajoute l'heure de fin, la durée et le nombre d'étapes faites et passées. « Arrêter ici » fait de même sans attendre la dernière.
+
+Vous pouvez fermer Carnet en cours de route : la procédure se retrouve sur l'[accueil](#accueil). Les étapes d'un déroulement ne sont pas comptées dans les actions ouvertes. Avec des [valeurs à remplir](#valeurs-à-remplir), la même procédure sert pour tous vos serveurs.
+
+### Présentation
+
+Cmd+Option+P, ou « Présenter la note » dans le menu Affichage, montre la note en plein écran, une diapositive à la fois, aux couleurs de votre thème.
+
+- La note est découpée à chaque titre de niveau 1 ou 2. Si elle contient des filets (`---`, avec une ligne vide avant), elle est découpée à ces filets, et à eux seuls.
+- Flèches, Espace ou un clic avancent ; flèche gauche ou un clic sur le bord gauche reculent ; Début et Fin vont aux extrémités ; Échap quitte.
+- Le texte s'adapte à la hauteur de l'écran. Tableaux, code coloré, images et diagrammes s'affichent comme dans la note.
 
 ### Historique d'une note
 
@@ -389,8 +457,11 @@ Les noms des commandes, leurs options, les clés du JSON et les messages d'erreu
 | Cmd+W | Fermer l'onglet |
 | Cmd+Maj+S | Synchroniser l'espace maintenant |
 | Cmd+Maj+M | Note de réunion (raccourci global, réglable) |
+| Cmd+Maj+D | Accueil |
 | Cmd+Maj+A | Actions ouvertes |
 | Cmd+Maj+T | Tags |
+| Cmd+Option+C | Carte des notes |
+| Cmd+Option+P | Présenter la note en plein écran |
 | Cmd+Maj+B | Rétroliens de la note ouverte |
 | Cmd+Maj+H | Historique de la note ouverte |
 | Cmd+Option+Gauche / Droite | Note précédente / suivante du parcours |

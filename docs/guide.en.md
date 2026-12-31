@@ -44,17 +44,29 @@ A report is shown at the end, with the list of images missing from the vault. If
 
 This is a one-time copy, not a sync: what you change in Obsidian afterwards does not reach Carnet, nor the other way round.
 
+### Home
+
+The home page shows when no note is open. The "Home" button in the sidebar or Cmd+Shift+D brings it back at any time, without closing your tabs. For the space shown, it gathers:
+
+- today's journal, to start or continue;
+- the actions due today or late;
+- the procedures in progress, and how far along they are;
+- recently opened notes and favorites;
+- **your year**: one square per day, stronger when you wrote in many notes. Click a square to see the notes of that day and, if you like, write its journal. The arrow keys move from day to day.
+
+The squares come from the Git history of the space, on your computer: nothing more is recorded. A note renamed or deleted since no longer counts under its old name. On a phone, only journal days are counted.
+
 ### Editor
 
 Markdown is rendered in place: headings, bold, italic, strikethrough, inline code, lists, quotes, rules, links and images. The syntax of an element comes back as soon as the cursor reaches its line. The file remains standard Markdown, nothing is added.
 
 - **Checkboxes**: `- [ ] task` shows a clickable box.
 - **Links**: a click opens the link (browser for `http`, `https` and `mailto`, new tab for an `.md` note of the space). On the line being edited, a click places the cursor and Cmd+click opens the link.
-- **Code blocks**: highlighting for about forty languages, from the label written after the three backticks (see [Languages of code blocks](#languages-of-code-blocks)). The "Copy" button appears when hovering the first line of the block.
+- **Code blocks**: highlighting for about forty languages, from the label written after the three backticks (see [Languages of code blocks](#languages-of-code-blocks)). The icon at the top right of the block copies its content.
 - **Images**: dragging an image from the Finder copies it into `assets/` under its original name and inserts the link where it was dropped. Pasting a screenshot saves it in the `assets/` folder next to the note, under a timestamped name (`capture-YYYYMMDD-HHMMSS.png`), and inserts the link. Only the local images of the space are shown; a remote image remains a link.
 - **Attachments**: dragging any other file (SQL script, PDF, archive, 50 MB at most) also copies it into `assets/` and inserts a link `[name](assets/name)`. A click opens it in its usual app; a file that macOS would execute (script, app, executable file) is only shown in the Finder.
 - **Pasting a link**: pasting an `https://...` or `mailto:...` address over selected text turns it into a Markdown link.
-- **Front matter**: the YAML header between `---` is recognized and shown in a subdued style.
+- **Front matter**: the YAML header between `---` is recognized and shown in a subdued style. Its values can fill the text of the note: see [Values to fill in](#values-to-fill-in).
 - **Formatting**: Format menu, or Cmd+B (bold), Cmd+I (italic), Cmd+E (code), Cmd+Shift+X (strikethrough). The same shortcut removes the formatting. Without a selection, the marks are placed around the cursor.
 - **Checkbox from the keyboard**: Cmd+Enter checks or unchecks the box of the line, or creates one if the line has none.
 - **Code block**: type three backticks, then Enter: the block closes by itself and the cursor waits inside. Cmd+Enter leaves it, wherever you are in the block; so does Enter on two empty lines at the end of the block. Tab indents the code. See [the highlighted languages](#languages-of-code-blocks).
@@ -65,6 +77,30 @@ Markdown is rendered in place: headings, bold, italic, strikethrough, inline cod
 - **Tabs**: Ctrl+Tab and Ctrl+Shift+Tab go from one tab to the next, Cmd+1 to Cmd+8 go to a given tab, Cmd+9 to the last one. A note opened with a single click is shown in a preview tab, with its title in italics: the next note takes its place. Clicking in the note, typing in it, or double-clicking the note or its tab keeps it open. Open tabs are found again at the next launch. Right-clicking a tab offers to close it, to close the others, those to the right or all of them, and to show the note in the sidebar.
 - **Display**: Cmd+Option+S hides or shows the sidebar. Drag its right edge to change its width; a double-click on it goes back to the original width. Cmd+Plus, Cmd+Minus and Cmd+0 set the display size.
 - **Unreadable note**: an `.md` file that is not UTF-8 text is not opened, and is never changed.
+
+### Values to fill in
+
+A command you use again often changes from one server or database to another. Declare these values in the header of the note, then write their name between two pairs of braces:
+
+````markdown
+---
+base: PAYROLL
+server:
+---
+# Restore a database
+
+```sql
+RESTORE DATABASE [{{base}}] FROM DISK = '\\{{server}}\backups\{{base}}.bak';
+```
+````
+
+- The header becomes a form at the top of the note, with one field per value used. "Edit the header" shows it as written.
+- The note shows the values in place of the names. A name still empty stays visible and highlighted.
+- Copying a code block copies the filled command. If a value is missing, Carnet says so.
+- Exports, sharing and the presentation also use the filled values.
+- Only names declared in the header are replaced: the `{{...}}` of an Ansible or Jinja file are left alone.
+
+Do not write a password in these fields: they are saved in clear text in the note, like the rest.
 
 ### Languages of code blocks
 
@@ -304,11 +340,23 @@ F2 renames the item selected in the tree. In the editor, F2 (or a double-click o
 - `[[space:Title]]` refers to a note of another space, given by its name or its identifier (for example `[[personal:Shopping]]`). Autocompletion also offers these notes, and they appear in the backlinks of the note they point to. Limit: renaming a note does not fix the links written in another space.
 - Typing `[[` offers the notes of the space; Enter completes the link.
 - A click follows the link (Cmd+click on the line being edited). If the note does not exist, the link is dotted and a click creates the note next to the current one.
+- **Preview**: rest the pointer on a link for a moment to see the start of the target note, without opening it. The preview goes away when the pointer leaves.
 - **Backlinks**: the bottom of the window shows how many notes mention the open note. A click on this counter (or Cmd+Shift+B) opens the list, with the line of each mention.
 - **Unlinked mentions**: below the backlinks, the lines of the other notes of the space that write the title of the open note without a link (ignoring case and accents, outside code blocks and addresses). "Link" turns the mention into a `[[...]]` link in the note that mentions it. Titles of fewer than three characters are not searched.
 - Renaming or moving a note updates the links that refer to it. Renaming or moving a folder updates the links written with that folder (`[[Folder/Title]]`).
 
 These links remain ordinary text elsewhere: GitHub shows them as they are, between brackets.
+
+### Note map
+
+The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the space relate to each other.
+
+- **Around a note**: the open note is in the center, the notes that link to it on the left, the notes it links to on the right. "One step further" adds the neighbors of these neighbors. Click a note to center it; click the centered note to open it.
+- **Whole space**: every linked note, larger when it has more links. The journal is left out unless you tick "With the journal". Beyond 800 notes, only the most linked ones are shown.
+- **On the right**, what deserves a look: late actions, links that lead to no note, and isolated notes. A click opens the note, at the right line. A note in red has a late action.
+- **Link two notes**: drag a note onto another one. Carnet asks for confirmation, then adds the link at the end of the first one, under "See also".
+- The search field highlights the notes whose name, folder or tag (`#sql`) matches.
+- Two fingers or the wheel move the map; a pinch, or Cmd with the wheel, zooms. "Fit" brings it all back on screen.
 
 ### Tags
 
@@ -325,6 +373,26 @@ Templates are Markdown files kept in `.carnet/modeles/` of a space, and they can
 - **Default template of a folder**: right-click the folder, "Default template...". Every note created in this folder or its subfolders gets it (for example the incident template for `Incidents/`). The palette also offers "Default template of the space...". These choices are recorded in `.carnet/reglages.json`, so they are synced with the space.
 - **Editing or creating a template**: "Edit a template..." in the palette. A built-in template is first copied into the space; typing a new name creates a template.
 - **Variables**, in French in both languages: `{{titre}}` (title), `{{date}}`, `{{heure}}` (time), and for meeting notes `{{participants}}`, `{{lien_teams}}` (Teams link), `{{precedente}}` (previous meeting). A line whose Teams link or previous meeting is empty disappears.
+
+### Procedures
+
+A procedure is a note of type `procedure` (`type: procedure` or `tags: [procedure]` in the header), like those of the template provided. The "Run" button above the note lets you follow it step by step. The "Run the procedure" command, in the palette and the File menu, does the same for any note that contains steps.
+
+- **Steps** are numbered lines (`1.`) and checkboxes. Text and code blocks indented under a step belong to it. A "Rollback" section is kept, but its steps are not counted.
+- **A dated copy** is created in the `Runs` folder, next to the procedure. The original is not changed.
+- **The panel** above the copy shows the current step, its code ready to copy, and the progress. "Done" ticks the step and writes the time, "Skip" writes that it was skipped. A remark is written under the step.
+- You can also tick a box directly in the copy: the time is added, and goes away if you untick it.
+- **At the end**, "Finish and write the summary" adds the end time, the duration and the number of steps done and skipped. "Stop here" does the same without waiting for the last one.
+
+You can close Carnet halfway: the procedure is waiting on the [home page](#home). The steps of a run are not counted among open actions. With [values to fill in](#values-to-fill-in), the same procedure works for all your servers.
+
+### Presentation
+
+Cmd+Option+P, or "Present the note" in the View menu, shows the note full screen, one slide at a time, in the colors of your theme.
+
+- The note is split at each heading of level 1 or 2. If it contains rules (`---`, with an empty line before), it is split at these rules, and only there.
+- Arrows, Space or a click go forward; the left arrow or a click on the left edge go back; Home and End go to either end; Esc leaves.
+- The text adapts to the height of the screen. Tables, colored code, images and diagrams show as in the note.
 
 ### History of a note
 
@@ -391,8 +459,11 @@ The names of the commands, their options, the JSON keys and the error messages a
 | Cmd+W | Close the tab |
 | Cmd+Shift+S | Sync the space now |
 | Cmd+Shift+M | Meeting note (global shortcut, adjustable) |
+| Cmd+Shift+D | Home |
 | Cmd+Shift+A | Open actions |
 | Cmd+Shift+T | Tags |
+| Cmd+Option+C | Note map |
+| Cmd+Option+P | Present the note full screen |
 | Cmd+Shift+B | Backlinks of the open note |
 | Cmd+Shift+H | History of the open note |
 | Cmd+Option+Left / Right | Previous / next note visited |

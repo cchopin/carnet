@@ -64,6 +64,7 @@ Les droits accordés à l'interface, et leur raison :
 - `core:default` : événements et fenêtres de base.
 - `core:window:allow-destroy`, `core:window:allow-start-dragging` : fermer la fenêtre, la déplacer par la barre d'onglets.
 - `core:window:allow-set-theme` : demander au système une fenêtre claire ou sombre, selon l'apparence choisie.
+- `core:window:allow-set-fullscreen` : passer en plein écran le temps d'une présentation.
 - `core:webview:allow-set-webview-zoom` : agrandir et réduire le texte.
 - `dialog:default` : choisir un dossier ou un fichier, confirmer une suppression.
 - `opener:allow-open-url`, `opener:allow-default-urls` : ouvrir un lien dans le navigateur ou la messagerie.

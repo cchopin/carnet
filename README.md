@@ -25,6 +25,7 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 - Le Markdown est rendu en place : titres, listes, cases à cocher, liens et images s'affichent pendant la frappe, et la syntaxe réapparaît sur la ligne où se trouve le curseur.
 - **Tableaux visuels** : on édite les cellules directement, on trie, on ajoute lignes et colonnes ; le fichier garde un tableau Markdown propre.
 - **Blocs de code colorés** : une quarantaine de langages, dont SQL, C et C++, C#, Rust, Go, Java, JavaScript, Python, PowerShell, Bash et l'assembleur, avec un bouton pour copier.
+- **Valeurs à remplir** : déclarez `base:` ou `serveur:` dans l'en-tête, et vos commandes se copient déjà remplies.
 - **Diagrammes Mermaid** rendus en direct, exportables en SVG et en PNG.
 - **Images et pièces jointes** : collez une capture d'écran ou glissez un fichier, il est rangé à côté de la note et lié.
 - Rechercher et remplacer dans la note, plan de la note, sections repliables par titre, mise en forme au clavier.
@@ -44,6 +45,7 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 - **Recherche plein texte** dans tous les espaces ou dans un seul.
 - **Liens entre notes** `[[Titre]]`, y compris d'un espace à l'autre, avec suggestions pendant la frappe. Renommer une note ou un dossier corrige les liens qui y mènent.
 - **Rétroliens** : chaque note montre celles qui la citent, et celles qui écrivent son titre sans lien, à lier d'un clic.
+- **Aperçu au survol** d'un lien, et **carte des notes** : qui cite quoi, les notes isolées, les liens qui ne mènent nulle part.
 - **Tags**, favoris, notes récentes, et un parcours précédent / suivant comme dans un navigateur.
 
 | La palette : tout est à quelques lettres | Les rétroliens : qui cite cette note |
@@ -52,6 +54,8 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 
 ### Suivre ce qui est à faire
 
+- **Accueil** : le journal du jour, ce qui presse, les procédures en cours et votre année en carrés.
+- **Procédures** déroulées étape par étape, dans une copie datée où l'heure de chaque étape s'écrit toute seule.
 - **Actions ouvertes** : toutes les cases non cochées d'un espace, ou de tous, dans une seule vue, triées par échéance, filtrables par personne, les retards en évidence.
 - **Rappel du matin** : une notification du système pour les actions du jour et celles en retard.
 - **Notes de réunion** : un raccourci global, depuis n'importe quelle application, crée la note de la réunion en cours à partir du Calendrier, avec ses participants.
@@ -71,6 +75,7 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 
 ### Partager
 
+- **Présentation** : une note en plein écran, une diapositive par titre.
 - Export d'une note en **HTML autonome**, en **PDF** ou en **Markdown** lisible hors de Carnet, images et diagrammes compris.
 - **Partage par un lien** : une note devient une page web à l'adresse non répertoriée (un gist secret de votre compte GitHub), qui suit la note à chaque synchronisation et que vous arrêtez depuis Carnet.
 
