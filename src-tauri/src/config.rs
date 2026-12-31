@@ -2,6 +2,7 @@
 //! Stockée dans `~/Library/Application Support/Carnet/config.json` (`%APPDATA%\Carnet` sous Windows).
 
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
@@ -207,10 +208,15 @@ pub fn charger_ou_ecarter(dossier: &Path) -> (Config, Option<PathBuf>) {
     }
 }
 
+/// Écrit la configuration à côté, attend qu'elle soit sur le disque, puis remplace l'ancienne :
+/// un arrêt brutal ne laisse pas un fichier vide.
 pub fn enregistrer(dossier: &Path, config: &Config) -> Resultat<()> {
     fs::create_dir_all(dossier)?;
     let temporaire = dossier.join("config.json.tmp");
-    fs::write(&temporaire, serde_json::to_string_pretty(config)?)?;
+    let mut fichier = fs::File::create(&temporaire)?;
+    fichier.write_all(serde_json::to_string_pretty(config)?.as_bytes())?;
+    fichier.sync_all()?;
+    drop(fichier);
     fs::rename(&temporaire, dossier.join("config.json"))?;
     Ok(())
 }

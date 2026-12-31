@@ -1604,7 +1604,10 @@ mod tests {
         let seul = Depot { racine: racine.clone(), prefixe: String::new() };
         assert_eq!(activite(&seul, &hier, demain).unwrap(), []);
         fs::create_dir_all(racine.join("pro/.carnet/modeles")).unwrap();
-        for nom in ["pro/été \"1\".md", "pro/.carnet/modeles/m.md", "pro/image.png", "autre.md"] {
+        // Windows refuse les guillemets dans un nom de fichier.
+        let ete = if cfg!(windows) { "été 1.md" } else { "été \"1\".md" };
+        let ete_pro = format!("pro/{ete}");
+        for nom in [ete_pro.as_str(), "pro/.carnet/modeles/m.md", "pro/image.png", "autre.md"] {
             fs::write(racine.join(nom), "x\n").unwrap();
         }
         synchroniser(&racine, "notes: v1").unwrap();
@@ -1612,9 +1615,9 @@ mod tests {
         let espace = Depot { racine: racine.clone(), prefixe: "pro".into() };
         let jours = activite(&espace, &hier, demain).unwrap();
         let resume: Vec<Vec<&str>> = jours.iter().map(|j| j.chemins.iter().map(String::as_str).collect()).collect();
-        assert_eq!(resume, [["été \"1\".md"], ["neuve.md"]]);
+        assert_eq!(resume, [[ete], ["neuve.md"]]);
         assert_eq!(jours[1].jour, demain.to_string());
-        assert_eq!(activite(&seul, &hier, demain).unwrap()[0].chemins, ["autre.md", "pro/été \"1\".md"]);
+        assert_eq!(activite(&seul, &hier, demain).unwrap()[0].chemins, ["autre.md", ete_pro.as_str()]);
         // Une date qui n'en est pas une ne devient pas un argument de git.
         assert!(activite(&seul, "--output=x", demain).is_err());
     }

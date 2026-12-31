@@ -12,6 +12,7 @@
 - Note map: the whole space at a glance, then the notes that link to a note and the ones it links to, isolated notes and links that lead nowhere. Drag a note onto another one to link them.
 - Two more templates: "timeline", a server deployment planned to the minute whose times follow the start time, and "pentest", from the authorized scope to the report. See the [guide](docs/guide.en.md#templates).
 - Procedure template: it declares a value to fill in and no longer has a table of runs, since each run has its own note.
+- Settings: an abrupt shutdown of the device can no longer empty the file where Carnet keeps the list of spaces.
 - Android: the third trial version, [0.11.0-beta.1](https://github.com/cchopin/carnet/releases/tag/android-v0.11.0-beta.1), brings to phones everything added since 0.8.0, including themes to import and the new colored languages. It installs over the previous one.
 
 ## 0.10.1 - 2026-12-31
