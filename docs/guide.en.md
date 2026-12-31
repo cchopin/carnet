@@ -470,7 +470,7 @@ Cmd+Option+P, or "Present the note" in the View menu, shows the note full screen
 ![A note presented full screen, one slide per heading](captures/presentation-en.png)
 
 - The note is split at each heading of level 1 or 2. If it contains rules (`---`, with an empty line before), it is split at these rules, and only there.
-- Arrows, Space or a click go forward; the left arrow or a click on the left edge go back; Home and End go to either end; Esc leaves.
+- Arrows, Space or a click go forward; the left arrow or a click on the left edge go back; Home and End go to either end; Esc leaves. On a phone, tap the screen or swipe it.
 - The text adapts to the height of the screen. Tables, colored code, images and diagrams show as in the note.
 
 ### History of a note

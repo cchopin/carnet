@@ -13,6 +13,7 @@
 - Deux modèles de plus : « chronogramme », un déploiement de serveur minuté dont les heures suivent l'heure de départ, et « pentest », du périmètre autorisé à la restitution. Voir le [guide](docs/guide.md#modèles).
 - Modèle de procédure : il déclare une valeur à remplir et n'a plus de tableau des déroulements, chaque déroulement ayant sa note.
 - Réglages : un arrêt brutal de l'appareil ne peut plus vider le fichier où Carnet range la liste des espaces.
+- Tableaux : dans une fenêtre étroite ou sur un téléphone, un tableau large défile dans son cadre au lieu d'élargir toute la note.
 - Android : la troisième version d'essai, [0.11.0-beta.1](https://github.com/cchopin/carnet/releases/tag/android-v0.11.0-beta.1), apporte sur téléphone tout ce qui est arrivé depuis la 0.8.0, dont les thèmes à importer et les nouveaux langages colorés. Elle s'installe par-dessus la précédente.
 
 ## 0.10.1 - 2026-12-31

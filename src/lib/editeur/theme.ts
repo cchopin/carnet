@@ -24,7 +24,8 @@ const base = EditorView.theme({
   "&": { height: "100%", fontSize: "15px", backgroundColor: "var(--fond)", backgroundImage: "var(--texture-page, none)", color: "var(--texte)", "--marge-note": "32px" },
   "&.cm-focused": { outline: "none" },
   ".cm-scroller": { fontFamily: "inherit", lineHeight: "1.6", overflow: "auto" },
-  ".cm-content": { maxWidth: "820px", margin: "0 auto", padding: "24px var(--marge-note) 40vh", caretColor: "var(--texte)" },
+  // Sans largeur minimale, un tableau large défile dans son cadre au lieu d'élargir toute la note.
+  ".cm-content": { minWidth: "0", maxWidth: "820px", margin: "0 auto", padding: "24px var(--marge-note) 40vh", caretColor: "var(--texte)" },
   ".cm-cursor": { borderLeftColor: "var(--texte)" },
   "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground": {
     backgroundColor: "var(--fond-actif)",

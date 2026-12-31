@@ -74,6 +74,18 @@
     pas();
   }
 
+  /** Au doigt, balayer vers la gauche avance, vers la droite recule. */
+  let doigt: { x: number; y: number } | null = null;
+  function poserDoigt(e: TouchEvent) {
+    doigt = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }
+  function leverDoigt(e: TouchEvent) {
+    if (!doigt) return;
+    const [dx, dy] = [e.changedTouches[0].clientX - doigt.x, e.changedTouches[0].clientY - doigt.y];
+    doigt = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) aller(rang + (dx < 0 ? 1 : -1));
+  }
+
   /** Donne à la diapositive la plus grande taille qui tient dans l'écran ; trop longue, elle défile. */
   function ajuster(zone: HTMLElement) {
     let echelle = 1.4;
@@ -128,7 +140,7 @@
 <div class="voile" class:repos={!commandes} role="presentation" onpointermove={remuer}>
   <div class="cadre" role="dialog" aria-modal="true" aria-label={tr("Présentation")} tabindex="-1">
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <div class="scene" bind:this={scene} onclick={surClic}>
+    <div class="scene" bind:this={scene} onclick={surClic} ontouchstart={poserDoigt} ontouchend={leverDoigt}>
       {#if diapos.length > 0}
         <div class="diapo rendu-note" class:ouverture={estOuverture(diapos[rang])} aria-live="polite" use:montrer={diapos[rang]}></div>
       {/if}
@@ -172,6 +184,7 @@
     height: 100%;
     display: flex;
     overflow-y: auto;
+    touch-action: pan-y pinch-zoom;
     padding: 12px 7vw;
   }
   .diapo {

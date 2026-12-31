@@ -468,7 +468,7 @@ Cmd+Option+P, ou « Présenter la note » dans le menu Affichage, montre la note
 ![Une note présentée en plein écran, une diapositive par titre](captures/presentation.png)
 
 - La note est découpée à chaque titre de niveau 1 ou 2. Si elle contient des filets (`---`, avec une ligne vide avant), elle est découpée à ces filets, et à eux seuls.
-- Flèches, Espace ou un clic avancent ; flèche gauche ou un clic sur le bord gauche reculent ; Début et Fin vont aux extrémités ; Échap quitte.
+- Flèches, Espace ou un clic avancent ; flèche gauche ou un clic sur le bord gauche reculent ; Début et Fin vont aux extrémités ; Échap quitte. Sur un téléphone, touchez l'écran ou balayez-le.
 - Le texte s'adapte à la hauteur de l'écran. Tableaux, code coloré, images et diagrammes s'affichent comme dans la note.
 
 ### Historique d'une note

@@ -20,6 +20,7 @@ gantt
     title Server deployment
     dateFormat YYYY-MM-DD HH:mm
     axisFormat %H:%M
+    tickInterval 30minute
     section Preparation
     Backup                  :a1, {{date}} 20:00, 20m
     Server creation         :a2, after a1, 15m
