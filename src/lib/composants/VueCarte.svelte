@@ -98,7 +98,7 @@
   function cadrer() {
     if (places.size === 0 || largeur === 0) return;
     // Marges en pixels d'écran : la place des pastilles, ou celle des noms sous les notes.
-    const [cotes, haut] = mode === "voisines" ? [empile ? 60 : 24, 24] : [100, 34];
+    const [cotes, haut] = mode === "voisines" ? [empile ? 60 : 52, 24] : [100, 34];
     const demi = mode === "voisines" ? LARGEUR_PASTILLE / 2 : 0;
     const xs = [...places.values()].map((p) => p.x);
     const ys = [...places.values()].map((p) => p.y);

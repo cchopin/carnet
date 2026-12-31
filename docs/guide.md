@@ -52,6 +52,8 @@ L'accueil s'affiche quand aucune note n'est ouverte. Le bouton « Accueil » de 
 - les notes ouvertes récemment et les favoris ;
 - **votre année** : un carré par jour, d'autant plus soutenu que vous avez écrit dans de nombreuses notes. Un clic sur un carré montre les notes de ce jour et propose d'en écrire le journal. Les flèches du clavier passent d'un jour à l'autre.
 
+![L'accueil : le journal du jour, une procédure en cours, deux actions pressées, les notes récentes et l'année en carrés](captures/page-accueil.png)
+
 Les carrés sont tirés de l'historique Git de l'espace, sur votre ordinateur : rien de plus n'est enregistré. Une note renommée ou supprimée depuis n'y compte plus sous son ancien nom. Sur un téléphone, seuls les jours du journal sont comptés.
 
 ### Éditeur
@@ -345,6 +347,8 @@ F2 renomme l'élément sélectionné dans l'arborescence. Dans l'éditeur, F2 (o
 - **Citations sans lien** : sous les rétroliens, les lignes des autres notes de l'espace qui écrivent le titre de la note ouverte sans lien (casse et accents ignorés, hors blocs de code et adresses). « Lier » transforme la citation en lien `[[...]]` dans la note qui cite. Les titres de moins de trois caractères ne sont pas cherchés.
 - Renommer ou déplacer une note met à jour les liens qui la désignent. Renommer ou déplacer un dossier met à jour les liens écrits avec ce dossier (`[[Dossier/Titre]]`).
 
+![Le pointeur sur un lien montre le début de la note visée](captures/survol.png)
+
 Ces liens restent du texte ordinaire ailleurs : GitHub les affiche tels quels, entre crochets.
 
 ### Carte des notes
@@ -353,6 +357,8 @@ Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les
 
 **Ce qui relie deux notes.** Un trait veut dire une seule chose : l'une contient un lien `[[...]]` vers l'autre. Deux notes qui partagent un tag ou un dossier ne sont pas reliées pour autant. Un lien Markdown (`[texte](note.md)`) et un lien vers un autre espace (`[[perso:Courses]]`) ne tracent pas de trait non plus.
 
+![La carte autour d'une note : à gauche celle qui la cite, à droite les cinq qu'elle cite](captures/carte.png)
+
 **Pour relier deux notes**, au choix :
 
 - dans la note, tapez `[[`, choisissez l'autre note dans la liste, puis Entrée ;
@@ -360,6 +366,8 @@ Le bouton « Carte » de la barre latérale, ou Cmd+Option+C, montre comment les
 - dans les rétroliens, « Lier » change en lien une ligne qui cite déjà le titre de la note (voir [Liens internes et rétroliens](#liens-internes-et-rétroliens)).
 
 **Ce que montre la carte :**
+
+![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](captures/carte-espace.png)
 
 - **Autour d'une note** : la note ouverte est au centre, celles qui la citent à gauche, celles qu'elle cite à droite. Dans une fenêtre étroite ou sur un téléphone, elles sont au-dessus et en dessous. « Un cran plus loin » ajoute les voisines de ces voisines. Un clic sur une note la met au centre ; un clic sur la note du centre l'ouvre.
 - **Tout l'espace** : toutes les notes reliées, d'autant plus grosses qu'elles ont de liens. Au-delà de 800 notes, seules les plus reliées sont affichées.
@@ -430,6 +438,8 @@ service: Spooler
 
 Pour la suivre, cliquez sur « Dérouler ». Remplissez `serveur` dans le formulaire de la copie : la procédure d'origine garde ses champs vides, prête pour la fois suivante. Le panneau propose alors quatre étapes, celles du retour arrière restant à part.
 
+![Une procédure en cours : l'étape 3 sur 5, sa commande déjà remplie, et le formulaire des valeurs](captures/procedure.png)
+
 **Comment ça marche**
 
 - **Les étapes** sont les lignes numérotées (`1.`) et les cases à cocher. Ce qui suit une étape en fait partie, jusqu'à la suivante ou au prochain titre. Une section « Retour arrière » ou « Annulation » est gardée, mais ses étapes ne sont pas comptées.
@@ -443,6 +453,8 @@ Vous pouvez fermer Carnet en cours de route : la procédure se retrouve sur l'[a
 ### Présentation
 
 Cmd+Option+P, ou « Présenter la note » dans le menu Affichage, montre la note en plein écran, une diapositive à la fois, aux couleurs de votre thème.
+
+![Une note présentée en plein écran, une diapositive par titre](captures/presentation.png)
 
 - La note est découpée à chaque titre de niveau 1 ou 2. Si elle contient des filets (`---`, avec une ligne vide avant), elle est découpée à ces filets, et à eux seuls.
 - Flèches, Espace ou un clic avancent ; flèche gauche ou un clic sur le bord gauche reculent ; Début et Fin vont aux extrémités ; Échap quitte.

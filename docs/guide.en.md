@@ -54,6 +54,8 @@ The home page shows when no note is open. The "Home" button in the sidebar or Cm
 - recently opened notes and favorites;
 - **your year**: one square per day, stronger when you wrote in many notes. Click a square to see the notes of that day and, if you like, write its journal. The arrow keys move from day to day.
 
+![The home page: today's journal, a procedure in progress, two pressing actions, recent notes and the year in squares](captures/page-accueil-en.png)
+
 The squares come from the Git history of the space, on your computer: nothing more is recorded. A note renamed or deleted since no longer counts under its old name. On a phone, only journal days are counted.
 
 ### Editor
@@ -347,6 +349,8 @@ F2 renames the item selected in the tree. In the editor, F2 (or a double-click o
 - **Unlinked mentions**: below the backlinks, the lines of the other notes of the space that write the title of the open note without a link (ignoring case and accents, outside code blocks and addresses). "Link" turns the mention into a `[[...]]` link in the note that mentions it. Titles of fewer than three characters are not searched.
 - Renaming or moving a note updates the links that refer to it. Renaming or moving a folder updates the links written with that folder (`[[Folder/Title]]`).
 
+![The pointer on a link shows the beginning of the note it leads to](captures/survol-en.png)
+
 These links remain ordinary text elsewhere: GitHub shows them as they are, between brackets.
 
 ### Note map
@@ -355,6 +359,8 @@ The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the spa
 
 **What links two notes.** A line means one thing only: one of the notes contains a `[[...]]` link to the other. Two notes that share a tag or a folder are not linked for that reason. A Markdown link (`[text](note.md)`) and a link to another space (`[[home:Shopping]]`) draw no line either.
 
+![The map around a note: on the left the one that links to it, on the right the five it links to](captures/carte-en.png)
+
 **To link two notes**, choose one:
 
 - in the note, type `[[`, pick the other note in the list, then press Enter;
@@ -362,6 +368,8 @@ The "Map" button in the sidebar, or Cmd+Option+C, shows how the notes of the spa
 - in the backlinks, "Link" turns a line that already mentions the title of the note into a link (see [Internal links and backlinks](#internal-links-and-backlinks)).
 
 **What the map shows:**
+
+![The map of a whole space: linked notes, one in red with a late action, and isolated notes on the right](captures/carte-espace-en.png)
 
 - **Around a note**: the open note is in the center, the notes that link to it on the left, the notes it links to on the right. In a narrow window or on a phone, they are above and below. "One step further" adds the neighbors of these neighbors. Click a note to center it; click the centered note to open it.
 - **Whole space**: every linked note, larger when it has more links. Beyond 800 notes, only the most linked ones are shown.
@@ -432,6 +440,8 @@ service: Spooler
 
 To follow it, click "Run". Fill in `server` in the form of the copy: the original procedure keeps its empty fields, ready for next time. The panel then offers four steps, those of the rollback being kept apart.
 
+![A procedure in progress: step 3 of 5, its command already filled in, and the form with the values](captures/procedure-en.png)
+
 **How it works**
 
 - **Steps** are numbered lines (`1.`) and checkboxes. What follows a step belongs to it, until the next one or the next heading. A "Rollback" section is kept, but its steps are not counted.
@@ -445,6 +455,8 @@ You can close Carnet halfway: the procedure is waiting on the [home page](#home)
 ### Presentation
 
 Cmd+Option+P, or "Present the note" in the View menu, shows the note full screen, one slide at a time, in the colors of your theme.
+
+![A note presented full screen, one slide per heading](captures/presentation-en.png)
 
 - The note is split at each heading of level 1 or 2. If it contains rules (`---`, with an empty line before), it is split at these rules, and only there.
 - Arrows, Space or a click go forward; the left arrow or a click on the left edge go back; Home and End go to either end; Esc leaves.

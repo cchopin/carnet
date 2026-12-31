@@ -52,6 +52,8 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 |---|---|
 | ![La palette de commandes propose des notes, des commandes et la création d'une note](docs/captures/palette.png) | ![Le panneau des rétroliens liste les notes qui citent la note ouverte](docs/captures/retroliens.png) |
 
+![La carte de tout un espace : les notes reliées, une note en rouge dont une action est en retard, et les notes isolées à droite](docs/captures/carte-espace.png)
+
 ### Suivre ce qui est à faire
 
 - **Accueil** : le journal du jour, ce qui presse, les procédures en cours et votre année en carrés.
@@ -62,6 +64,10 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 - **Compte rendu par mail** préparé à partir de la note.
 - **Journal quotidien** (Cmd+J), avec un calendrier pour ouvrir ou créer la note d'une autre date, et **capture rapide** depuis la barre de menus, pour noter une idée sans ouvrir la fenêtre.
 - **Modèles** de notes, par dossier si besoin : onze sont fournis (réunion, incident, décision, projet, procédure...).
+
+| L'accueil : votre journée, et votre année en carrés | Une procédure, déroulée étape par étape |
+|---|---|
+| ![L'accueil : le journal du jour, une procédure en cours, deux actions pressées, les notes récentes et l'année en carrés](docs/captures/page-accueil.png) | ![Une procédure en cours : l'étape 3 sur 5, sa commande déjà remplie, et le formulaire des valeurs](docs/captures/procedure.png) |
 
 ![La vue des actions ouvertes : chaque case non cochée avec sa personne, son échéance et sa note](docs/captures/actions.png)
 

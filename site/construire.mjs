@@ -363,6 +363,11 @@ function documentation(page) {
       link({ href, tokens }) {
         return `<a href="${ech(lien(href, page.source))}">${this.parser.parseInline(tokens)}</a>`;
       },
+      image({ href, text }) {
+        const nom = /^(?:\.\/)?captures\/([\w-]+)\.png$/.exec(href)?.[1];
+        if (!nom) throw new Error(`${page.source} : image hors de docs/captures, ${href}`);
+        return image([nom, text], "(min-width: 900px) 760px, 92vw");
+      },
       html({ text }) {
         return ech(text);
       },

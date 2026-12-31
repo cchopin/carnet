@@ -53,6 +53,8 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 |---|---|
 | ![The command palette offers notes, commands and the creation of a note](docs/captures/palette-en.png) | ![The backlinks panel lists the notes that mention the open note](docs/captures/retroliens-en.png) |
 
+![The map of a whole space: linked notes, one in red with a late action, and isolated notes on the right](docs/captures/carte-espace-en.png)
+
 ### Keep track of what is to be done
 
 - **Home**: today's journal, what is pressing, procedures in progress and your year in squares.
@@ -63,6 +65,10 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 - **Email summary** prepared from the note.
 - **Daily journal** (Cmd+J), with a calendar to open or create the note of another date, and **quick capture** from the menu bar, to write down an idea without opening the window.
 - Note **templates**, per folder if needed: eleven are built in (meeting, incident, decision, project, procedure...).
+
+| Home: your day, and your year in squares | A procedure, run step by step |
+|---|---|
+| ![The home page: today's journal, a procedure in progress, two pressing actions, recent notes and the year in squares](docs/captures/page-accueil-en.png) | ![A procedure in progress: step 3 of 5, its command already filled in, and the form with the values](docs/captures/procedure-en.png) |
 
 ![The open actions view: each unchecked box with its person, its due date and its note](docs/captures/actions-en.png)
 
