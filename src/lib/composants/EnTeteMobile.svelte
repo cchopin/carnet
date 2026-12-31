@@ -2,14 +2,16 @@
   import { tr } from "../langue";
   import { nomDeBase, titre } from "../chemins";
   import { ecran } from "../ecran.svelte";
-  import { etat, ongletActif, ouvrirPalette, pont, renommerChemin, renommerNoteOuverte } from "../etat.svelte";
+  import { etat, ongletActif, ouvrirPalette, pont, renommerChemin, renommerNoteOuverte, type VueEspace } from "../etat.svelte";
   import { appelerLeClavier } from "../clavier";
   import Icone from "./Icone.svelte";
   import IndicateurSynchro from "./IndicateurSynchro.svelte";
 
+  const VUES: Record<VueEspace, string> = { accueil: tr("Accueil"), actions: tr("Actions ouvertes"), tags: tr("Tags"), carte: tr("Carte des notes") };
+
   const onglet = $derived(ongletActif());
   const nom = $derived(
-    etat.vue === "actions" ? tr("Actions ouvertes") : etat.vue === "tags" ? tr("Tags") : onglet ? titre(nomDeBase(onglet.chemin)) : "",
+    etat.vue !== "notes" ? VUES[etat.vue] : onglet ? titre(nomDeBase(onglet.chemin)) : tr("Accueil"),
   );
   let annule = false;
 

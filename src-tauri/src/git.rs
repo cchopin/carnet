@@ -1182,6 +1182,52 @@ pub fn historique(racine: &Path, chemin: &str) -> Resultat<Vec<Version>> {
         .collect())
 }
 
+/// Notes écrites un jour donné.
+#[derive(Serialize, Debug, Clone, PartialEq)]
+pub struct Jour {
+    /// AAAA-MM-JJ, à l'heure de cet ordinateur.
+    pub jour: String,
+    pub chemins: Vec<String>,
+}
+
+/// Vrai pour une note que la barre latérale montre.
+fn est_note_visible(chemin: &str) -> bool {
+    chemin.to_lowercase().ends_with(".md") && crate::recherche::est_visible(chemin)
+}
+
+/// Notes écrites chaque jour depuis `depuis`, d'après les versions enregistrées. Celles qui ne le
+/// sont pas encore comptent pour `aujourdhui`. Un espace sans historique n'a aucun jour.
+pub fn activite(depot: &Depot, depuis: &str, aujourdhui: chrono::NaiveDate) -> Resultat<Vec<Jour>> {
+    let depuis = chrono::NaiveDate::parse_from_str(depuis, "%Y-%m-%d")
+        .map_err(|_| Erreur::message(format!("date de journal invalide : {depuis}")))?;
+    let racine = depot.racine.as_path();
+    if !est_depot(racine) || !a_des_commits(racine)? {
+        return Ok(Vec::new());
+    }
+    let dossier = if depot.prefixe.is_empty() { "." } else { depot.prefixe.as_str() };
+    let mut jours: std::collections::BTreeMap<String, std::collections::BTreeSet<String>> = Default::default();
+    let mut compter = |jour: &str, chemin: &str| {
+        let chemin = depot.sortant(chemin);
+        if est_note_visible(&chemin) {
+            jours.entry(jour.to_string()).or_default().insert(chemin);
+        }
+    };
+    let limite = format!("--since={depuis} 00:00");
+    let args = ["log", "-z", "--no-renames", "--name-only", "--date=format-local:%Y-%m-%d", "--format=%x1e%ad%x1f", &limite, "HEAD", "--", dossier];
+    let sortie = git(racine, &args)?;
+    if !sortie.ok {
+        return Err(Erreur::message(expliquer(&sortie.stderr)));
+    }
+    for bloc in String::from_utf8_lossy(&sortie.stdout).split('\u{1e}') {
+        let Some((jour, fichiers)) = bloc.split_once('\u{1f}') else { continue };
+        fichiers.split('\0').for_each(|f| compter(jour, f.trim_start_matches('\n')));
+    }
+    let enregistrer = git(racine, &["ls-files", "-z", "--modified", "--others", "--exclude-standard", "--", dossier])?;
+    let jour = aujourdhui.format("%Y-%m-%d").to_string();
+    liste_z(&enregistrer).iter().for_each(|f| compter(&jour, f));
+    Ok(jours.into_iter().map(|(jour, chemins)| Jour { jour, chemins: chemins.into_iter().collect() }).collect())
+}
+
 /// Texte d'une note dans une version donnée, déchiffré si l'espace est chiffré.
 pub fn contenu_version(racine: &Path, commit: &str, chemin: &str) -> Resultat<String> {
     fichiers::resoudre(racine, chemin)?;
@@ -1547,6 +1593,30 @@ mod tests {
         assert!(contenu_version(racine, "HEAD; rm -rf", "autre.md").is_err());
         assert!(contenu_version(racine, &versions[0].commit, "absente.md").is_err());
         assert!(historique(racine, "../ailleurs.md").is_err());
+    }
+
+    #[test]
+    fn l_activite_compte_les_notes_de_chaque_jour() {
+        let d = tempfile::tempdir().unwrap();
+        let racine = d.path().canonicalize().unwrap();
+        let demain = chrono::Local::now().date_naive() + chrono::Days::new(1);
+        let hier = (demain - chrono::Days::new(2)).to_string();
+        let seul = Depot { racine: racine.clone(), prefixe: String::new() };
+        assert_eq!(activite(&seul, &hier, demain).unwrap(), []);
+        fs::create_dir_all(racine.join("pro/.carnet/modeles")).unwrap();
+        for nom in ["pro/été \"1\".md", "pro/.carnet/modeles/m.md", "pro/image.png", "autre.md"] {
+            fs::write(racine.join(nom), "x\n").unwrap();
+        }
+        synchroniser(&racine, "notes: v1").unwrap();
+        fs::write(racine.join("pro/neuve.md"), "x\n").unwrap();
+        let espace = Depot { racine: racine.clone(), prefixe: "pro".into() };
+        let jours = activite(&espace, &hier, demain).unwrap();
+        let resume: Vec<Vec<&str>> = jours.iter().map(|j| j.chemins.iter().map(String::as_str).collect()).collect();
+        assert_eq!(resume, [["été \"1\".md"], ["neuve.md"]]);
+        assert_eq!(jours[1].jour, demain.to_string());
+        assert_eq!(activite(&seul, &hier, demain).unwrap()[0].chemins, ["autre.md", "pro/été \"1\".md"]);
+        // Une date qui n'en est pas une ne devient pas un argument de git.
+        assert!(activite(&seul, "--output=x", demain).is_err());
     }
 
     #[test]

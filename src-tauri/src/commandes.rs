@@ -408,6 +408,17 @@ pub fn creer_note(
     Ok(chemin)
 }
 
+/// Range la copie datée d'une procédure dans un dossier « Déroulements », à côté d'elle.
+#[tauri::command(async)]
+pub fn creer_deroulement(etat: State<'_, Etat>, espace: String, procedure: String, nom: String, contenu: String) -> Resultat<String> {
+    let racine = etat.racine(&espace)?;
+    let dossier = crate::deroulements::dossier(&racine, &procedure);
+    fichiers::creer_dossiers(&racine, &dossier)?;
+    let chemin = fichiers::creer_note(&racine, &dossier, &nom)?;
+    fichiers::ecrire(&racine, &chemin, &contenu)?;
+    Ok(chemin)
+}
+
 /// Renomme ou déplace, puis remet d'aplomb ce qui désignait l'ancien chemin : liens `[[...]]`
 /// vers une note, modèle par défaut d'un dossier.
 fn deplacer_en_suivant(
@@ -1133,6 +1144,25 @@ pub fn lier_mention(
         .and_then(|index| index.lier_mention(&espace, &source, &texte, recherche::Passage::nouveau(ligne, debut, fin), &cible))
         .ok_or_else(|| Erreur::message("cette ligne a changé depuis, le lien n'a pas été créé"))?;
     ecrire_note(etat, espace, source, nouveau)
+}
+
+/// Déroulements de procédures en cours dans l'espace.
+#[tauri::command(async)]
+pub fn lister_deroulements(etat: State<'_, Etat>, espace: String) -> Vec<String> {
+    etat.index.read().map(|i| i.deroulements_en_cours(&espace)).unwrap_or_default()
+}
+
+/// Liens et tags de chaque note de l'espace, pour la carte.
+#[tauri::command(async)]
+pub fn liens_des_notes(etat: State<'_, Etat>, espace: String) -> Vec<recherche::NoteReliee> {
+    etat.index.read().map(|i| i.liens_des_notes(&espace)).unwrap_or_default()
+}
+
+/// Notes écrites chaque jour depuis une date (AAAA-MM-JJ), d'après l'historique de l'espace.
+/// Une simple lecture : elle n'attend pas la fin d'une synchronisation.
+#[tauri::command(async)]
+pub fn activite(etat: State<'_, Etat>, espace: String, depuis: String) -> Resultat<Vec<git::Jour>> {
+    git::activite(&etat.depot(&espace)?, &depuis, chrono::Local::now().date_naive())
 }
 
 #[tauri::command(async)]

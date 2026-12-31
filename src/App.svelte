@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tr } from "./lib/langue";
   import { onMount } from "svelte";
+  import Accueil from "./lib/composants/Accueil.svelte";
   import ApercuSurvol from "./lib/composants/ApercuSurvol.svelte";
   import BarreEcriture from "./lib/composants/BarreEcriture.svelte";
   import BarreEtat from "./lib/composants/BarreEtat.svelte";
@@ -30,8 +31,11 @@
   import MenuContextuel from "./lib/composants/MenuContextuel.svelte";
   import Onglets from "./lib/composants/Onglets.svelte";
   import Palette from "./lib/composants/Palette.svelte";
+  import PanneauDeroulement from "./lib/composants/PanneauDeroulement.svelte";
+  import Presentation from "./lib/composants/Presentation.svelte";
   import Recherche from "./lib/composants/Recherche.svelte";
   import Retroliens from "./lib/composants/Retroliens.svelte";
+  import VueCarte from "./lib/composants/VueCarte.svelte";
   import VueTags from "./lib/composants/VueTags.svelte";
   import VueActions from "./lib/composants/VueActions.svelte";
   import { suivreAppuisLongs } from "./lib/appui-long";
@@ -41,6 +45,9 @@
   import { mobile } from "./lib/plateforme";
   import { suivreRetour } from "./lib/retour";
   import { demarrer, synchro } from "./lib/synchro.svelte";
+
+  // Sans note ouverte, la page d'accueil tient lieu d'écran vide.
+  const accueil = $derived(etat.vue === "accueil" || (etat.vue === "notes" && etat.actif === null));
 
   onMount(() => {
     void initialiser().then(demarrer);
@@ -86,13 +93,16 @@
     <main class:cache={ecran.etroit && ecran.liste}>
       {#if ecran.etroit}<EnTeteMobile />{:else}<Onglets />{/if}
       <!-- L'éditeur reste monté sous la vue des actions : il garde l'état des onglets. -->
-      <div class="notes" class:cache={etat.vue !== "notes"}>
+      <div class="notes" class:cache={etat.vue !== "notes" || accueil}>
         {#if !ecran.etroit}<FilAriane />{/if}
+        <PanneauDeroulement />
         <Editeur />
         <Retroliens />
         {#if mobile && etat.actif !== null}<BarreEcriture />{/if}
         {#if !ecran.etroit}<BarreEtat />{/if}
       </div>
+      {#if accueil}<Accueil />{/if}
+      {#if etat.vue === "carte"}<VueCarte />{/if}
       {#if etat.vue === "actions"}<VueActions />{/if}
       {#if etat.vue === "tags"}<VueTags />{/if}
     </main>
@@ -100,6 +110,7 @@
 {/if}
 
 <ApercuSurvol />
+{#if etat.presentation}<Presentation />{/if}
 {#if etat.menu}<MenuContextuel />{/if}
 {#if etat.dialogueEspace}<DialogueEspace />{/if}
 {#if etat.dialogueCapture}<DialogueCapture />{/if}

@@ -10,8 +10,11 @@ The menu Help > "Keyboard shortcuts" shows the full list in the app. Here are th
 | Cmd+Shift+J | Journal for a date |
 | Cmd+Shift+F | Search the notes |
 | Cmd+F | Find in the note |
+| Cmd+Shift+D | Home |
 | Cmd+Shift+A | Open actions |
 | Cmd+Shift+T | Tags |
+| Cmd+Option+C | Note map |
+| Cmd+Option+P | Present the note |
 | Cmd+Shift+B | Backlinks of the open note |
 | Cmd+Shift+H | History of the open note |
 | Cmd+Shift+S | Sync now |

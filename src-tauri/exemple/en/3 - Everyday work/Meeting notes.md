@@ -17,4 +17,4 @@ The note [[Atlas check-in]] shows what a filled-in meeting note looks like. From
 - [ ] Press Cmd+Shift+M and look at the note created
 - [ ] Write a decision in it, and an action with a person and a date
 
-Next: [[Tables]].
+Next: [[Procedures]].

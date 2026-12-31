@@ -26,6 +26,8 @@
     voirModele,
     nouveauDossier,
     nouvelleNote,
+    basculerVue,
+    type VueEspace,
     ongletActif,
     ouvrirNote,
   } from "../etat.svelte";
@@ -74,9 +76,10 @@
     menuEspaces(cadre.left, cadre.bottom + 4);
   }
 
-  function basculerVue(vue: "actions" | "tags") {
+  function afficherVue(vue: VueEspace) {
     // Depuis la liste d'un téléphone, le bouton mène toujours à la vue.
-    etat.vue = etat.vue === vue && !ecran.etroit ? "notes" : vue;
+    if (ecran.etroit) etat.vue = vue;
+    else basculerVue(vue);
     ecran.liste = false;
   }
 </script>
@@ -106,6 +109,10 @@
     </button>
   {/if}
 
+  <button class="raccourci" class:actif={etat.vue === "accueil" || (etat.vue === "notes" && etat.actif === null)} title={tr("Votre journée et votre année (Cmd+Maj+D)")} onclick={() => afficherVue("accueil")}>
+    <Icone nom="maison" taille={15} />
+    {tr("Accueil")}
+  </button>
   <button class="raccourci" title={tr("Recherche dans toutes les notes (Cmd+Maj+F)")} onclick={() => commande("rechercher")}>
     <Icone nom="loupe" taille={15} />
     {tr("Rechercher")}
@@ -134,7 +141,7 @@
     class="raccourci"
     class:actif={etat.vue === "actions"}
     title={tr("Toutes les cases non cochées (Cmd+Maj+A)")}
-    onclick={() => basculerVue("actions")}
+    onclick={() => afficherVue("actions")}
   >
     <Icone nom="coche" taille={15} />
     {tr("Actions ouvertes")}
@@ -148,10 +155,20 @@
     class="raccourci"
     class:actif={etat.vue === "tags"}
     title={tr("Notes par tag (Cmd+Maj+T)")}
-    onclick={() => basculerVue("tags")}
+    onclick={() => afficherVue("tags")}
   >
     <Icone nom="tag" taille={15} />
     {tr("Tags")}
+  </button>
+
+  <button
+    class="raccourci"
+    class:actif={etat.vue === "carte"}
+    title={tr("Qui cite qui, notes isolées, liens sans note (Cmd+Option+C)")}
+    onclick={() => afficherVue("carte")}
+  >
+    <Icone nom="reseau" taille={15} />
+    {tr("Carte")}
   </button>
 
   {#if etat.favoris.length > 0}

@@ -13,6 +13,8 @@ import { blocMermaid, type NomModele } from "./editeur/mermaid-modeles";
 import { blocRepliable } from "./editeur/repliable";
 import type { EntreeMenu } from "./editeur/tableau";
 import { aplatir, compterDues, jour } from "./actions";
+import { ajouterLien } from "./carte";
+import { type Changement, etapesDe, estDeroulement, nomDeroulement, preparerDeroulement, type Suivi } from "./deroulement";
 import { borneLargeur, LARGEUR_BARRE, ongletsAFermer, type Portee } from "./onglets";
 import { ajouterRecent, lireLieux, Parcours, type Lieu } from "./navigation";
 import { langueActuelle, tr, type ReglageLangue } from "./langue";
@@ -53,6 +55,9 @@ const CLE_LARGEUR = "largeur-barre";
 const CLE_RECENTS = "notes-recentes";
 const CLE_ONGLETS = "onglets-ouverts";
 const CLE_BARRE = "volet-lateral";
+
+/** Vues qui montrent un espace entier, à la place de la note. */
+export type VueEspace = "accueil" | "actions" | "tags" | "carte";
 
 export const etat = $state({
   pret: false,
@@ -98,8 +103,10 @@ export const etat = $state({
   dialoguePartage: false,
   /** Notes partagées par un lien, pour l'espace de la note ouverte. */
   partagees: { espace: null as string | null, chemins: [] as string[] },
-  /** Zone principale : les notes, ou la vue des actions ouvertes. */
-  vue: "notes" as "notes" | "actions" | "tags",
+  /** Zone principale : les notes, ou une vue de tout l'espace. */
+  vue: "notes" as "notes" | VueEspace,
+  /** La note ouverte est présentée en plein écran. */
+  presentation: false,
   /** Tag affiché dans la vue par tag. */
   tag: null as string | null,
   /** Tous les tags connus, pour l'autocomplétion. */
@@ -139,6 +146,8 @@ export const etat = $state({
   espaceReunions: null as string | null,
   erreur: null as string | null,
   sauvegardeEnErreur: false,
+  /** Avancement de la note active, si c'est le déroulement d'une procédure. */
+  deroulement: null as Suivi | null,
   /** Statistiques de la note active, tenues à jour par l'éditeur. */
   stats: { mots: 0, caracteres: 0 },
 });
@@ -151,6 +160,8 @@ export const pont = {
   /** Insère un bloc Markdown à l'emplacement du curseur de l'onglet actif. */
   insererBloc: (_bloc: string): void => {},
   remplacer: (_id: number, _texte: string): void => {},
+  /** Modifie la note affichée, comme une saisie : la modification s'annule et s'enregistre. */
+  modifier: (_changements: Changement[]): void => {},
   oublier: (_id: number): void => {},
   /** Place le curseur au début d'une ligne (numérotée à partir de 1) de l'onglet actif. */
   allerALigne: (_ligne: number): void => {},
@@ -962,6 +973,48 @@ export async function creerNoteNommee(nom: string) {
   await ouvrirA(espace, chemin, Number.MAX_SAFE_INTEGER);
 }
 
+// --- Carte des notes ---
+
+/** Ajoute dans la note `de` un lien vers la note `vers`, sous « Voir aussi ». */
+export async function lierNotes(espace: string, de: string, vers: string) {
+  const onglet = etat.onglets.find((o) => o.espace === espace && o.chemin === de);
+  if (onglet) await enregistrer(onglet.id);
+  const lien = annuaire(espace).ecrire(vers);
+  await essayer(async () => {
+    const texte = ajouterLien(await api.lireNote(espace, de), lien, tr("Voir aussi"));
+    await api.ecrireNote(espace, de, texte);
+    if (onglet) {
+      onglet.contenu = texte;
+      pont.remplacer(onglet.id, texte);
+    }
+    crochets.modification(espace);
+    await rafraichirNotes();
+  });
+}
+
+// --- Procédures ---
+
+/** Déroule la note ouverte : ses étapes sont copiées dans une note datée, à cocher une à une. */
+export async function deroulerProcedure() {
+  const onglet = ongletActif();
+  if (!onglet) return;
+  await enregistrer(onglet.id);
+  const texte = pont.texte(onglet.id) ?? onglet.contenu;
+  if (estDeroulement(texte)) return;
+  const nom = titre(onglet.chemin.slice(onglet.chemin.lastIndexOf("/") + 1));
+  const debut = new Date();
+  const copie = preparerDeroulement(texte, nom, annuaire(onglet.espace).ecrire(onglet.chemin), debut);
+  if (etapesDe(copie).length === 0) {
+    signaler(tr("Cette note n'a pas d'étape à dérouler : écrivez-les en liste numérotée (« 1. ») ou en cases à cocher."));
+    return;
+  }
+  const chemin = await essayer(() => api.creerDeroulement(onglet.espace, onglet.chemin, nomDeroulement(nom, debut), copie));
+  if (chemin === undefined) return;
+  crochets.modification(onglet.espace);
+  await rafraichirArbre();
+  await ouvrirNote(onglet.espace, chemin, true);
+}
+
 // --- Menus contextuels ---
 
 export function ouvrirMenu(x: number, y: number, entrees: EntreeMenu[]) {
@@ -1208,6 +1261,11 @@ export function commande(identifiant: string) {
 }
 
 /** Ce que fait chaque commande des menus et de la palette. */
+/** Affiche une vue de l'espace, ou revient aux notes si elle l'est déjà. */
+export function basculerVue(vue: VueEspace) {
+  etat.vue = etat.vue === vue ? "notes" : vue;
+}
+
 const COMMANDES: Record<string, () => void> = {
   "nouvelle-note": () => void nouvelleNote(),
   "nouveau-dossier": () => void nouveauDossier(),
@@ -1222,13 +1280,14 @@ const COMMANDES: Record<string, () => void> = {
     if (etat.actif !== null) void fermerOnglet(etat.actif);
   },
   "note-reunion": () => void noteReunion(),
-  "actions-ouvertes": () => {
-    etat.vue = etat.vue === "actions" ? "notes" : "actions";
+  accueil: () => basculerVue("accueil"),
+  carte: () => basculerVue("carte"),
+  presenter: () => {
+    if (etat.actif !== null) etat.presentation = true;
   },
+  "actions-ouvertes": () => basculerVue("actions"),
   "note-modele": () => ouvrirPalette({ genre: "depuis-modele" }),
-  tags: () => {
-    etat.vue = etat.vue === "tags" ? "notes" : "tags";
-  },
+  tags: () => basculerVue("tags"),
   retroliens: () => basculerRetroliens(),
   rechercher: () => {
     appelerLeClavier();
@@ -1272,6 +1331,7 @@ const COMMANDES: Record<string, () => void> = {
   },
   "note-precedente": () => void parcourir(-1),
   "note-suivante": () => void parcourir(1),
+  derouler: () => void deroulerProcedure(),
   historique: () => {
     if (etat.actif !== null) etat.dialogueHistorique = true;
   },

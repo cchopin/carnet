@@ -17,4 +17,4 @@ La note [[Point Atlas]] montre ce que donne une note de réunion remplie. Depuis
 - [ ] Faire Cmd+Maj+M et regarder la note créée
 - [ ] Y écrire une décision et une action avec une personne et une date
 
-Suite : [[Tableaux]].
+Suite : [[Procédures]].

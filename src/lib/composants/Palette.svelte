@@ -107,8 +107,10 @@
       simple(tr("Journal à une date..."), "journal-date", "Cmd Maj J"),
       simple(tr("Note de réunion"), "note-reunion", "Cmd Maj M"),
       simple(tr("Rechercher dans les notes"), "rechercher", "Cmd Maj F"),
+      simple(tr("Accueil"), "accueil", "Cmd Maj D"),
       simple(tr("Actions ouvertes"), "actions-ouvertes", "Cmd Maj A"),
       simple(tr("Tags"), "tags", "Cmd Maj T"),
+      simple(tr("Carte des notes"), "carte", "Cmd Option C"),
       { cle: "c:capture", genre: "Commande", libelle: tr("Capture rapide"), action: capturer },
       ...(ouverte
         ? [
@@ -149,6 +151,8 @@
                 : tr("Ajouter la note aux favoris"),
               "favori",
             ),
+            simple(tr("Dérouler la procédure"), "derouler"),
+            simple(tr("Présenter la note"), "presenter", "Cmd Option P"),
             simple(tr("Historique de la note"), "historique", "Cmd Maj H"),
             simple(tr("Exporter la note en HTML"), "exporter-html"),
             simple(tr("Exporter la note en PDF"), "exporter-pdf"),

@@ -1,5 +1,6 @@
 ---
 tags: [procedure]
+serveur:
 ---
 # {{titre}}
 
@@ -19,14 +20,8 @@ tags: [procedure]
 
 ## Vérifications
 
-- 
+- [ ] 
 
 ## Retour arrière
 
 1. 
-
-## Déroulements
-
-| Date | Environnement | Résultat | Remarques |
-|---|---|---|---|
-| {{date}} | | | |

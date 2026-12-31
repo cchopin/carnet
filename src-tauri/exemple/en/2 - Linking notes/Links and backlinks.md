@@ -21,6 +21,10 @@ The bottom of the window tells how many notes mention the open note. A click on 
 
 Below the backlinks, the "unlinked mentions" show the notes that write the title without brackets. The "Link" button turns them into links. The note [[Camille Martin]] talks about Project Atlas without linking it: so it appears there.
 
+## See without opening
+
+Rest the pointer on a link for a moment: the start of the note shows up. The note map (Cmd+Option+C) shows which notes link to this one, the ones it links to, and the notes that nothing links.
+
 ## When a note changes name
 
 Renaming or moving a note fixes the links that point to it in the whole space.

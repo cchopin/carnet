@@ -250,6 +250,10 @@ export const ecrireNote = (espace: string, chemin: string, contenu: string) =>
 export const creerNote = (espace: string, dossier: string, titre: string, modele: string | null = null) =>
   invoke<string>("creer_note", { espace, dossier, titre, modele });
 
+/** Range la copie datée d'une procédure à côté d'elle, dans un dossier « Déroulements ». Renvoie son chemin. */
+export const creerDeroulement = (espace: string, procedure: string, nom: string, contenu: string) =>
+  invoke<string>("creer_deroulement", { espace, procedure, nom, contenu });
+
 export interface Retrolien {
   /** Espace de la note qui cite : un autre que celui de la note citée pour `[[espace:note]]`. */
   espace: string;
@@ -293,6 +297,24 @@ export const mentions = (espace: string, chemin: string) => invoke<Mention[]>("m
 /** Dans la note `source`, la citation devient un lien vers la note `cible`. */
 export const lierMention = (espace: string, source: string, mention: Mention, cible: string) =>
   invoke<void>("lier_mention", { espace, source, ligne: mention.ligne, debut: mention.debut, fin: mention.fin, cible });
+/** Déroulements de procédures en cours dans l'espace. */
+export const listerDeroulements = (espace: string) => invoke<string[]>("lister_deroulements", { espace });
+
+/** Liens `[[...]]` et tags d'une note, tels qu'elle les écrit. */
+export interface NoteReliee {
+  chemin: string;
+  liens: { ligne: number; cible: string }[];
+  tags: string[];
+}
+export const liensDesNotes = (espace: string) => invoke<NoteReliee[]>("liens_des_notes", { espace });
+
+/** Notes écrites un jour donné (AAAA-MM-JJ). */
+export interface JourActif {
+  jour: string;
+  chemins: string[];
+}
+export const activite = (espace: string, depuis: string) => invoke<JourActif[]>("activite", { espace, depuis });
+
 export const listerTags = (espace: string | null) => invoke<TagCompte[]>("lister_tags", { espace });
 export const notesDuTag = (tag: string, espace: string | null) => invoke<NoteListee[]>("notes_du_tag", { tag, espace });
 export const listerModeles = (espace: string) => invoke<ModelesEspace>("lister_modeles", { espace });

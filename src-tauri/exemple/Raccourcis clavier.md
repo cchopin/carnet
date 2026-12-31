@@ -10,8 +10,11 @@ Le menu Aide > « Raccourcis clavier » affiche la liste complète dans l'applic
 | Cmd+Maj+J | Journal à une date |
 | Cmd+Maj+F | Rechercher dans les notes |
 | Cmd+F | Rechercher dans la note |
+| Cmd+Maj+D | Accueil |
 | Cmd+Maj+A | Actions ouvertes |
 | Cmd+Maj+T | Tags |
+| Cmd+Option+C | Carte des notes |
+| Cmd+Option+P | Présenter la note |
 | Cmd+Maj+B | Rétroliens de la note ouverte |
 | Cmd+Maj+H | Historique de la note ouverte |
 | Cmd+Maj+S | Synchroniser maintenant |

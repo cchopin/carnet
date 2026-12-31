@@ -50,7 +50,8 @@ describe("sécurité de l'interface", () => {
   it("n'ouvre une adresse dans le navigateur que depuis les endroits prévus", () => {
     // confidentialite.ts : une adresse fixe, celle de la page du dépôt.
     // VueActions.svelte : liens du texte d'une action, filtrés par `classerLien` comme dans l'éditeur.
-    const prevus = ["composants/Editeur.svelte", "composants/VueActions.svelte", "composants/DialoguePartage.svelte", "composants/DialogueMiseAJour.svelte", "composants/DialogueCompteRendu.svelte", "confidentialite.ts"];
+    // Presentation.svelte : liens d'une diapositive, filtrés de la même façon.
+    const prevus = ["composants/Presentation.svelte", "composants/Editeur.svelte", "composants/VueActions.svelte", "composants/DialoguePartage.svelte", "composants/DialogueMiseAJour.svelte", "composants/DialogueCompteRendu.svelte", "confidentialite.ts"];
     expect(fautifs(INTERFACE, /\bopenUrl\b|\bopenPath\b|window\.open\(/, prevus)).toEqual([]);
     // Un lien de note ne s'ouvre que s'il mène au web ou au mail.
     const liens = INTERFACE.find(([chemin]) => chemin.endsWith("editeur/liens.ts"))![1];
@@ -88,6 +89,7 @@ describe("sécurité de la configuration", () => {
       "core:default",
       "core:webview:allow-set-webview-zoom",
       "core:window:allow-destroy",
+      "core:window:allow-set-fullscreen",
       "core:window:allow-set-theme",
       "core:window:allow-start-dragging",
       "dialog:default",

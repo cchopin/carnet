@@ -9,6 +9,7 @@ use std::time::UNIX_EPOCH;
 
 use serde::Serialize;
 
+use crate::deroulements::{avancement, Avancement};
 use crate::liens::{self, Lien};
 
 const TAILLE_MAX: u64 = 2 * 1024 * 1024;
@@ -167,6 +168,14 @@ pub struct Retrolien {
     pub chemin: String,
     pub ligne: usize,
     pub texte: String,
+}
+
+/// Ce qu'une note apporte à la carte de son espace.
+#[derive(Serialize, Debug, PartialEq)]
+pub struct NoteReliee {
+    pub chemin: String,
+    pub liens: Vec<Lien>,
+    pub tags: Vec<String>,
 }
 
 /// Rétrolien avec l'espace de la note qui cite.
@@ -380,6 +389,24 @@ impl Index {
     /// Chemins des notes d'un espace.
     pub fn chemins(&self, espace: &str) -> Vec<String> {
         self.notes.keys().filter(|(e, _)| e == espace).map(|(_, c)| c.clone()).collect()
+    }
+
+    /// Liens écrits dans chaque note de l'espace, tels quels : l'interface sait déjà les résoudre.
+    pub fn liens_des_notes(&self, espace: &str) -> Vec<NoteReliee> {
+        self.notes
+            .iter()
+            .filter(|((e, _), _)| e == espace)
+            .map(|((_, chemin), note)| NoteReliee { chemin: chemin.clone(), liens: note.liens.clone(), tags: note.tags.clone() })
+            .collect()
+    }
+
+    /// Déroulements de procédures commencés et pas terminés.
+    pub fn deroulements_en_cours(&self, espace: &str) -> Vec<String> {
+        self.notes
+            .iter()
+            .filter(|((e, _), note)| e == espace && avancement(note.lignes.iter().map(|l| l.texte.as_str())) == Avancement::EnCours)
+            .map(|((_, chemin), _)| chemin.clone())
+            .collect()
     }
 
     /// Lignes des notes de l'espace dont un lien `[[...]]` désigne `chemin`.
@@ -909,5 +936,19 @@ mod tests {
         assert_eq!(i.taille(), 1);
         i.actualiser("e", d.path(), ".carnet/d.md");
         assert_eq!(i.taille(), 1);
+    }
+
+    #[test]
+    fn donne_les_liens_et_les_deroulements_d_un_espace() {
+        let mut index = Index::default();
+        index.definir("e", "a.md", "voir [[B]] et [[absente]]\n#sql", 0);
+        index.definir("e", "d.md", "---\ntype: run\n---\n[[a]]", 0);
+        index.definir("e", "f.md", "---\ntype: run\nend: 2026-12-31 14:00\n---\n", 0);
+        index.definir("autre", "x.md", "---\ntype: run\n---\n", 0);
+        let notes = index.liens_des_notes("e");
+        assert_eq!(notes.len(), 3);
+        assert_eq!(notes[0].liens.iter().map(|l| (l.ligne, l.cible.as_str())).collect::<Vec<_>>(), [(1, "B"), (1, "absente")]);
+        assert_eq!(notes[0].tags, ["sql"]);
+        assert_eq!(index.deroulements_en_cours("e"), ["d.md"]);
     }
 }

@@ -125,7 +125,7 @@ fn separer(brut: &str) -> (&str, &str) {
     }
 }
 
-#[derive(Debug, PartialEq, Clone)]
+#[derive(serde::Serialize, Debug, PartialEq, Clone)]
 pub struct Lien {
     /// Numéro de ligne, à partir de 1.
     pub ligne: usize,

@@ -21,6 +21,7 @@ When you no longer need it, the name of the space at the top of the sidebar offe
 - [[Journal and quick capture]]: today's note, and the idea written down in two seconds.
 - [[Templates]]: prefilled notes, per folder if you like.
 - [[Meeting notes]]: the note created from the calendar.
+- [[Procedures]]: steps to follow one by one, with values to fill in.
 
 ## Formatting
 

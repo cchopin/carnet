@@ -1,5 +1,6 @@
 ---
 tags: [procedure]
+server:
 ---
 # {{titre}}
 
@@ -19,14 +20,8 @@ tags: [procedure]
 
 ## Checks
 
-- 
+- [ ] 
 
 ## Rollback
 
 1. 
-
-## Runs
-
-| Date | Environment | Result | Remarks |
-|---|---|---|---|
-| {{date}} | | | |

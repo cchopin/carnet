@@ -34,7 +34,7 @@ macro_rules! notes {
 }
 
 /// Notes de l'espace, par chemin relatif. Les dossiers numérotés donnent l'ordre de lecture.
-pub fn notes(langue: Langue) -> [(&'static str, &'static str); 28] {
+pub fn notes(langue: Langue) -> [(&'static str, &'static str); 29] {
     if langue == Langue::En {
         return notes![
             "en/";
@@ -49,6 +49,7 @@ pub fn notes(langue: Langue) -> [(&'static str, &'static str); 28] {
             "3 - Everyday work/Journal and quick capture.md",
             "3 - Everyday work/Templates.md",
             "3 - Everyday work/Meeting notes.md",
+            "3 - Everyday work/Procedures.md",
             "4 - Formatting/Tables.md",
             "4 - Formatting/Code blocks.md",
             "4 - Formatting/Diagrams.md",
@@ -81,6 +82,7 @@ pub fn notes(langue: Langue) -> [(&'static str, &'static str); 28] {
         "3 - Travailler au quotidien/Journal et capture rapide.md",
         "3 - Travailler au quotidien/Modèles.md",
         "3 - Travailler au quotidien/Notes de réunion.md",
+        "3 - Travailler au quotidien/Procédures.md",
         "4 - Mettre en forme/Tableaux.md",
         "4 - Mettre en forme/Blocs de code.md",
         "4 - Mettre en forme/Diagrammes.md",

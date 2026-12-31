@@ -21,6 +21,7 @@ Quand vous n'en aurez plus besoin, le nom de l'espace en haut de la barre latér
 - [[Journal et capture rapide]] : la note du jour, et l'idée notée en deux secondes.
 - [[Modèles]] : des notes préremplies, par dossier si vous voulez.
 - [[Notes de réunion]] : la note créée à partir du calendrier.
+- [[Procédures]] : des étapes à suivre une à une, avec leurs valeurs à remplir.
 
 ## Mettre en forme
 

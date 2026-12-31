@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { touches, tr } from "../langue";
+  import { tr } from "../langue";
   import { ecrireLargeurs, lireLargeurs } from "../tableaux/largeurs";
   import { defaultKeymap, history, historyKeymap, indentWithTab, undo } from "@codemirror/commands";
   import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
@@ -13,11 +13,12 @@
   import { onMount, untrack } from "svelte";
   import * as api from "../api";
   import { dossierParent } from "../chemins";
-  import { ecran } from "../ecran.svelte";
   import { mobile } from "../plateforme";
   import { actualiserApercu, apercu } from "../editeur/apercu";
   import { clavierCode } from "../editeur/clavier-code";
   import { completion } from "../editeur/completion";
+  import { heuresDesCases } from "../editeur/deroulement";
+  import { suivre } from "../deroulement";
   import { titreDe } from "../editeur/liens-internes";
   import { imageCollee, nomImage, nomPiece, preparerImage, separerDeLaSuite } from "../editeur/images";
   import { langageDuBloc } from "../editeur/langages";
@@ -36,7 +37,6 @@
     etat,
     informer,
     marquerModifie,
-    nouvelleNote,
     ouvrirLienInterne,
     ouvrirMenu,
     ouvrirNote,
@@ -44,7 +44,6 @@
     pont,
     signaler,
     viser, garderOnglet } from "../etat.svelte";
-  import Icone from "./Icone.svelte";
   import { tableauColle } from "../tableaux/coller";
   import { formater } from "../tableaux/modele";
 
@@ -216,6 +215,7 @@
       tags: () => etat.tags,
     }),
     trous,
+    heuresDesCases,
     annoncer.of(informer),
     // Après les suggestions : Entrée valide d'abord celle qui est affichée.
     clavierCode,
@@ -313,12 +313,19 @@
       },
     }),
     EditorView.updateListener.of((maj) => {
-      if (maj.docChanged) etat.stats = statistiques(maj.state.doc.toString());
+      if (maj.docChanged) mesurer(maj.state);
       if (!maj.docChanged || courant === null) return;
       if (maj.transactions.every((t) => t.annotation(externe))) return;
       marquerModifie(courant);
     }),
   ];
+
+  /** Tient à jour ce que les autres composants montrent de la note affichée. */
+  function mesurer(etatEditeur: EditorState) {
+    const texte = etatEditeur.doc.toString();
+    etat.stats = statistiques(texte);
+    etat.deroulement = suivre(texte);
+  }
 
   const MARQUES: Record<string, Marque> = { gras: "**", italique: "*", code: "`", barre: "~~" };
 
@@ -341,6 +348,9 @@
       } else {
         etats.set(id, creerEtat(texte, id));
       }
+    };
+    pont.modifier = (changements) => {
+      if (vue && courant !== null) vue.dispatch({ changes: changements, userEvent: "input" });
     };
     pont.normaliser = (id) => {
       if (id === courant && vue) {
@@ -440,7 +450,7 @@
     defilements.delete(id);
     // La marge garde l'espace du haut de la page au-dessus de la première ligne.
     vue.dispatch({ effects: defilement ?? EditorView.scrollIntoView(0, { y: "start", yMargin: 200 }) });
-    etat.stats = statistiques(vue.state.doc.toString());
+    mesurer(vue.state);
     // Sur un écran tactile, le clavier cacherait la moitié d'une note qu'on veut d'abord lire.
     if (!mobile) vue.focus();
   });
@@ -448,27 +458,6 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="editeur" class:masque={etat.actif === null} bind:this={hote} onmousedown={() => garderOnglet()}></div>
-{#if etat.actif === null}
-  <div class="vide">
-    <span class="logo"><Icone nom="carnet" taille={30} /></span>
-    <h2>{tr("Aucune note ouverte")}</h2>
-    <p>{tr("Choisissez une note dans la barre latérale ou commencez-en une nouvelle.")}</p>
-    <button class="principal" onclick={() => void nouvelleNote()}>{tr("Nouvelle note")}</button>
-    {#if !ecran.etroit}<dl>
-      <dt><kbd>{touches("Cmd")}</kbd> <kbd>K</kbd></dt>
-      <dd>{tr("Palette de commandes")}</dd>
-      <dt><kbd>{touches("Cmd")}</kbd> <kbd>N</kbd></dt>
-      <dd>{tr("Nouvelle note")}</dd>
-      <dt><kbd>{touches("Cmd")}</kbd> <kbd>{touches("Maj")}</kbd> <kbd>N</kbd></dt>
-      <dd>{tr("Nouveau dossier")}</dd>
-      <dt><kbd>{touches("Cmd")}</kbd> <kbd>{touches("Option")}</kbd> <kbd>T</kbd></dt>
-      <dd>{tr("Insérer un tableau")}</dd>
-      <dt><kbd>{touches("Cmd")}</kbd> <kbd>W</kbd></dt>
-      <dd>{tr("Fermer l'onglet")}</dd>
-    </dl>{/if}
-  </div>
-{/if}
-
 <style>
   .editeur {
     flex: 1;
@@ -479,48 +468,5 @@
   }
   .editeur.masque {
     display: none;
-  }
-  .vide {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--texte-discret);
-  }
-  .logo {
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 15px;
-    background: var(--accent-doux);
-    color: var(--accent);
-  }
-  h2 {
-    margin: 8px 0 0;
-    font-size: 16px;
-    color: var(--texte);
-  }
-  p {
-    margin: 0 0 8px;
-  }
-  dl {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 8px 14px;
-    margin: 22px 0 0;
-    padding: 14px 18px;
-    border: 1px solid var(--bord);
-    border-radius: 10px;
-    font-size: 12px;
-  }
-  dt {
-    text-align: right;
-  }
-  dd {
-    margin: 0;
-    align-self: center;
   }
 </style>

@@ -2,8 +2,9 @@
   import { mobile } from "../plateforme";
   import { tr } from "../langue";
   import { titre } from "../chemins";
+  import { estProcedure } from "../deroulement";
   import { couleurEspace } from "../espaces";
-  import { actualiserPartagees, basculerFavori, estPartagee, etat, ongletActif, renommerChemin, renommerNoteOuverte } from "../etat.svelte";
+  import { actualiserPartagees, basculerFavori, deroulerProcedure, estPartagee, etat, ongletActif, renommerChemin, renommerNoteOuverte } from "../etat.svelte";
   import { synchro } from "../synchro.svelte";
   import Icone from "./Icone.svelte";
 
@@ -12,6 +13,8 @@
   const parties = $derived(onglet ? onglet.chemin.split("/") : []);
   // Note de réunion : `type: réunion` dans l'en-tête YAML.
   const reunion = $derived(/^---\r?\n(?:.*\r?\n)*?type:\s*["']?(?:r[ée]union|meeting)\b/.test(onglet?.contenu ?? ""));
+
+  const procedure = $derived(estProcedure(onglet?.contenu ?? ""));
 
   const favori = $derived(!!onglet && onglet.espace === etat.espaceActif && etat.favoris.includes(onglet.chemin));
 
@@ -97,6 +100,12 @@
     {#if reunion}
       <button title={tr("Préparer un mail avec les décisions et les actions")} onclick={() => (etat.dialogueCompteRendu = true)}>
         {tr("Compte rendu par mail")}
+      </button>
+    {/if}
+    {#if procedure}
+      <button class="partage" title={tr("Ouvrir une copie datée de la procédure, à suivre étape par étape")} onclick={() => void deroulerProcedure()}>
+        <Icone nom="lire" taille={11} />
+        {tr("Dérouler")}
       </button>
     {/if}
     <!-- Le partage passe par `curl`, qu'un téléphone ou une tablette n'a pas. -->

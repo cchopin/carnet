@@ -50,8 +50,11 @@
     {
       titre: tr("Vues et espace"),
       lignes: [
+        ["Cmd+Maj+D", tr("Accueil")],
         ["Cmd+Maj+A", tr("Actions ouvertes")],
         ["Cmd+Maj+T", tr("Tags")],
+        ["Cmd+Option+C", tr("Carte des notes")],
+        ["Cmd+Option+P", tr("Présenter la note en plein écran")],
         ["Cmd+Maj+B", tr("Rétroliens")],
         ["Cmd+Maj+H", tr("Historique de la note")],
         ["Cmd+Maj+S", tr("Synchroniser maintenant")],

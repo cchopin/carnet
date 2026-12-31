@@ -9,6 +9,7 @@ use chrono::NaiveDate;
 use regex::Regex;
 use serde::Serialize;
 
+use crate::deroulements::{avancement, Avancement};
 use crate::erreur::Resultat;
 
 #[derive(Serialize, Clone, Debug, PartialEq)]
@@ -59,9 +60,13 @@ fn analyser_ligne(ligne: &str) -> Option<(String, Vec<String>, Option<String>)> 
     Some((texte, personnes, date))
 }
 
-/// Actions ouvertes d'une note. L'en-tête YAML et les blocs de code sont ignorés.
+/// Actions ouvertes d'une note. L'en-tête YAML et les blocs de code sont ignorés. Les étapes d'un
+/// déroulement de procédure n'en sont pas : elles se suivent dans leur note.
 pub fn extraire(chemin: &str, texte: &str) -> Vec<Action> {
     let mut actions = Vec::new();
+    if avancement(texte.lines()) != Avancement::Aucun {
+        return actions;
+    }
     let mut cloture: Option<char> = None;
     let mut entete = false;
     for (i, ligne) in texte.lines().enumerate() {
@@ -186,6 +191,12 @@ mod tests {
         let texte = "---\ntitre: x\n- [ ] dans l'en-tête\n---\n# Note\n\n- [ ] vraie\n\n```md\n- [ ] dans du code\n```\n\n~~~\n- [ ] encore du code\n```\n~~~\n- [ ] seconde\n";
         let actions = extraire("n.md", texte);
         assert_eq!(actions.iter().map(|a| (a.ligne, a.texte.as_str())).collect::<Vec<_>>(), [(7, "vraie"), (17, "seconde")]);
+    }
+
+    #[test]
+    fn les_etapes_d_un_deroulement_ne_sont_pas_des_actions() {
+        assert!(extraire("n.md", "---\ntype: déroulement\n---\n- [ ] étape\n").is_empty());
+        assert_eq!(extraire("n.md", "---\ntype: procédure\n---\n- [ ] étape\n").len(), 1);
     }
 
     #[test]

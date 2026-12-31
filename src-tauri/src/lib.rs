@@ -6,6 +6,7 @@ pub mod chiffrement;
 pub mod cli;
 mod commandes;
 pub mod config;
+pub mod deroulements;
 pub mod erreur;
 pub mod espaces;
 pub mod exemple;
@@ -195,6 +196,7 @@ pub fn run() {
             commandes::lire_note,
             commandes::ecrire_note,
             commandes::creer_note,
+            commandes::creer_deroulement,
             commandes::creer_dossier,
             commandes::renommer,
             commandes::deplacer,
@@ -237,6 +239,9 @@ pub fn run() {
             commandes::retroliens,
             commandes::mentions,
             commandes::lier_mention,
+            commandes::lister_deroulements,
+            commandes::liens_des_notes,
+            commandes::activite,
             commandes::lister_tags,
             commandes::notes_du_tag,
             commandes::lister_modeles,

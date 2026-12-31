@@ -21,6 +21,10 @@ Le bas de la fenêtre indique combien de notes citent la note ouverte. Un clic s
 
 Sous les rétroliens, les « citations sans lien » montrent les notes qui écrivent le titre sans crochets. Le bouton « Lier » les transforme en liens. La note [[Camille Martin]] parle du projet Atlas sans le lier : elle apparaît donc là.
 
+## Voir sans ouvrir
+
+Laissez le pointeur un instant sur un lien : le début de la note s'affiche. La carte des notes (Cmd+Option+C) montre quelles notes citent celle-ci, celles qu'elle cite, et les notes que rien ne relie.
+
 ## Quand une note change de nom
 
 Renommer ou déplacer une note corrige les liens qui la désignent dans tout l'espace.

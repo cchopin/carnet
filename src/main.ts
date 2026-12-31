@@ -20,8 +20,9 @@ async function demarrer() {
   } catch {
     // Sans réponse, l'interface reste en français.
   }
-  const racine = getCurrentWindow().label === "capture" ? import("./Capture.svelte") : import("./App.svelte");
-  mount((await racine).default, { target: document.getElementById("app")! });
+  const target = document.getElementById("app")!;
+  if (getCurrentWindow().label === "capture") mount((await import("./Capture.svelte")).default, { target });
+  else mount((await import("./App.svelte")).default, { target });
 }
 
 void demarrer();

@@ -11,7 +11,7 @@ use crate::systeme::coffre;
 use crate::{fichiers, git_integre};
 
 pub use crate::git::{
-    est_depot, message_du_moment, valider_url, verrouiller, Bilan, Choix, Commit, Conflit, Depot, EtatSynchro, Issue, Version,
+    est_depot, message_du_moment, valider_url, verrouiller, Bilan, Choix, Commit, Conflit, Depot, EtatSynchro, Issue, Jour, Version,
 };
 
 /// Nom sous lequel les tokens sont rangés dans le coffre du système, un par serveur.
@@ -242,6 +242,12 @@ fn ancien_chemin(depot: &Repository, parent: &CommitGit, commit: &CommitGit, obj
         .find(|d| d.status() == git2::Delta::Deleted && d.old_file().id() == objet)
         .and_then(|d| d.old_file().path().map(PathBuf::from));
     Ok(ancien.map(|c| c.to_string_lossy().into_owned()))
+}
+
+/// Notes écrites chaque jour. Relire un an de versions serait trop long sur un téléphone :
+/// l'interface se contente alors des jours du journal.
+pub fn activite(_depot: &Depot, _depuis: &str, _aujourdhui: chrono::NaiveDate) -> Resultat<Vec<Jour>> {
+    Ok(Vec::new())
 }
 
 /// Versions d'une note, de la plus récente à la plus ancienne, renommages suivis.
