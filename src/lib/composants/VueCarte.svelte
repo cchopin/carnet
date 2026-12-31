@@ -99,17 +99,17 @@
 
   function cadrer() {
     if (places.size === 0 || largeur === 0) return;
-    // Marges en pixels d'écran : la place des pastilles, ou celle des noms sous les notes.
-    const [cotes, haut] = mode === "voisines" ? [empile ? 60 : 52, 24] : [100, 34];
+    // Marges en pixels d'écran : la place des pastilles, ou celle des noms sous les notes et des boutons en bas.
+    const [cotes, haut, bas] = mode === "voisines" ? [empile ? 60 : 52, 24, 24] : [empile ? 45 : 100, 24, 70];
     const demi = mode === "voisines" ? LARGEUR_PASTILLE / 2 : 0;
     const xs = [...places.values()].map((p) => p.x);
     const ys = [...places.values()].map((p) => p.y);
     const [x1, x2, y1, y2] = [Math.min(...xs) - demi, Math.max(...xs) + demi, Math.min(...ys) - 16, Math.max(...ys) + 16];
-    const tient = Math.min((largeur - 2 * cotes) / Math.max(x2 - x1, 1), (hauteur - 2 * haut) / Math.max(y2 - y1, 1));
+    const tient = Math.min((largeur - 2 * cotes) / Math.max(x2 - x1, 1), (hauteur - haut - bas) / Math.max(y2 - y1, 1));
     // Une pastille illisible ne sert à rien : mieux vaut une carte qui dépasse, centrée sur sa note.
     const echelle = Math.max(mode === "voisines" ? 0.6 : 0.12, Math.min(1.15, tient));
     const [cx, cy] = tient < echelle ? [0, 0] : [(x1 + x2) / 2, (y1 + y2) / 2];
-    vue = { echelle, x: largeur / 2 - cx * echelle, y: hauteur / 2 - cy * echelle };
+    vue = { echelle, x: largeur / 2 - cx * echelle, y: (hauteur + (tient < echelle ? 0 : haut - bas)) / 2 - cy * echelle };
   }
   $effect(() => {
     void places;
