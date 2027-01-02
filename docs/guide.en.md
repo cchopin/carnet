@@ -638,7 +638,7 @@ To build on Linux: Rust, Node.js 20 or later, the `libwebkit2gtk-4.1-dev`, `liba
 
 ## Carnet on Android
 
-The Android version is a trial version, to download as an APK from [its page](https://github.com/cchopin/carnet/releases/tag/android-v0.11.0-beta.1). It requires Android 9 or later, on a 64-bit ARM device. It has been tried on an emulator, not yet on a real phone.
+The Android version is a trial version, to download as an APK from [its page](https://github.com/cchopin/carnet/releases/tag/android-v0.12.0-beta.1). It requires Android 9 or later, on a 64-bit ARM device. It has been tried on an emulator, not yet on a real phone.
 
 - **Installing**: Android asks you to allow installs from the browser, and may show a warning, because the app does not come from the Play Store. A new version is installed over the previous one, without touching the notes. Uninstalling Carnet erases the notes from the device: sync first.
 - **Sync**: Carnet contains its own Git, there is nothing else to install. The repository must have an `https://` address; SSH keys are not supported.

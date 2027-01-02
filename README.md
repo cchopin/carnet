@@ -165,7 +165,7 @@ L'AppImage se met à jour depuis Carnet ; le paquet `.deb` annonce les nouvelles
 
 Une version d'essai existe pour Android 9 ou plus récent (64 bits, ARM). Elle a été essayée sur un émulateur, pas encore sur un vrai téléphone : gardez vos notes synchronisées.
 
-1. Sur le téléphone, téléchargez l'APK depuis la [page de la version d'essai](https://github.com/cchopin/carnet/releases/tag/android-v0.11.0-beta.1).
+1. Sur le téléphone, téléchargez l'APK depuis la [page de la version d'essai](https://github.com/cchopin/carnet/releases/tag/android-v0.12.0-beta.1).
 2. Ouvrez-le. Android demande d'autoriser l'installation depuis votre navigateur, et peut afficher un avertissement : l'application ne vient pas du Play Store.
 3. « Récupérer mes notes » demande l'adresse `https://` du dépôt et un token GitHub.
 
