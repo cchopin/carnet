@@ -60,10 +60,11 @@ Les carrés sont tirés de l'historique Git de l'espace, sur votre ordinateur : 
 
 Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, listes, citations, filets, liens et images. La syntaxe d'un élément réapparaît dès que le curseur arrive sur sa ligne. Le fichier reste du Markdown standard, rien n'est ajouté.
 
-- **Cases à cocher** : `- [ ] tâche` affiche une case cliquable.
+- **Cases à cocher** : `- [ ] tâche` affiche une case cliquable, et `- [/] tâche` une action en cours (voir [Actions ouvertes](#actions-ouvertes)).
 - **Liens** : un clic ouvre le lien (navigateur pour `http`, `https` et `mailto`, nouvel onglet pour une note `.md` de l'espace). Sur la ligne en cours d'édition, le clic place le curseur et Cmd+clic ouvre le lien.
 - **Blocs de code** : coloration d'une quarantaine de langages, d'après l'étiquette écrite après les trois accents graves (voir [Langages des blocs de code](#langages-des-blocs-de-code)). L'icône en haut à droite du bloc copie son contenu.
 - **Images** : glisser une image depuis un dossier la copie dans `assets/` sous son nom d'origine et insère le lien à l'endroit du dépôt. Coller une capture d'écran l'enregistre dans le dossier `assets/` voisin de la note, sous un nom horodaté (`capture-AAAAMMJJ-HHMMSS.png`), et insère le lien. Seules les images locales de l'espace sont affichées ; une image distante reste sous forme de lien.
+- **Annoter une image** : au survol d'une image (toujours visible sur un téléphone), « Annoter » l'ouvre pour y poser une flèche, un cadre ou un masque. « Enregistrer » crée une copie, `capture-annotée.png`, que la note montre à la place de l'original ; Cmd+Z dans la note revient à l'original. Voir [Annoter une image](#annoter-une-image).
 - **Pièces jointes** : glisser tout autre fichier (script SQL, PDF, archive, 50 Mo au plus) le copie aussi dans `assets/` et insère un lien `[nom](assets/nom)`. Un clic l'ouvre dans son application habituelle ; un fichier que macOS exécuterait (script, application, fichier exécutable) est seulement montré dans le Finder.
 - **Coller un lien** : coller une adresse `https://...` ou `mailto:...` sur un texte sélectionné en fait un lien Markdown.
 - **Front matter** : l'en-tête YAML entre `---` est reconnu et affiché en retrait. Ses valeurs peuvent remplir le texte de la note : voir [Valeurs à remplir](#valeurs-à-remplir).
@@ -77,6 +78,17 @@ Le Markdown est rendu en place : titres, gras, italique, barré, code en ligne, 
 - **Onglets** : Ctrl+Tab et Ctrl+Maj+Tab passent d'un onglet à l'autre, Cmd+1 à Cmd+8 vont à un onglet précis, Cmd+9 au dernier. Une note ouverte d'un simple clic s'affiche dans un onglet de passage, au titre en italique : la note suivante prend sa place. Cliquer dans la note, y écrire, double-cliquer sur la note ou sur son onglet le garde ouvert. Les onglets ouverts sont retrouvés au lancement suivant. Un clic droit sur un onglet propose de le fermer, de fermer les autres, ceux de droite ou tous, et de montrer la note dans la barre latérale.
 - **Affichage** : Cmd+Option+S masque ou affiche la barre latérale. Son bord droit se glisse pour changer sa largeur ; un double-clic dessus revient à la largeur d'origine. Cmd+Plus, Cmd+Moins et Cmd+0 règlent la taille de l'affichage.
 - **Note illisible** : un fichier `.md` qui n'est pas du texte UTF-8 n'est pas ouvert, et n'est jamais modifié.
+
+### Annoter une image
+
+![Une capture annotée : une flèche, un cadre, et une zone masquée par une mosaïque](captures/annotation.png)
+
+- **Flèche et cadre** : tirez d'un point à l'autre, dans l'une des quatre couleurs. Échap ou Cmd+Z retire la dernière annotation.
+- **Masquer** : la zone est recouverte d'une mosaïque calculée d'après ce qui l'entoure, jamais d'après ce qu'elle cache. Un texte simplement flouté peut parfois être retrouvé ; celui-ci n'est plus dans l'image.
+- **L'image d'origine** reste dans `assets/`, sans masque, et part avec l'espace à la synchronisation. Si elle montrait un mot de passe ou une adresse à cacher, cochez « Mettre l'image d'origine à la corbeille » (« Supprimer l'image d'origine » sur un téléphone, qui n'a pas de corbeille). Carnet la garde si une note de l'espace s'en sert encore, et vous le dit.
+- **Si l'original a déjà été synchronisé**, il reste dans l'historique du dépôt : changez le mot de passe qu'il montrait.
+
+Les images PNG, JPEG et WebP s'annotent ; une image GIF, qui perdrait son mouvement, non.
 
 ### Valeurs à remplir
 
@@ -233,6 +245,18 @@ Cmd+Maj+M, même quand Carnet est en arrière-plan, ou menu Fichier > Note de r�
 Une action s'écrit `- [ ] @personne tâche (AAAA-MM-JJ)` ; la personne et l'échéance sont facultatives.
 
 La vue « Actions ouvertes » (barre latérale, ou Cmd+Maj+A) rassemble les cases non cochées de l'espace affiché (ou de tous les espaces, par le menu en haut à droite), de l'échéance la plus proche à la plus lointaine, les retards en évidence. Elle se filtre par espace, par personne et par échéance. Un clic sur une action ouvre sa note à la bonne ligne. Les cases écrites dans un bloc de code ou dans l'en-tête ne comptent pas.
+
+**En colonnes.** Le bouton « Colonnes », en haut de la vue, range les actions en trois colonnes : à faire, en cours, fait. Glissez une carte d'une colonne à l'autre, ou passez par ses trois points (sur un téléphone, c'est le seul moyen). Carnet change alors la case dans la note, et rien d'autre :
+
+| Colonne | Dans la note |
+|---|---|
+| À faire | `- [ ] tâche` |
+| En cours | `- [/] tâche` |
+| Fait | `- [x] tâche` |
+
+Une action en cours reste une action ouverte : elle compte dans la pastille et dans le rappel du matin. Dans une note, un clic sur sa case la termine. Les cinquante dernières actions faites sont montrées. `[/]` est une convention répandue, mais pas du Markdown standard : GitHub l'affiche tel quel, et un Carnet plus ancien que la 0.12.0 ne montre pas ces actions dans sa liste.
+
+![Les actions en trois colonnes : à faire, en cours, fait](captures/actions-colonnes.png)
 
 La pastille rouge à côté de « Actions ouvertes » compte ce qui est à faire aujourd'hui ou en retard ; la vue s'ouvre alors sur le filtre « Aujourd'hui et en retard ». Chaque matin à partir de 8 heures (ou au premier lancement de la journée), une notification du système annonce ce nombre. Elle se désactive dans les réglages. macOS peut demander d'autoriser les notifications de Carnet.
 
@@ -397,11 +421,24 @@ Les modèles sont des fichiers Markdown rangés dans `.carnet/modeles/` d'un esp
 Deux modèles méritent un mot :
 
 - **Chronogramme** : un déploiement de serveur minuté, du début de la sauvegarde à la fin de la surveillance. Le [diagramme](#diagrammes-mermaid) donne les heures : changez l'heure de départ sur sa première ligne, toutes les étapes se décalent. Le tableau dit qui fait quoi et à quoi on voit que c'est bon, avec une colonne pour l'heure réelle. Si vous changez une durée, reportez-la dans les deux.
-- **Pentest** : l'autorisation et le périmètre d'abord, puis la reconnaissance, les constats, la remise en état et la restitution. Écrivez l'adresse de la machine dans le champ `cible` : les commandes `nmap` se copient déjà complétées (voir [Valeurs à remplir](#valeurs-à-remplir)). Faites ensuite une note par port ouvert, avec ses actions à faire : elles apparaissent dans la liste des actions ouvertes, et la carte montre le chemin du scan aux constats. Ne testez que des machines pour lesquelles vous avez une autorisation écrite. Ces notes disent où un système est fragile : gardez-les dans un [espace chiffré](#chiffrement-dun-espace).
+- **Pentest** : l'autorisation et le périmètre d'abord, puis la reconnaissance, les constats, la remise en état et la restitution. Écrivez l'adresse de la machine dans le champ `cible` : les commandes `nmap` se copient déjà complétées (voir [Valeurs à remplir](#valeurs-à-remplir)). [Importez ensuite le résultat](#importer-un-scan-nmap) pour avoir une note par port ouvert, avec ses actions à faire : elles apparaissent dans la liste des actions ouvertes, et la carte montre le chemin du scan aux constats. Ne testez que des machines pour lesquelles vous avez une autorisation écrite. Ces notes disent où un système est fragile : gardez-les dans un [espace chiffré](#chiffrement-dun-espace).
 
 ![Le modèle de chronogramme : un déploiement de serveur minuté, dont les heures suivent l'heure de départ](captures/chronogramme.png)
 
 ![Un scan nmap : une note par port ouvert, avec sa gravité et sa prochaine action, puis la commande déjà remplie](captures/pentest-nmap.png)
+
+### Importer un scan nmap
+
+« Importer un scan nmap... » (menu Fichier, ou palette) transforme un résultat de `nmap` en notes reliées, avec ce qu'il reste à vérifier. Carnet ne lance jamais `nmap` : il lit un fichier que vous choisissez ou déposez, ou le texte que vous collez.
+
+![L'import d'un scan nmap : le résultat collé, les machines trouvées et leurs ports ouverts](captures/import-nmap.png)
+
+- **Ce qui est lu** : le fichier XML (`nmap -oX scan.xml ...`), le plus complet, ou la sortie ordinaire, copiée du terminal ou enregistrée par `-oN`. Seuls les ports ouverts donnent des notes.
+- **Ce qui est créé**, sous le dossier choisi : dans `Scans`, une note par machine scannée, avec le tableau de ses ports ; dans `Machines`, une note par machine ; dans `Ports`, une note par port ouvert, avec le service, sa version, ce que les scripts de `nmap` ont relevé et des actions à faire. S'il y a plusieurs machines, une note d'ensemble les réunit.
+- **Les actions proposées** dépendent du service : les clés pour SSH, la signature pour SMB, la date du certificat pour HTTPS, qui peut joindre une base de données... Ce sont des points de départ, à compléter. La gravité est laissée « à évaluer » : Carnet ne la devine pas.
+- **Un nouveau scan de la même machine** ajoute une note de scan et les ports qui n'avaient pas encore la leur. Les notes existantes gardent leur texte ; seule celle de la machine reçoit le lien vers le nouveau scan. Une version qui a changé depuis se lit donc dans la note du scan, pas dans celle du port.
+
+Ne scannez que des machines pour lesquelles vous avez une autorisation écrite, et gardez ces notes dans un [espace chiffré](#chiffrement-dun-espace).
 
 ### Procédures
 

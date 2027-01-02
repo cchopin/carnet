@@ -28,7 +28,7 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 - **Highlighted code blocks**: about forty languages, including SQL, C and C++, C#, Rust, Go, Java, JavaScript, Python, PowerShell, Bash and assembly, with a copy button.
 - **Values to fill in**: declare `base:` or `server:` in the header, and your commands are copied already filled.
 - **Mermaid diagrams** rendered live, exportable as SVG and PNG.
-- **Images and attachments**: paste a screenshot or drag a file, it is stored next to the note and linked.
+- **Images and attachments**: paste a screenshot or drag a file, it is stored next to the note and linked. Add an arrow, a frame or a mask without leaving Carnet.
 - Find and replace in the note, note outline, sections folded by heading, keyboard formatting.
 - **Twenty-seven color themes**, each in light and dark, chosen with a preview, and [your own](docs/themes.en.md), written in a small file.
 
@@ -61,7 +61,8 @@ Website: [carnet.tely.info](https://carnet.tely.info/en/)
 
 - **Home**: today's journal, what is pressing, procedures in progress and your year in squares.
 - **Procedures** run step by step, in a dated copy where the time of each step is written for you.
-- **Open actions**: every unchecked box of a space, or of all of them, in a single view, sorted by due date, filterable by person, overdue ones highlighted.
+- **Open actions**: every unchecked box of a space, or of all of them, in a single view, sorted by due date, filterable by person, overdue ones highlighted, as a list or in three columns: to do, in progress, done.
+- **Importing an nmap scan**: one note per open port, with what is left to check, linked to its machine.
 - **Morning reminder**: a system notification for the actions due today and the overdue ones.
 - **Meeting notes**: a global shortcut, from any app, creates the note of the meeting in progress from Calendar, with its participants.
 - **Email summary** prepared from the note.

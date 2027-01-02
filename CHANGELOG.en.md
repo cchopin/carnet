@@ -2,6 +2,13 @@
 
 [Français](CHANGELOG.md) | **English**
 
+## 0.12.0 - upcoming
+
+- Actions in columns: to do, in progress, done. Dragging a card changes the box in its note; an action in progress is written `- [/]`. See the [guide](docs/guide.en.md#open-actions).
+- Annotating an image: an arrow, a frame or a mask, on a copy of the image. What is hidden is no longer in the copy. See the [guide](docs/guide.en.md#annotating-an-image).
+- Importing an nmap scan: one note per machine and one per open port, linked, with things to check depending on the service. See the [guide](docs/guide.en.md#importing-an-nmap-scan).
+- Commands for scripts: `carnet actions` also gives the state of each action (`status`).
+
 ## 0.11.0 - 2026-12-31
 
 - Preview: rest the pointer on a `[[...]]` link to see the start of the note, without opening it.

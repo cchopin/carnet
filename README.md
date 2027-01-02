@@ -27,7 +27,7 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 - **Blocs de code colorés** : une quarantaine de langages, dont SQL, C et C++, C#, Rust, Go, Java, JavaScript, Python, PowerShell, Bash et l'assembleur, avec un bouton pour copier.
 - **Valeurs à remplir** : déclarez `base:` ou `serveur:` dans l'en-tête, et vos commandes se copient déjà remplies.
 - **Diagrammes Mermaid** rendus en direct, exportables en SVG et en PNG.
-- **Images et pièces jointes** : collez une capture d'écran ou glissez un fichier, il est rangé à côté de la note et lié.
+- **Images et pièces jointes** : collez une capture d'écran ou glissez un fichier, il est rangé à côté de la note et lié. Une flèche, un cadre ou un masque s'y ajoutent sans quitter Carnet.
 - Rechercher et remplacer dans la note, plan de la note, sections repliables par titre, mise en forme au clavier.
 - **Vingt-sept thèmes de couleurs**, chacun en clair et en sombre, à choisir avec un aperçu, et [les vôtres](docs/themes.md), à écrire dans un petit fichier.
 
@@ -60,7 +60,8 @@ Site : [carnet.tely.info](https://carnet.tely.info/)
 
 - **Accueil** : le journal du jour, ce qui presse, les procédures en cours et votre année en carrés.
 - **Procédures** déroulées étape par étape, dans une copie datée où l'heure de chaque étape s'écrit toute seule.
-- **Actions ouvertes** : toutes les cases non cochées d'un espace, ou de tous, dans une seule vue, triées par échéance, filtrables par personne, les retards en évidence.
+- **Actions ouvertes** : toutes les cases non cochées d'un espace, ou de tous, dans une seule vue, triées par échéance, filtrables par personne, les retards en évidence, en liste ou en trois colonnes : à faire, en cours, fait.
+- **Import d'un scan nmap** : une note par port ouvert, avec ce qu'il reste à vérifier, reliée à sa machine.
 - **Rappel du matin** : une notification du système pour les actions du jour et celles en retard.
 - **Notes de réunion** : un raccourci global, depuis n'importe quelle application, crée la note de la réunion en cours à partir du Calendrier, avec ses participants.
 - **Compte rendu par mail** préparé à partir de la note.

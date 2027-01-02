@@ -62,10 +62,11 @@ The squares come from the Git history of the space, on your computer: nothing mo
 
 Markdown is rendered in place: headings, bold, italic, strikethrough, inline code, lists, quotes, rules, links and images. The syntax of an element comes back as soon as the cursor reaches its line. The file remains standard Markdown, nothing is added.
 
-- **Checkboxes**: `- [ ] task` shows a clickable box.
+- **Checkboxes**: `- [ ] task` shows a clickable box, and `- [/] task` an action in progress (see [Open actions](#open-actions)).
 - **Links**: a click opens the link (browser for `http`, `https` and `mailto`, new tab for an `.md` note of the space). On the line being edited, a click places the cursor and Cmd+click opens the link.
 - **Code blocks**: highlighting for about forty languages, from the label written after the three backticks (see [Languages of code blocks](#languages-of-code-blocks)). The icon at the top right of the block copies its content.
 - **Images**: dragging an image from the Finder copies it into `assets/` under its original name and inserts the link where it was dropped. Pasting a screenshot saves it in the `assets/` folder next to the note, under a timestamped name (`capture-YYYYMMDD-HHMMSS.png`), and inserts the link. Only the local images of the space are shown; a remote image remains a link.
+- **Annotating an image**: when hovering an image (always visible on a phone), "Annotate" opens it to add an arrow, a frame or a mask. "Save" creates a copy, `capture-annotated.png`, which the note shows instead of the original; Cmd+Z in the note goes back to the original. See [Annotating an image](#annotating-an-image).
 - **Attachments**: dragging any other file (SQL script, PDF, archive, 50 MB at most) also copies it into `assets/` and inserts a link `[name](assets/name)`. A click opens it in its usual app; a file that macOS would execute (script, app, executable file) is only shown in the Finder.
 - **Pasting a link**: pasting an `https://...` or `mailto:...` address over selected text turns it into a Markdown link.
 - **Front matter**: the YAML header between `---` is recognized and shown in a subdued style. Its values can fill the text of the note: see [Values to fill in](#values-to-fill-in).
@@ -79,6 +80,17 @@ Markdown is rendered in place: headings, bold, italic, strikethrough, inline cod
 - **Tabs**: Ctrl+Tab and Ctrl+Shift+Tab go from one tab to the next, Cmd+1 to Cmd+8 go to a given tab, Cmd+9 to the last one. A note opened with a single click is shown in a preview tab, with its title in italics: the next note takes its place. Clicking in the note, typing in it, or double-clicking the note or its tab keeps it open. Open tabs are found again at the next launch. Right-clicking a tab offers to close it, to close the others, those to the right or all of them, and to show the note in the sidebar.
 - **Display**: Cmd+Option+S hides or shows the sidebar. Drag its right edge to change its width; a double-click on it goes back to the original width. Cmd+Plus, Cmd+Minus and Cmd+0 set the display size.
 - **Unreadable note**: an `.md` file that is not UTF-8 text is not opened, and is never changed.
+
+### Annotating an image
+
+![An annotated screenshot: an arrow, a frame, and an area hidden by a mosaic](captures/annotation-en.png)
+
+- **Arrow and frame**: drag from one point to the other, in one of the four colors. Escape or Cmd+Z removes the last annotation.
+- **Hide**: the area is covered with a mosaic computed from what surrounds it, never from what it hides. Text that is merely blurred can sometimes be recovered; this one is no longer in the image.
+- **The original image** stays in `assets/`, with nothing hidden, and is sent with the space when syncing. If it showed a password or an address to hide, tick "Move the original image to the Trash" ("Delete the original image" on a phone, which has no trash). Carnet keeps it if a note of the space still uses it, and tells you.
+- **If the original has already been synced**, it stays in the repository history: change the password it showed.
+
+PNG, JPEG and WebP images can be annotated; a GIF image, which would lose its movement, cannot.
 
 ### Values to fill in
 
@@ -235,6 +247,18 @@ Cmd+Shift+M, even when Carnet is in the background, or File menu > Meeting note.
 An action is written `- [ ] @person task (YYYY-MM-DD)`; the person and the due date are optional.
 
 The "Open actions" view (sidebar, or Cmd+Shift+A) gathers the unchecked boxes of the displayed space (or of all spaces, with the menu at the top right), from the nearest due date to the furthest, with the overdue ones highlighted. It can be filtered by space, by person and by due date. A click on an action opens its note at the right line. Boxes written in a code block or in the header do not count.
+
+**In columns.** The "Columns" button, at the top of the view, sorts the actions into three columns: to do, in progress, done. Drag a card from one column to another, or use its three dots (on a phone, this is the only way). Carnet then changes the box in the note, and nothing else:
+
+| Column | In the note |
+|---|---|
+| To do | `- [ ] task` |
+| In progress | `- [/] task` |
+| Done | `- [x] task` |
+
+An action in progress is still an open action: it counts in the badge and in the morning reminder. In a note, a click on its box completes it. The last fifty completed actions are shown. `[/]` is a widespread convention, but not standard Markdown: GitHub shows it as is, and a Carnet older than 0.12.0 does not show these actions in its list.
+
+![Actions in three columns: to do, in progress, done](captures/actions-colonnes-en.png)
 
 The red badge next to "Open actions" counts what is due today or overdue; the view then opens on the "Today and overdue" filter. Each morning from 8 a.m. (or at the first launch of the day), a system notification gives this number. It can be turned off in the settings. macOS may ask you to allow notifications from Carnet.
 
@@ -399,11 +423,24 @@ Templates are Markdown files kept in `.carnet/modeles/` of a space, and they can
 Two templates deserve a word:
 
 - **Timeline**: a server deployment planned to the minute, from the start of the backup to the end of the watching period. The [diagram](#mermaid-diagrams) gives the times: change the start time on its first line and every step moves. The table says who does what and how to tell it is done, with a column for the actual time. If you change a duration, change it in both.
-- **Pentest**: the authorization and the scope first, then the reconnaissance, the findings, the cleaning up and the report. Write the address of the machine in the `target` field: the `nmap` commands are copied already completed (see [Values to fill in](#values-to-fill-in)). Then make one note per open port, with its actions to do: they show up in the list of open actions, and the map shows the way from the scan to the findings. Only test machines you have a written authorization for. These notes say where a system is weak: keep them in an [encrypted space](#encrypting-a-space).
+- **Pentest**: the authorization and the scope first, then the reconnaissance, the findings, the cleaning up and the report. Write the address of the machine in the `target` field: the `nmap` commands are copied already completed (see [Values to fill in](#values-to-fill-in)). Then [import the output](#importing-an-nmap-scan) to get one note per open port, with its actions to do: they show up in the list of open actions, and the map shows the way from the scan to the findings. Only test machines you have a written authorization for. These notes say where a system is weak: keep them in an [encrypted space](#encrypting-a-space).
 
 ![The timeline template: a server deployment planned to the minute, whose times follow the start time](captures/chronogramme-en.png)
 
 ![An nmap scan: one note per open port, with its severity and next action, then the command already filled in](captures/pentest-nmap-en.png)
+
+### Importing an nmap scan
+
+"Import an nmap scan..." (File menu, or palette) turns the output of `nmap` into linked notes, with what is left to check. Carnet never runs `nmap`: it reads a file you choose or drop, or the text you paste.
+
+![Importing an nmap scan: the pasted output, the machines found and their open ports](captures/import-nmap-en.png)
+
+- **What is read**: the XML file (`nmap -oX scan.xml ...`), the most complete, or the ordinary output, copied from the terminal or saved with `-oN`. Only open ports give notes.
+- **What is created**, under the chosen folder: in `Scans`, one note per scanned machine, with the table of its ports; in `Machines`, one note per machine; in `Ports`, one note per open port, with the service, its version, what the `nmap` scripts reported and actions to do. If there are several machines, an overview note brings them together.
+- **The suggested actions** depend on the service: keys for SSH, signing for SMB, the certificate date for HTTPS, who can reach a database... They are starting points, to be completed. The severity is left "to be assessed": Carnet does not guess it.
+- **A new scan of the same machine** adds a scan note and the ports that did not have theirs yet. Existing notes keep their text; only the machine's note receives the link to the new scan. A version that has changed since is therefore read in the scan note, not in the port note.
+
+Only scan machines you have a written authorization for, and keep these notes in an [encrypted space](#encrypting-a-space).
 
 ### Procedures
 

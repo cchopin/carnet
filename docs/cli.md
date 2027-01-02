@@ -169,7 +169,7 @@ Full-text search, the same as in Carnet: case and accents are ignored, and every
 
 ### `carnet actions`
 
-Unchecked boxes (`- [ ] ...`) of the notes. `text` is the action without its box or its due date; `due` is `null` when there is none.
+Unchecked (`- [ ] ...`) and in-progress (`- [/] ...`) boxes of the notes. `text` is the action without its box or its due date; `due` is `null` when there is none; `status` is `todo` or `doing`.
 
 ```json
 [{
@@ -178,7 +178,8 @@ Unchecked boxes (`- [ ] ...`) of the notes. `text` is the action without its box
   "line": 2,
   "text": "@paul choose the hosting #infra",
   "people": ["paul"],
-  "due": "2026-12-01"
+  "due": "2026-12-01",
+  "status": "todo"
 }]
 ```
 

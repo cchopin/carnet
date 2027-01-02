@@ -2,6 +2,13 @@
 
 **Français** | [English](CHANGELOG.en.md)
 
+## 0.12.0 - à paraître
+
+- Actions en colonnes : à faire, en cours, fait. Glisser une carte change la case dans sa note ; une action en cours s'écrit `- [/]`. Voir le [guide](docs/guide.md#actions-ouvertes).
+- Annoter une image : une flèche, un cadre ou un masque, sur une copie de l'image. Ce qui est masqué n'est plus dans la copie. Voir le [guide](docs/guide.md#annoter-une-image).
+- Importer un scan nmap : une note par machine et une par port ouvert, reliées, avec des vérifications à faire selon le service. Voir le [guide](docs/guide.md#importer-un-scan-nmap).
+- Commandes pour les scripts : `carnet actions` donne aussi l'état de chaque action (`status`).
+
 ## 0.11.0 - 2026-12-31
 
 - Aperçu : laisser le pointeur sur un lien `[[...]]` montre le début de la note, sans l'ouvrir.

@@ -169,7 +169,7 @@ Recherche en texte intégral, la même que dans Carnet : la casse et les accents
 
 ### `carnet actions`
 
-Cases non cochées (`- [ ] ...`) des notes. `text` est l'action sans sa case ni son échéance ; `due` vaut `null` quand il n'y en a pas.
+Cases non cochées (`- [ ] ...`) et en cours (`- [/] ...`) des notes. `text` est l'action sans sa case ni son échéance ; `due` vaut `null` quand il n'y en a pas ; `status` vaut `todo` ou `doing`.
 
 ```json
 [{
@@ -178,7 +178,8 @@ Cases non cochées (`- [ ] ...`) des notes. `text` est l'action sans sa case ni 
   "line": 2,
   "text": "@paul choisir l'hébergement #infra",
   "people": ["paul"],
-  "due": "2026-12-01"
+  "due": "2026-12-01",
+  "status": "todo"
 }]
 ```
 
