@@ -8,6 +8,7 @@
 - Annoter une image : une flèche, un cadre ou un masque, sur une copie de l'image. Ce qui est masqué n'est plus dans la copie. Voir le [guide](docs/guide.md#annoter-une-image).
 - Importer un scan nmap : une note par machine et une par port ouvert, reliées, avec des vérifications à faire selon le service. Voir le [guide](docs/guide.md#importer-un-scan-nmap).
 - Commandes pour les scripts : `carnet actions` donne aussi l'état de chaque action (`status`).
+- Linux : une faille de `zbus` (RUSTSEC-2026-0752), la bibliothèque qui parle au bureau, est corrigée. Elle pouvait bloquer les notifications et l'ouverture des liens.
 - Android : la quatrième version d'essai, [0.12.0-beta.1](https://github.com/cchopin/carnet/releases/tag/android-v0.12.0-beta.1), apporte les mêmes nouveautés. Elle s'installe par-dessus la précédente. Ajouter une image ou un fichier à une note y fonctionne enfin : l'enregistrement échouait.
 
 ## 0.11.0 - 2026-12-31

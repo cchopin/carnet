@@ -8,6 +8,7 @@
 - Annotating an image: an arrow, a frame or a mask, on a copy of the image. What is hidden is no longer in the copy. See the [guide](docs/guide.en.md#annotating-an-image).
 - Importing an nmap scan: one note per machine and one per open port, linked, with things to check depending on the service. See the [guide](docs/guide.en.md#importing-an-nmap-scan).
 - Commands for scripts: `carnet actions` also gives the state of each action (`status`).
+- Linux: a flaw in `zbus` (RUSTSEC-2026-0752), the library that talks to the desktop, is fixed. It could block notifications and the opening of links.
 - Android: the fourth trial version, [0.12.0-beta.1](https://github.com/cchopin/carnet/releases/tag/android-v0.12.0-beta.1), brings the same new features. It installs over the previous one. Adding an image or a file to a note finally works there: saving it used to fail.
 
 ## 0.11.0 - 2026-12-31
