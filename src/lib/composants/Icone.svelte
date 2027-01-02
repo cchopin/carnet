@@ -34,6 +34,10 @@
     reseau: "M6.5 4.5a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M17.5 8a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M9 15.5a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M8.4 7.1l7.2 2.3 M7 8.5l1.6 7 M16.2 11.6l-5.6 4.6",
     lire: "M8 5.5l10 6.5-10 6.5z",
     lien: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+    colonnes: "M4 5h4.5v14H4z M9.75 5h4.5v9h-4.5z M15.5 5H20v11.5h-4.5z",
+    fleche: "M5 19L18 6 M10 6h8v8",
+    cadre: "M4.5 6h15v12h-15z",
+    masque: "M4 5h16v14H4z M4 13l8-8 M4 19L18 5 M10 19l10-10 M16 19l4-4",
     tableau: "M4 5h16v14H4z M4 10h16 M4 14.5h16 M10 5v14",
     // Icônes proposées pour les espaces.
     maison: "M4 11l8-7 8 7 M6 9.5V20h12V9.5 M10 20v-5.5h4V20",

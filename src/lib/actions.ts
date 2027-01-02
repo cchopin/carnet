@@ -1,4 +1,4 @@
-import type { Action, ActionsEspace } from "./api";
+import type { Action, ActionsEspace, Etape } from "./api";
 
 /** Action ouverte, avec l'espace de sa note. */
 export interface ActionSituee extends Action {
@@ -37,7 +37,7 @@ export function aplatir(parEspace: ActionsEspace[]): ActionSituee[] {
 }
 
 export const enRetard = (action: Action, aujourdhui: string) =>
-  action.echeance !== null && action.echeance < aujourdhui;
+  action.etape !== "done" && action.echeance !== null && action.echeance < aujourdhui;
 
 /** Personnes citées, sans doublon de casse, par ordre alphabétique. */
 export function personnes(actions: Action[]): string[] {
@@ -87,6 +87,23 @@ export function filtrer(actions: ActionSituee[], filtres: Filtres, aujourdhui: s
     );
 }
 
+export const ETAPES: Etape[] = ["todo", "doing", "done"];
+
+/** Désigne une action tant que sa note ne change pas de lignes. */
+export const cleAction = (a: ActionSituee) => `${a.espace}:${a.chemin}:${a.ligne}`;
+
+/**
+ * Actions de chaque colonne du tableau, dans l'ordre reçu. Les faites vont de l'échéance la plus
+ * récente à la plus ancienne, après celles qui viennent d'être déplacées (`recentes`).
+ */
+export function repartir(actions: ActionSituee[], recentes: ReadonlySet<string> = new Set()): Record<Etape, ActionSituee[]> {
+  const colonnes: Record<Etape, ActionSituee[]> = { todo: [], doing: [], done: [] };
+  for (const action of actions) colonnes[action.etape].push(action);
+  const recente = (a: ActionSituee) => Number(recentes.has(cleAction(a)));
+  colonnes.done.sort((a, b) => recente(b) - recente(a) || (b.echeance ?? "").localeCompare(a.echeance ?? ""));
+  return colonnes;
+}
+
 /** Nombre d'actions à faire aujourd'hui ou en retard. */
 export const compterDues = (actions: ActionSituee[], aujourdhui: string, espace: string | null = null) =>
-  actions.filter((a) => a.echeance !== null && a.echeance <= aujourdhui && (espace === null || a.espace === espace)).length;
+  actions.filter((a) => a.etape !== "done" && a.echeance !== null && a.echeance <= aujourdhui && (espace === null || a.espace === espace)).length;

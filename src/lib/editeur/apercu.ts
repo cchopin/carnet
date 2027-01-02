@@ -2,10 +2,11 @@ import { touchePrincipale } from "../plateforme";
 // Live preview : le Markdown est rendu en place, et la syntaxe d'un élément
 // réapparaît quand le curseur ou la sélection touche sa ligne.
 
-import { syntaxTree } from "@codemirror/language";
+import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
 import { type EditorState, type Extension, type Range, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView, WidgetType } from "@codemirror/view";
 import type { SyntaxNode, SyntaxNodeRef, Tree } from "@lezer/common";
+import { annotable } from "../annotation";
 import { analyser } from "../tableaux/modele";
 import { liensDeLigne, tagsDeLigne } from "./liens-internes";
 import { DiagrammeWidget, type Exporter, stylesMermaid } from "./mermaid";
@@ -16,6 +17,8 @@ import { tr } from "../langue";
 export interface OptionsApercu {
   /** Adresse affichable d'une image locale, ou `null` si elle ne doit pas être rendue. */
   urlImage: (etat: EditorState, src: string) => string | null;
+  /** Annote une image locale, dont la cible est écrite à `position`. */
+  annoter?: (etat: EditorState, src: string, position: number) => void;
   /** Ouvre la cible d'un lien cliqué. */
   ouvrirLien: (etat: EditorState, url: string) => void;
   /** Affiche un menu contextuel (tableaux). */
@@ -64,29 +67,34 @@ class Puce extends WidgetType {
   }
 }
 
-/** Texte d'un marqueur de tâche après bascule : `[ ]` devient `[x]` et inversement. */
+/** Texte d'un marqueur de tâche après bascule : `[ ]` et `[/]` (en cours) deviennent `[x]`, et `[x]` redevient `[ ]`. */
 export function basculerCase(marqueur: string): string {
-  return marqueur === "[ ]" ? "[x]" : "[ ]";
+  return /x/i.test(marqueur) ? "[ ]" : "[x]";
 }
 
+type MarqueCase = " " | "/" | "x";
+const titreCase = (marque: MarqueCase) =>
+  marque === "x" ? tr("Tâche terminée") : marque === "/" ? tr("Tâche en cours") : tr("Tâche à faire");
+
 class Case extends WidgetType {
-  constructor(readonly cochee: boolean) {
+  constructor(readonly etape: MarqueCase) {
     super();
   }
   override eq(autre: Case) {
-    return autre.cochee === this.cochee;
+    return autre.etape === this.etape;
   }
   toDOM(vue: EditorView) {
     const case_ = document.createElement("input");
     case_.type = "checkbox";
     case_.className = "cm-case";
-    case_.checked = this.cochee;
-    case_.setAttribute("aria-label", this.cochee ? tr("Tâche terminée") : tr("Tâche à faire"));
+    case_.checked = this.etape === "x";
+    case_.indeterminate = this.etape === "/";
+    case_.setAttribute("aria-label", titreCase(this.etape));
     case_.addEventListener("mousedown", (e) => e.preventDefault());
     case_.addEventListener("click", (e) => {
       e.preventDefault();
       const ligne = vue.state.doc.lineAt(vue.posAtDOM(case_));
-      const trouve = /\[[ xX]\]/.exec(ligne.text);
+      const trouve = /\[[ /xX]\]/.exec(ligne.text);
       if (!trouve) return;
       const from = ligne.from + trouve.index;
       vue.dispatch({ changes: { from, to: from + 3, insert: basculerCase(trouve[0]) } });
@@ -95,11 +103,28 @@ class Case extends WidgetType {
   }
 }
 
+/**
+ * Endroit où la cible d'une image est écrite, le plus proche de `autour`. Le même texte peut figurer
+ * ailleurs, dans la légende ou dans une phrase : seule la cible d'une image compte.
+ */
+export function positionImage(etat: EditorState, src: string, autour: number): number | null {
+  let trouvee: number | null = null;
+  (ensureSyntaxTree(etat, etat.doc.length, 500) ?? syntaxTree(etat)).iterate({
+    enter({ name, node }) {
+      const url = name === "Image" ? node.getChild("URL") : null;
+      if (!url || etat.doc.sliceString(url.from, url.to) !== src) return;
+      if (trouvee === null || Math.abs(url.from - autour) < Math.abs(trouvee - autour)) trouvee = url.from;
+    },
+  });
+  return trouvee;
+}
+
 class Image extends WidgetType {
   constructor(
     readonly url: string,
     readonly texte: string,
     readonly src: string,
+    readonly annoter: OptionsApercu["annoter"],
   ) {
     super();
   }
@@ -120,7 +145,21 @@ class Image extends WidgetType {
     });
     image.src = this.url;
     cadre.append(image);
+    if (this.annoter && annotable(this.src)) cadre.append(this.bouton(vue, cadre));
     return cadre;
+  }
+
+  private bouton(vue: EditorView, cadre: HTMLElement): HTMLElement {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "cm-image-annoter";
+    bouton.textContent = tr("Annoter");
+    bouton.addEventListener("mousedown", (e) => e.preventDefault());
+    bouton.addEventListener("click", () => {
+      const position = positionImage(vue.state, this.src, vue.posAtDOM(cadre));
+      if (position !== null) this.annoter?.(vue.state, this.src, position);
+    });
+    return bouton;
   }
 }
 
@@ -254,12 +293,17 @@ function marqueDeListe(c: Chantier, noeud: SyntaxNode): Suite {
   const { doc, decos } = c;
   const { from, to } = noeud;
   if (c.active(from, to)) return;
+  // Le Markdown standard ne connaît pas `[/]` : l'action en cours est repérée dans le texte.
+  if (/^\s+\[\/\]\s/.test(doc.sliceString(to, to + 12))) {
+    decos.push(Decoration.replace({ widget: new Case("/") }).range(from, to + doc.sliceString(to, to + 12).indexOf("]") + 1));
+    return;
+  }
   const tache = noeud.nextSibling;
   if (tache?.name === "Task") {
     const marqueur = tache.getChild("TaskMarker");
     if (marqueur) {
       const cochee = /x/i.test(doc.sliceString(marqueur.from, marqueur.to));
-      decos.push(Decoration.replace({ widget: new Case(cochee) }).range(from, marqueur.to));
+      decos.push(Decoration.replace({ widget: new Case(cochee ? "x" : " ") }).range(from, marqueur.to));
       if (cochee) decos.push(marque("cm-tache-faite").range(marqueur.to, tache.to));
     }
   } else if (noeud.parent?.parent?.name === "BulletList") {
@@ -300,7 +344,7 @@ function image(c: Chantier, noeud: SyntaxNode): Suite {
   if (adresse === null) return false;
   const marques = noeud.getChildren("LinkMark");
   const texte = marques.length >= 2 ? doc.sliceString(marques[0].to, marques[1].from) : "";
-  c.decos.push(Decoration.widget({ widget: new Image(adresse, texte, src), block: true, side: 1 }).range(doc.lineAt(noeud.to).to));
+  c.decos.push(Decoration.widget({ widget: new Image(adresse, texte, src, c.options.annoter), block: true, side: 1 }).range(doc.lineAt(noeud.to).to));
   if (!c.active(noeud.from, noeud.to)) c.cacher(noeud.from, noeud.to);
   return false;
 }
@@ -484,7 +528,19 @@ const styles = EditorView.baseTheme({
     fontSize: "0.9em",
     cursor: "pointer",
   },
-  ".cm-image": { padding: "4px 0" },
+  ".cm-image": { position: "relative", width: "fit-content", maxWidth: "100%", padding: "4px 0" },
+  ".cm-image-annoter": {
+    position: "absolute",
+    top: "12px",
+    right: "8px",
+    padding: "3px 10px",
+    fontSize: "12px",
+    opacity: "0",
+    transition: "opacity 0.12s",
+  },
+  ".cm-image:hover .cm-image-annoter, .cm-image-annoter:focus-visible": { opacity: "1" },
+  // Sans souris, rien ne se survole : le bouton reste visible.
+  "@media (hover: none)": { ".cm-image-annoter": { opacity: "0.9" } },
   ".cm-image img": { maxWidth: "100%", maxHeight: "70vh", borderRadius: "4px", display: "block" },
   ".cm-image-absente": { color: "var(--texte-discret)", fontSize: "0.85em", fontStyle: "italic" },
 });

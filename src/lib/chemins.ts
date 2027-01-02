@@ -1,3 +1,4 @@
+import type { Noeud } from "./api";
 // Chemins relatifs à la racine d'un espace, séparés par « / ». La racine est « ».
 
 export function nomDeBase(chemin: string): string {
@@ -38,4 +39,9 @@ export function partagesOrphelins(partages: { chemin: string; existe: boolean }[
 /** Vrai si l'adresse est bien celle d'un gist : seule une telle adresse est ouverte dans le navigateur. */
 export function estLienDePartage(url: string): boolean {
   return /^https:\/\/gist\.github\.com\/[A-Za-z0-9_.\/-]+$/.test(url);
+}
+
+/** Chemins de tous les dossiers d'une arborescence. */
+export function dossiers(noeuds: Noeud[]): string[] {
+  return noeuds.filter((n) => n.dossier).flatMap((n) => [n.chemin, ...dossiers(n.enfants)]);
 }

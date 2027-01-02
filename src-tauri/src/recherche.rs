@@ -450,19 +450,14 @@ impl Index {
             if e != espace || source == chemin {
                 continue;
             }
-            let mut dans_code = false;
+            let mut code = liens::SuiviCode::default();
             let mut dans_entete = note.lignes.first().is_some_and(|l| l.texte.trim_end() == "---");
             for (i, ligne) in note.lignes.iter().enumerate() {
-                let debut_ligne = ligne.texte.trim_start();
                 if dans_entete {
                     dans_entete = i == 0 || ligne.texte.trim_end() != "---";
                     continue;
                 }
-                if debut_ligne.starts_with("```") || debut_ligne.starts_with("~~~") {
-                    dans_code = !dans_code;
-                    continue;
-                }
-                if dans_code || !ligne.pliee.contains(&aiguille) {
+                if code.avale(&ligne.texte) || !ligne.pliee.contains(&aiguille) {
                     continue;
                 }
                 let pliee: Vec<char> = ligne.pliee.chars().collect();

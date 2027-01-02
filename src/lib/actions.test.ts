@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aplatir, compterDues, dateLisible, enRetard, filtrer, filtresVides, jour, personnes, type ActionSituee } from "./actions";
+import { aplatir, cleAction, compterDues, dateLisible, enRetard, filtrer, filtresVides, jour, personnes, repartir, type ActionSituee } from "./actions";
 
 const action = (texte: string, echeance: string | null, noms: string[] = [], espace = "pro"): ActionSituee => ({
   espace,
@@ -8,6 +8,7 @@ const action = (texte: string, echeance: string | null, noms: string[] = [], esp
   texte,
   personnes: noms,
   echeance,
+  etape: "todo",
 });
 
 const AUJOURDHUI = "2026-12-09";
@@ -81,5 +82,28 @@ describe("actions qui pressent", () => {
     const dues = melange.filter((a) => a.echeance !== null && a.echeance <= AUJOURDHUI);
     expect(compterDues(melange, AUJOURDHUI, "ici")).toBe(dues.filter((a) => a.espace === "ici").length);
     expect(compterDues(melange, AUJOURDHUI, "vide")).toBe(0);
+  });
+});
+
+describe("tableau des actions", () => {
+  const faite = (texte: string, echeance: string | null, ligne: number): ActionSituee => ({ ...action(texte, echeance), ligne, etape: "done" });
+
+  it("range chaque action dans la colonne de son étape", () => {
+    const colonnes = repartir([...toutes, { ...action("commencée", null), etape: "doing" }]);
+    expect(textes(colonnes.todo)).toEqual(textes(toutes));
+    expect(textes(colonnes.doing)).toEqual(["commencée"]);
+    expect(colonnes.done).toEqual([]);
+  });
+
+  it("montre d'abord les faites qui viennent d'être déplacées, puis les plus récentes", () => {
+    const faites = [faite("ancienne", "2026-01-01", 1), faite("sans date", null, 2), faite("récente", "2026-12-01", 3)];
+    expect(textes(repartir(faites).done)).toEqual(["récente", "ancienne", "sans date"]);
+    expect(textes(repartir(faites, new Set([cleAction(faites[1])])).done)).toEqual(["sans date", "récente", "ancienne"]);
+  });
+
+  it("ne compte plus une action faite comme en retard", () => {
+    const passee = faite("finie", "2026-12-01", 1);
+    expect(enRetard(passee, AUJOURDHUI)).toBe(false);
+    expect(compterDues([passee], AUJOURDHUI)).toBe(0);
   });
 });

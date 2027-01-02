@@ -4,7 +4,7 @@
   import { onMount, tick } from "svelte";
   import * as api from "../api";
   import { ouvrirConfidentialite } from "../confidentialite";
-  import { dossierParent, nomDeBase, titre } from "../chemins";
+  import { dossiers, dossierParent, nomDeBase, titre } from "../chemins";
   import {
     associerModele,
     basculerRetroliens,
@@ -58,10 +58,6 @@
     api.listerNotes().then((n) => (notes = n), signaler);
     if (etat.espaceActif) api.listerModeles(etat.espaceActif).then((m) => (modeles = m), signaler);
   });
-
-  function dossiers(noeuds: api.Noeud[]): string[] {
-    return noeuds.flatMap((n) => (n.dossier ? [n.chemin, ...dossiers(n.enfants)] : []));
-  }
 
   /** Passe la palette dans un autre mode, champ vidé. */
   function passer(nouveau: Mode): true {
@@ -192,6 +188,7 @@
         libelle: tr("Importer un coffre Obsidian..."),
         action: () => void (etat.dialogueObsidian = true),
       },
+      simple(tr("Importer un scan nmap..."), "importer-nmap"),
       { cle: "c:confidentialite", genre: "Commande", libelle: tr("Confidentialité"), action: () => void ouvrirConfidentialite().catch(signaler) },
       ...etat.espaces
         .filter((e) => e.id !== etat.espaceActif)

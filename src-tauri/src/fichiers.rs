@@ -238,6 +238,35 @@ pub fn creer_note(racine: &Path, dossier: &str, titre: &str) -> Resultat<String>
     Ok(relatif(racine, &chemin))
 }
 
+#[derive(serde::Deserialize)]
+pub struct NoteNeuve {
+    pub dossier: String,
+    pub nom: String,
+    pub contenu: String,
+}
+
+/// Crée plusieurs notes, et leurs dossiers au besoin. Une note qui existe déjà n'est pas touchée.
+/// Renvoie les chemins des notes créées.
+pub fn creer_notes(racine: &Path, notes: &[NoteNeuve]) -> Resultat<Vec<String>> {
+    // Tous les noms sont vérifiés d'abord : rien n'est écrit si l'un d'eux est refusé.
+    for note in notes {
+        valider_nom(&note.nom)?;
+        resoudre(racine, &note.dossier)?;
+    }
+    let mut creees = Vec::new();
+    for note in notes {
+        creer_dossiers(racine, &note.dossier)?;
+        let chemin = resoudre(racine, &note.dossier)?.join(format!("{}.md", valider_nom(&note.nom)?));
+        match fs::OpenOptions::new().write(true).create_new(true).open(&chemin) {
+            Ok(mut f) => f.write_all(note.contenu.as_bytes())?,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(e.into()),
+        }
+        creees.push(relatif(racine, &chemin));
+    }
+    Ok(creees)
+}
+
 pub fn creer_dossier(racine: &Path, dossier: &str, nom: &str) -> Resultat<String> {
     let parent = dossier_existant(racine, dossier)?;
     let chemin = chemin_libre(&parent, valider_nom(nom)?, "");
@@ -302,6 +331,11 @@ pub fn supprimer(racine: &Path, chemin: &str) -> Resultat<()> {
 }
 
 const EXTENSIONS_IMAGE: [&str; 5] = ["png", "jpg", "jpeg", "gif", "webp"];
+/// Vrai si l'extension du fichier est celle d'une image que Carnet enregistre.
+pub fn est_image(chemin: &str) -> bool {
+    chemin.rsplit_once('.').is_some_and(|(_, e)| EXTENSIONS_IMAGE.contains(&e.to_lowercase().as_str()))
+}
+
 const TAILLE_MAX_IMAGE: usize = 50 * 1024 * 1024;
 
 /// Enregistre une image dans le dossier `assets/` voisin de la note, sans jamais écraser
@@ -387,6 +421,23 @@ pub fn est_executable(fichier: &Path) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cree_plusieurs_notes_sans_toucher_aux_existantes() {
+        let d = tempfile::tempdir().unwrap();
+        fs::create_dir(d.path().join("Ports")).unwrap();
+        fs::write(d.path().join("Ports/a.md"), "à moi").unwrap();
+        let note = |dossier: &str, nom: &str| NoteNeuve { dossier: dossier.into(), nom: nom.into(), contenu: "neuf".into() };
+        let creees = creer_notes(d.path(), &[note("Ports", "a"), note("Ports", "b"), note("Client/Scans", "c")]).unwrap();
+        assert_eq!(creees, ["Ports/b.md", "Client/Scans/c.md"]);
+        assert_eq!(fs::read_to_string(d.path().join("Ports/a.md")).unwrap(), "à moi");
+        assert_eq!(fs::read_to_string(d.path().join("Client/Scans/c.md")).unwrap(), "neuf");
+        // Un seul nom refusé, et rien n'est écrit.
+        for mauvaise in [note("../dehors", "x"), note("Ports", "x/y"), note("Ports", ".cache")] {
+            assert!(creer_notes(d.path(), &[note("Ports", "d"), mauvaise]).is_err());
+            assert!(!d.path().join("Ports/d.md").exists());
+        }
+    }
 
     #[test]
     fn enregistre_les_pieces_jointes_sans_ecraser() {

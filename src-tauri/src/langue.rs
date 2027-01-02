@@ -149,6 +149,7 @@ fn anglais(texte: &str) -> Option<&'static str> {
         "Chiffrement de l'espace..." => "Space encryption...",
         "Compte rendu par mail..." => "Email summary...",
         "Dérouler la procédure" => "Run the procedure",
+        "Importer un scan nmap..." => "Import an nmap scan...",
         "Historique de la note..." => "Note history...",
         "Exporter en HTML..." => "Export as HTML...",
         "Exporter en PDF..." => "Export as PDF...",

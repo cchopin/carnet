@@ -86,6 +86,7 @@ fn fichier(app: &AppHandle) -> Sousmenu {
         .item(&raccourci(app, "fermer-onglet", t("Fermer l'onglet"), "CmdOrCtrl+W")?)
         .item(&entree(app, "renommer-note", t("Renommer la note..."))?)
         .item(&entree(app, "favori", t("Ajouter ou retirer des favoris"))?)
+        .item(&entree(app, "importer-nmap", t("Importer un scan nmap..."))?)
         .separator()
         .item(&raccourci(app, "synchroniser", t("Synchroniser maintenant"), "CmdOrCtrl+Shift+S")?)
         .item(&entree(app, "depot-distant", t("Dépôt distant..."))?)

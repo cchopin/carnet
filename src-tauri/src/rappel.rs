@@ -114,7 +114,7 @@ mod tests {
     use chrono::NaiveDate;
 
     fn action(echeance: Option<&str>) -> Action {
-        Action { chemin: "n.md".into(), ligne: 1, texte: "x".into(), personnes: vec![], echeance: echeance.map(String::from) }
+        Action { chemin: "n.md".into(), ligne: 1, texte: "x".into(), personnes: vec![], echeance: echeance.map(String::from), etape: crate::actions::Etape::Afaire }
     }
 
     #[test]

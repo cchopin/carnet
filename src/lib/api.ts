@@ -40,6 +40,9 @@ export interface Evenement {
   en_cours: boolean;
 }
 
+/** À faire (`[ ]`), en cours (`[/]`) ou faite (`[x]`). */
+export type Etape = "todo" | "doing" | "done";
+
 export interface Action {
   chemin: string;
   /** Numéro de ligne dans la note, à partir de 1. */
@@ -48,6 +51,7 @@ export interface Action {
   personnes: string[];
   /** Échéance au format AAAA-MM-JJ. */
   echeance: string | null;
+  etape: Etape;
 }
 
 export interface ActionsEspace {
@@ -202,7 +206,10 @@ export const quitter = () => invoke<void>("quitter");
 export const evenementsProches = () => invoke<{ acces: boolean; evenements: Evenement[] }>("evenements_proches");
 export const creerNoteReunion = (espace: string, evenement: Evenement | null) =>
   invoke<string>("creer_note_reunion", { espace, evenement });
-export const listerActions = () => invoke<ActionsEspace[]>("lister_actions");
+/** Actions ouvertes des notes, et les faites aussi si `faites`. */
+export const listerActions = (faites = false) => invoke<ActionsEspace[]>("lister_actions", { faites });
+export const changerEtapeAction = (espace: string, { chemin, ligne, texte }: Action, etape: Etape) =>
+  invoke<void>("changer_etape_action", { espace, chemin, ligne, texte, etape });
 
 export interface Extrait {
   /** Numéro de ligne dans la note, à partir de 1. */
@@ -253,6 +260,15 @@ export const creerNote = (espace: string, dossier: string, titre: string, modele
 /** Range la copie datée d'une procédure à côté d'elle, dans un dossier « Déroulements ». Renvoie son chemin. */
 export const creerDeroulement = (espace: string, procedure: string, nom: string, contenu: string) =>
   invoke<string>("creer_deroulement", { espace, procedure, nom, contenu });
+
+export interface NoteNeuve {
+  dossier: string;
+  nom: string;
+  contenu: string;
+}
+
+/** Crée des notes et leurs dossiers, sans toucher à celles qui existent. Renvoie les chemins créés. */
+export const creerNotes = (espace: string, notes: NoteNeuve[]) => invoke<string[]>("creer_notes", { espace, notes });
 
 export interface Retrolien {
   /** Espace de la note qui cite : un autre que celui de la note citée pour `[[espace:note]]`. */
@@ -346,6 +362,8 @@ export const exporterFichier = (nom: string, octets: Uint8Array) =>
 export const exporterPdf = (nom: string) => invoke<string | null>("exporter_pdf", { nom });
 
 /** Octets d'une image de l'espace. */
+/** Met une image à la corbeille, sauf si une note s'en sert encore : renvoie alors faux. */
+export const jeterImage = (espace: string, chemin: string) => invoke<boolean>("jeter_image", { espace, chemin });
 export const lireImage = (espace: string, chemin: string) => invoke<ArrayBuffer>("lire_image", { espace, chemin });
 
 /** Notes favorites de l'espace, dans l'ordre d'ajout. */

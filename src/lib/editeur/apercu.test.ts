@@ -4,7 +4,7 @@ import { ensureSyntaxTree } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import type { SyntaxNode } from "@lezer/common";
 import { describe, expect, it } from "vitest";
-import { basculerCase, construire } from "./apercu";
+import { basculerCase, construire, positionImage } from "./apercu";
 import { langageDuBloc } from "./langages";
 import { texteDuBloc } from "./outils-code";
 
@@ -40,6 +40,16 @@ function analyser(doc: string, curseur = doc.length) {
   }
   return { caches, classes, widgets };
 }
+
+describe("cible d'une image", () => {
+  it("ne confond pas la cible avec la légende ou une phrase", () => {
+    const doc = "voir a.png\n\n![a.png](a.png)\n\n![b](a.png)\n";
+    const { etat } = preparer(doc, 0);
+    expect(positionImage(etat, "a.png", 0)).toBe(doc.indexOf("(a.png") + 1);
+    expect(positionImage(etat, "a.png", doc.length)).toBe(doc.lastIndexOf("a.png"));
+    expect(positionImage(etat, "absente.png", 0)).toBeNull();
+  });
+});
 
 // Les exemples se terminent par une ligne vide où repose le curseur, hors de l'élément testé.
 
@@ -83,6 +93,7 @@ describe("live preview", () => {
   it("bascule une case", () => {
     expect(basculerCase("[ ]")).toBe("[x]");
     expect(basculerCase("[x]")).toBe("[ ]");
+    expect(basculerCase("[/]")).toBe("[x]");
     expect(basculerCase("[X]")).toBe("[ ]");
   });
 

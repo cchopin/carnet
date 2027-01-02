@@ -96,6 +96,17 @@ export function preparerRepliables(markdown: string): string {
   return sortie.join("\n");
 }
 
+/** Remplace par une case le `[/]` qui ouvre une action en cours : le Markdown standard ne le connaît pas. */
+function marquerEnCours(element: Tokens.ListItem) {
+  const ligne = element.tokens[0] as Tokens.Text | undefined;
+  const debut = ligne?.tokens?.[0];
+  if (debut?.type !== "text" || !/^\[\/\]\s/.test(debut.raw)) return;
+  const texte = debut as Tokens.Text;
+  texte.raw = texte.raw.slice(4);
+  texte.text = texte.text.slice(4);
+  ligne!.tokens!.unshift({ type: "enCours", raw: "[/] " });
+}
+
 /**
  * Corps HTML d'une note. Le HTML écrit dans la note est affiché comme du texte, jamais interprété,
  * sauf les balises des blocs repliables, réécrites par `repliableHtml`. Les liens ne mènent qu'au
@@ -108,6 +119,8 @@ export async function corpsHtml(markdown: string, ressources: Ressources): Promi
       if (jeton.type === "image") {
         const image = jeton as Tokens.Image;
         image.href = (await ressources.image(image.href).catch(() => null)) ?? image.href;
+      } else if (jeton.type === "list_item") {
+        marquerEnCours(jeton as Tokens.ListItem);
       } else if (jeton.type === "link") {
         const lien = jeton as Tokens.Link;
         lien.href = adresseSure(lien.href);
@@ -117,6 +130,7 @@ export async function corpsHtml(markdown: string, ressources: Ressources): Promi
       }
     },
     extensions: [
+      { name: "enCours", renderer: () => '<span class="case-en-cours"></span>' },
       {
         name: "lienInterne",
         level: "inline",
@@ -156,6 +170,8 @@ export const STYLES = `
 .carnet-export li > ul, .carnet-export li > ol { margin-bottom: 0; }
 .carnet-export li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.4em; }
 .carnet-export li > input[type="checkbox"] { margin: 0 0.45em 0 0; }
+.carnet-export li:has(> .case-en-cours, > p:first-child > .case-en-cours) { list-style: none; margin-left: -1.4em; }
+.carnet-export .case-en-cours { display: inline-block; width: 0.8em; height: 0.8em; margin: 0 0.45em 0 0; vertical-align: -0.08em; border: 1px solid #767676; border-radius: 2px; background: linear-gradient(135deg, #767676 50%, transparent 50%); }
 .carnet-export blockquote { padding: 0 1em; color: #59636e; border-left: 3px solid #d0d7de; }
 .carnet-export code { font: 0.88em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: #f1f3f5; padding: 0.15em 0.35em; border-radius: 4px; }
 .carnet-export pre { padding: 12px 14px; background: #f6f8fa; border: 1px solid #e3e6ea; border-radius: 6px; white-space: pre-wrap; break-inside: avoid; }

@@ -36,6 +36,36 @@ pub(crate) fn dossier_de(chemin: &str) -> &str {
     chemin.rfind('/').map(|i| &chemin[..i]).unwrap_or("")
 }
 
+/// Suit les blocs de code d'une note, ligne après ligne. Comme à l'écran, un bloc ne se ferme que sur
+/// une clôture du même signe, au moins aussi longue que celle qui l'ouvre, et seule sur sa ligne.
+#[derive(Default)]
+pub(crate) struct SuiviCode(Option<(char, usize)>);
+
+impl SuiviCode {
+    /// Vrai si la ligne appartient à un bloc de code, clôtures comprises.
+    pub(crate) fn avale(&mut self, ligne: &str) -> bool {
+        let nue = ligne.trim();
+        let signe = nue.chars().next().filter(|c| matches!(c, '`' | '~'));
+        let longueur = signe.map_or(0, |s| nue.chars().take_while(|c| *c == s).count());
+        let (Some(signe), 3..) = (signe, longueur) else { return self.0.is_some() };
+        let reste = &nue[longueur..];
+        match self.0 {
+            Some((ouvert, taille)) => {
+                if signe == ouvert && longueur >= taille && reste.is_empty() {
+                    self.0 = None;
+                }
+                true
+            }
+            // « ```code``` » sur une ligne est du code en ligne, pas l'ouverture d'un bloc.
+            None if signe == '`' && reste.contains('`') => false,
+            None => {
+                self.0 = Some((signe, longueur));
+                true
+            }
+        }
+    }
+}
+
 #[derive(PartialEq, Clone, Copy)]
 pub(crate) enum Genre {
     Entete,
@@ -55,22 +85,10 @@ pub(crate) fn lignes(texte: &str) -> Vec<(Genre, &str)> {
             sortie.extend(brutes[..debut].iter().map(|l| (Genre::Entete, *l)));
         }
     }
-    let mut cloture: Option<char> = None;
+    let mut code = SuiviCode::default();
     for ligne in &brutes[debut..] {
-        let marque = ligne.trim_start();
-        let ouvre = ['`', '~'].into_iter().find(|c| marque.starts_with(&c.to_string().repeat(3)));
-        match (cloture, ouvre) {
-            (None, Some(c)) => {
-                cloture = Some(c);
-                sortie.push((Genre::Code, *ligne));
-            }
-            (Some(attendue), Some(c)) if c == attendue => {
-                cloture = None;
-                sortie.push((Genre::Code, *ligne));
-            }
-            (Some(_), _) => sortie.push((Genre::Code, *ligne)),
-            (None, None) => sortie.push((Genre::Texte, *ligne)),
-        }
+        let genre = if code.avale(ligne) { Genre::Code } else { Genre::Texte };
+        sortie.push((genre, *ligne));
     }
     sortie
 }
@@ -354,6 +372,17 @@ pub fn corriger_dossier(racine: &Path, notes_avant: &[String], ancien: &str, nou
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn suit_les_blocs_de_code_comme_a_l_ecran() {
+        let code = |texte: &str| {
+            let mut suivi = SuiviCode::default();
+            texte.lines().map(|l| suivi.avale(l)).collect::<Vec<_>>()
+        };
+        assert_eq!(code("````text\n```\n[[vol]]\n````\nfin"), [true, true, true, true, false]);
+        assert_eq!(code("```\n```sh\n~~~\n```  \nfin"), [true, true, true, true, false]);
+        assert_eq!(code("```code``` en ligne\n[[lien]]"), [false, false]);
+    }
 
     #[test]
     fn un_lien_a_libelle_dans_un_tableau_garde_sa_cible() {

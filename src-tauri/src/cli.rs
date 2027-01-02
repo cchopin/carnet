@@ -161,7 +161,7 @@ fn est_ouvert(espace: &Espace) -> bool {
 /// Clés des réponses, telles que le code les nomme puis telles qu'un script les lit. Les
 /// réponses sont bâties avec les types de l'application, dont les champs sont en français ;
 /// l'interface des scripts, elle, est en anglais dans les deux versions de Carnet.
-const CLES: [(&str, &str); 26] = [
+const CLES: [(&str, &str); 27] = [
     ("a_envoyer", "to_push"),
     ("actif", "active"),
     ("chemin", "path"),
@@ -172,6 +172,7 @@ const CLES: [(&str, &str); 26] = [
     ("distant", "remote"),
     ("dossier", "folder"),
     ("echeance", "due"),
+    ("etape", "status"),
     ("enfants", "children"),
     ("espace", "space"),
     ("etat", "status"),
@@ -812,7 +813,7 @@ mod tests {
         assert_eq!(e.erreur(&["search", "x", "--limit", "beaucoup"]), "limite invalide : beaucoup");
         assert_eq!(
             e.json(&["actions"]),
-            json!([{ "space": "pro", "path": "Atlas.md", "line": 2, "text": "@paul choisir l'hébergeur", "people": ["paul"], "due": "2026-12-20" }])
+            json!([{ "space": "pro", "path": "Atlas.md", "line": 2, "text": "@paul choisir l'hébergeur", "people": ["paul"], "due": "2026-12-20", "status": "todo" }])
         );
         assert_eq!(e.json(&["tags"]), json!([{ "tag": "infra", "notes": 2 }]));
         assert_eq!(e.json(&["tags", "#infra", "--space", "perso"]), json!([{ "space": "perso", "path": "Maison.md" }]));

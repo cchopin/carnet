@@ -5,6 +5,7 @@ import { tick, untrack } from "svelte";
 import { ouvrirConfidentialite } from "./confidentialite";
 import { mobile } from "./plateforme";
 import * as api from "./api";
+import type { NotesDuScan } from "./notes-nmap";
 import { appelerLeClavier } from "./clavier";
 import { arreterPartages } from "./partage-auto";
 import { dossierParent, estDansDossier, partagesOrphelins, remplacerPrefixe, titre } from "./chemins";
@@ -12,7 +13,7 @@ import { Annuaire, separerEspace } from "./editeur/liens-internes";
 import { blocMermaid, type NomModele } from "./editeur/mermaid-modeles";
 import { blocRepliable } from "./editeur/repliable";
 import type { EntreeMenu } from "./editeur/tableau";
-import { aplatir, compterDues, jour } from "./actions";
+import { aplatir, compterDues, jour, type ActionSituee } from "./actions";
 import { ajouterLien } from "./carte";
 import { type Changement, etapesDe, estDeroulement, nomDeroulement, preparerDeroulement, type Suivi } from "./deroulement";
 import { borneLargeur, LARGEUR_BARRE, ongletsAFermer, type Portee } from "./onglets";
@@ -57,6 +58,18 @@ const CLE_ONGLETS = "onglets-ouverts";
 const CLE_BARRE = "volet-lateral";
 
 /** Vues qui montrent un espace entier, à la place de la note. */
+/** Image d'une note ouverte, à annoter. */
+export interface ImageAnnotee {
+  espace: string;
+  onglet: number;
+  /** Chemin de la note dans l'espace, et celui de l'image. */
+  note: string;
+  chemin: string;
+  /** Cible de l'image telle que la note l'écrit, et sa position dans le texte. */
+  src: string;
+  position: number;
+}
+
 export type VueEspace = "accueil" | "actions" | "tags" | "carte";
 
 export const etat = $state({
@@ -96,6 +109,8 @@ export const etat = $state({
   dialogueCapture: false,
   dialogueObsidian: false,
   dialogueTableau: false,
+  annotation: null as ImageAnnotee | null,
+  dialogueNmap: false,
   dialogueRenommerEspace: false,
   /** Modèle fourni montré en aperçu (il n'a pas de fichier à ouvrir). */
   /** Nom du modèle en cours de renommage dans la barre latérale. */
@@ -171,6 +186,8 @@ export const pont = {
   formater: (_genre: string): void => {},
   /** Joint des fichiers à la note affichée, au curseur. */
   joindre: (_fichiers: File[]): void => {},
+  /** Remplace la cible d'une image de la note affichée. Faux si l'image n'y est plus. */
+  remplacerImage: (_id: number, _src: string, _position: number, _chemin: string): boolean => false,
   /** Donne le clavier à la note affichée. */
   saisir: (): void => {},
   /** Replie ou déplie la section du curseur (« section »), toutes (« tout ») ou aucune (« rien »). */
@@ -1232,6 +1249,56 @@ export async function supprimer(noeud: api.Noeud, genre: "note" | "modele" = "no
   if (bilan) informer(bilan);
 }
 
+// --- Notes tirées d'un scan ---
+
+/** Ajoute le lien d'un scan au bout de la note d'une machine déjà connue. */
+async function lierAuScan(espace: string, { dossier, nom, lien }: NotesDuScan["liens"][number]): Promise<string> {
+  const chemin = `${dossier}/${nom}.md`;
+  const texte = await api.lireNote(espace, chemin);
+  if (!texte.includes(lien)) await api.ecrireNote(espace, chemin, `${texte.trimEnd()}\n${lien}\n`);
+  return chemin;
+}
+
+/** Crée les notes d'un scan dans l'espace affiché, puis ouvre celle du scan. Vrai si c'est fait. */
+export async function importerNotes({ notes, liens, accueil }: NotesDuScan): Promise<boolean> {
+  const espace = etat.espaceActif;
+  if (!espace) return false;
+  await enregistrerTout();
+  try {
+    const creees = await api.creerNotes(espace, notes);
+    const neuves = new Set(creees);
+    const modifiees: string[] = [];
+    for (const l of liens) if (!neuves.has(`${l.dossier}/${l.nom}.md`)) modifiees.push(await lierAuScan(espace, l));
+    await surModifications([{ espace, chemins: [...creees, ...modifiees] }]);
+    deplier(accueil.dossier);
+    await rafraichirArbre();
+    await ouvrirNote(espace, `${accueil.dossier}/${accueil.nom}.md`, true);
+    const gardees = notes.length - creees.length;
+    informer(gardees > 0 ? tr("{0} notes créées, {1} existaient déjà.", creees.length, gardees) : tr("{0} notes créées.", creees.length));
+    return true;
+  } catch (e) {
+    signaler(e);
+    return false;
+  }
+}
+
+// --- Étape d'une action ---
+
+/** Passe une action à l'étape voulue, dans sa note. Vrai si c'est fait. */
+export async function changerEtapeAction(action: ActionSituee, etape: api.Etape): Promise<boolean> {
+  // Ce qui est en cours de frappe est écrit d'abord : la ligne est changée dans le fichier.
+  await enregistrerTout();
+  try {
+    await api.changerEtapeAction(action.espace, action, etape);
+  } catch (e) {
+    signaler(e);
+    return false;
+  }
+  // Une note ouverte suit tout de suite, sans attendre la surveillance des fichiers.
+  await surModifications([{ espace: action.espace, chemins: [action.chemin] }]);
+  return true;
+}
+
 // --- Modifications faites hors de Carnet ---
 
 async function surModifications(modifications: api.Modification[]) {
@@ -1308,6 +1375,9 @@ const COMMANDES: Record<string, () => void> = {
   },
   raccourcis: () => {
     etat.dialogueRaccourcis = true;
+  },
+  "importer-nmap": () => {
+    if (etat.espaceActif) etat.dialogueNmap = true;
   },
   "mise-a-jour": () => void chercherMiseAJour(true),
   "espace-exemple": () => void ouvrirEspaceExemple(),

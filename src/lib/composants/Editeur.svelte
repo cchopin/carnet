@@ -14,7 +14,7 @@
   import * as api from "../api";
   import { dossierParent } from "../chemins";
   import { mobile } from "../plateforme";
-  import { actualiserApercu, apercu } from "../editeur/apercu";
+  import { actualiserApercu, apercu, positionImage } from "../editeur/apercu";
   import { clavierCode } from "../editeur/clavier-code";
   import { completion } from "../editeur/completion";
   import { heuresDesCases } from "../editeur/deroulement";
@@ -92,6 +92,13 @@
     return chemin === null ? null : convertFileSrc(`${espace.chemin}/${chemin}`);
   }
 
+  /** Ouvre l'annotation de l'image dont la cible `src` est écrite à `position`. */
+  function annoter(etatEditeur: EditorState, src: string, position: number) {
+    const onglet = ongletDe(etatEditeur);
+    const chemin = onglet ? cheminImage(src, dossierParent(onglet.chemin)) : null;
+    if (onglet && chemin) etat.annotation = { espace: onglet.espace, onglet: onglet.id, note: onglet.chemin, chemin, src, position };
+  }
+
   function ouvrirLien(etatEditeur: EditorState, url: string) {
     const onglet = ongletDe(etatEditeur);
     if (!onglet) return;
@@ -164,6 +171,7 @@
     apercu({
       urlImage,
       ouvrirLien,
+      annoter,
       menu: ouvrirMenu,
       exporter: async (nom, octets) => void (await api.exporterFichier(nom, octets)),
       signaler,
@@ -400,6 +408,14 @@
     };
     pont.joindre = (fichiers) => {
       if (courant !== null) void insererFichiers(fichiers, courant);
+    };
+    pont.remplacerImage = (id, src, position, chemin) => {
+      if (!vue || id !== courant) return false;
+      // La synchronisation a pu déplacer l'image pendant l'annotation.
+      const from = positionImage(vue.state, src, position);
+      if (from === null) return false;
+      vue.dispatch({ changes: { from, to: from + src.length, insert: encoderCible(chemin) }, userEvent: "input" });
+      return true;
     };
     pont.saisir = () => vue?.focus();
     pont.plier = (genre) => {

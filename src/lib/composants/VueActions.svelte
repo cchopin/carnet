@@ -3,27 +3,34 @@
   import { onMount, tick } from "svelte";
   import { openUrl } from "@tauri-apps/plugin-opener";
   import * as api from "../api";
-  import { aplatir, compterDues, dateLisible, enRetard, filtrer, filtresVides, jour, personnes, type ActionSituee } from "../actions";
+  import { aplatir, cleAction, compterDues, dateLisible, enRetard, filtrer, filtresVides, jour, personnes, type ActionSituee } from "../actions";
   import { dossierParent, titre } from "../chemins";
   import { classerLien } from "../editeur/liens";
   import { texteNu, type LienEnLigne } from "../enligne";
   import { couleurEspace } from "../espaces";
-  import { enregistrerTout, etat, ouvrirLienInterne, ouvrirNote, pont, signaler } from "../etat.svelte";
+  import { changerEtapeAction, enregistrerTout, etat, ouvrirLienInterne, ouvrirNote, pont, signaler } from "../etat.svelte";
+  import ColonnesActions from "./ColonnesActions.svelte";
   import Icone from "./Icone.svelte";
   import TexteEnLigne from "./TexteEnLigne.svelte";
 
   let toutes = $state<ActionSituee[]>([]);
   let charge = $state(false);
-  // Ouverte depuis la pastille de la barre latérale, la vue montre d'abord ce qui presse.
-  let filtres = $state({ ...filtresVides(), espace: etat.espaceActif, echeance: etat.actionsDues > 0 ? ("afaire" as const) : ("toutes" as const) });
+  const CLE_AFFICHAGE = "affichage-actions";
+  const colonnesRetenues = localStorage.getItem(CLE_AFFICHAGE) === "colonnes";
+  let enColonnes = $state(colonnesRetenues);
+  // Ouverte depuis la pastille de la barre latérale, la liste montre d'abord ce qui presse. Le
+  // tableau montre tout : ce qui avance s'y voit d'une colonne à l'autre.
+  let filtres = $state({ ...filtresVides(), espace: etat.espaceActif, echeance: !colonnesRetenues && etat.actionsDues > 0 ? ("afaire" as const) : ("toutes" as const) });
 
   const aujourdhui = jour(new Date());
   // La vue suit l'espace affiché ; « Tous les espaces » reste au choix.
   $effect(() => {
     filtres.espace = etat.espaceActif;
   });
-  const visibles = $derived(filtrer(toutes, filtres, aujourdhui));
-  const dansLeFiltre = $derived(filtres.espace === null ? toutes.length : toutes.filter((a) => a.espace === filtres.espace).length);
+  const ouvertes = $derived(toutes.filter((a) => a.etape !== "done"));
+  const visibles = $derived(filtrer(enColonnes ? toutes : ouvertes, filtres, aujourdhui));
+  const ouvertesVisibles = $derived(visibles.filter((a) => a.etape !== "done").length);
+  const dansLeFiltre = $derived(filtres.espace === null ? ouvertes.length : ouvertes.filter((a) => a.espace === filtres.espace).length);
   const noms = $derived(personnes(toutes));
   const nomEspace = (id: string) => etat.espaces.find((e) => e.id === id)?.nom ?? id;
   const nomNote = (chemin: string) => titre(chemin.split("/").pop() ?? chemin);
@@ -32,13 +39,24 @@
     try {
       // Les notes en cours de frappe sont écrites d'abord : le relevé lit les fichiers.
       await enregistrerTout();
-      toutes = aplatir(await api.listerActions());
+      toutes = aplatir(await api.listerActions(true));
       etat.actionsDues = compterDues(toutes, aujourdhui, etat.espaceActif);
     } catch (e) {
       signaler(e);
     } finally {
       charge = true;
     }
+  }
+
+  function afficherEn(colonnes: boolean) {
+    enColonnes = colonnes;
+    localStorage.setItem(CLE_AFFICHAGE, colonnes ? "colonnes" : "liste");
+  }
+
+  async function changer(action: ActionSituee, etape: api.Etape): Promise<boolean> {
+    const fait = await changerEtapeAction(action, etape);
+    await charger();
+    return fait;
   }
 
   async function ouvrir(action: ActionSituee) {
@@ -65,7 +83,11 @@
 <section class="vue" aria-labelledby="titre-actions">
   <header>
     <h1 id="titre-actions">{tr("Actions ouvertes")}</h1>
-    <span class="compte">{visibles.length === dansLeFiltre ? visibles.length : tr("{0} sur {1}", visibles.length, dansLeFiltre)}</span>
+    <span class="compte">{ouvertesVisibles === dansLeFiltre ? ouvertesVisibles : tr("{0} sur {1}", ouvertesVisibles, dansLeFiltre)}</span>
+    <div class="affichage" role="group" aria-label={tr("Affichage")}>
+      <button class:actif={!enColonnes} aria-pressed={!enColonnes} onclick={() => afficherEn(false)}><Icone nom="liste" taille={14} />{tr("Liste")}</button>
+      <button class:actif={enColonnes} aria-pressed={enColonnes} onclick={() => afficherEn(true)}><Icone nom="colonnes" taille={14} />{tr("Colonnes")}</button>
+    </div>
     <span class="pousse"></span>
     <select aria-label={tr("Espace")} bind:value={filtres.espace}>
       <option value={null}>{tr("Tous les espaces")}</option>
@@ -90,33 +112,37 @@
     <button title={tr("Relire les notes")} onclick={() => void charger()}>{tr("Actualiser")}</button>
   </header>
 
-  <div class="liste">
-    {#each visibles as action (action.espace + ":" + action.chemin + ":" + action.ligne)}
-      <div class="action">
-        <!-- Le bouton couvre la ligne ; seuls les liens du texte passent au-dessus. -->
-        <button class="ouvrir" title={tr("Ouvrir la note à cette ligne")} aria-label={texteNu(action.texte)} onclick={() => void ouvrir(action)}></button>
-        <span class="case" aria-hidden="true"></span>
-        <span class="texte"><TexteEnLigne texte={action.texte} suivre={(lien) => suivre(action, lien)} /></span>
-        {#if action.echeance}
-          <span class="echeance" class:retard={enRetard(action, aujourdhui)}>{dateLisible(action.echeance)}</span>
-        {/if}
-        <span class="source">
-          <span class="point" style:background={couleurEspace(action.espace)}></span>
-          {nomEspace(action.espace)}
-          <Icone nom="chevron-droit" taille={10} />
-          {nomNote(action.chemin)}
-        </span>
-      </div>
-    {:else}
-      {#if charge}
-        <div class="vide">
-          <Icone nom="coche" taille={28} />
-          <p>{toutes.length === 0 ? tr("Aucune action ouverte.") : tr("Aucune action ne correspond à ces filtres.")}</p>
-          <p class="aide">{tr("Une action s'écrit")} <code>{tr("- [ ] @personne tâche (AAAA-MM-JJ)")}</code> {tr("dans une note.")}</p>
+  {#if enColonnes && charge && toutes.length > 0}
+    <ColonnesActions actions={visibles} {aujourdhui} {nomNote} {suivre} {changer} ouvrir={(action) => void ouvrir(action)} />
+  {:else}
+    <div class="liste">
+      {#each visibles as action (cleAction(action))}
+        <div class="action">
+          <!-- Le bouton couvre la ligne ; seuls les liens du texte passent au-dessus. -->
+          <button class="ouvrir" title={tr("Ouvrir la note à cette ligne")} aria-label={texteNu(action.texte)} onclick={() => void ouvrir(action)}></button>
+          <span class="case" class:en-cours={action.etape === "doing"} aria-hidden="true"></span>
+          <span class="texte"><TexteEnLigne texte={action.texte} suivre={(lien) => suivre(action, lien)} /></span>
+          {#if action.echeance}
+            <span class="echeance" class:retard={enRetard(action, aujourdhui)}>{dateLisible(action.echeance)}</span>
+          {/if}
+          <span class="source">
+            <span class="point" style:background={couleurEspace(action.espace)}></span>
+            {nomEspace(action.espace)}
+            <Icone nom="chevron-droit" taille={10} />
+            {nomNote(action.chemin)}
+          </span>
         </div>
-      {/if}
-    {/each}
-  </div>
+      {:else}
+        {#if charge}
+          <div class="vide">
+            <Icone nom="coche" taille={28} />
+            <p>{toutes.length === 0 ? tr("Aucune action ouverte.") : tr("Aucune action ne correspond à ces filtres.")}</p>
+            <p class="aide">{tr("Une action s'écrit")} <code>{tr("- [ ] @personne tâche (AAAA-MM-JJ)")}</code> {tr("dans une note.")}</p>
+          </div>
+        {/if}
+      {/each}
+    </div>
+  {/if}
 </section>
 
 <style>
@@ -148,6 +174,27 @@
   }
   .pousse {
     flex: 1;
+  }
+  .affichage {
+    display: flex;
+    margin-left: 6px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--fond-survol);
+  }
+  .affichage button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--texte-discret);
+  }
+  .affichage .actif {
+    background: var(--fond);
+    color: var(--texte);
   }
   .liste {
     flex: 1;
@@ -186,6 +233,10 @@
     flex-shrink: 0;
     border: 1.5px solid var(--texte-discret);
     border-radius: 4px;
+  }
+  .case.en-cours {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--accent) 50%, transparent 50%);
   }
   .texte {
     flex: 1;

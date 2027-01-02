@@ -1,5 +1,5 @@
-//! Extraction des actions ouvertes : les cases non cochées des notes,
-//! au format `- [ ] @personne tâche (AAAA-MM-JJ)`.
+//! Actions des notes : les cases, au format `- [ ] @personne tâche (AAAA-MM-JJ)`. Une action est à
+//! faire (`[ ]`), en cours (`[/]`) ou faite (`[x]`) ; les deux premières sont ouvertes.
 
 use std::fs;
 use std::path::Path;
@@ -7,10 +7,39 @@ use std::sync::LazyLock;
 
 use chrono::NaiveDate;
 use regex::Regex;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::deroulements::{avancement, Avancement};
-use crate::erreur::Resultat;
+use crate::erreur::{Erreur, Resultat};
+use crate::liens::SuiviCode;
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Etape {
+    #[serde(rename = "todo")]
+    Afaire,
+    #[serde(rename = "doing")]
+    Encours,
+    #[serde(rename = "done")]
+    Faite,
+}
+
+impl Etape {
+    fn lire(marque: &str) -> Self {
+        match marque {
+            " " => Self::Afaire,
+            "/" => Self::Encours,
+            _ => Self::Faite,
+        }
+    }
+
+    fn marque(self) -> &'static str {
+        match self {
+            Self::Afaire => " ",
+            Self::Encours => "/",
+            Self::Faite => "x",
+        }
+    }
+}
 
 #[derive(Serialize, Clone, Debug, PartialEq)]
 pub struct Action {
@@ -22,24 +51,26 @@ pub struct Action {
     pub personnes: Vec<String>,
     /// Échéance au format AAAA-MM-JJ.
     pub echeance: Option<String>,
+    pub etape: Etape,
 }
 
-static CASE_VIDE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"^\s*(?:>\s*)*(?:[-*+]|\d+[.)])\s+\[ \]\s+(.*\S)\s*$").unwrap());
+static CASE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^(\s*(?:>\s*)*(?:[-*+]|\d+[.)])\s+\[)([ /xX])\]\s+(.*\S)\s*$").unwrap());
 // L'arobase doit ouvrir un mot : une adresse de courriel ne désigne personne.
 static PERSONNE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?:^|[\s(,;])@([\p{L}\p{N}][\p{L}\p{N}_.-]*)").unwrap());
 static ECHEANCE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*\((\d{4}-\d{2}-\d{2})\)").unwrap());
 
 /// Action portée par une ligne, s'il y en a une.
-fn analyser_ligne(ligne: &str) -> Option<(String, Vec<String>, Option<String>)> {
-    let contenu = CASE_VIDE.captures(ligne)?.get(1)?.as_str();
+fn analyser_ligne(chemin: &str, numero: usize, ligne: &str) -> Option<Action> {
+    let case = CASE.captures(ligne)?;
+    let contenu = case.get(3)?.as_str();
     // Dernière date valide entre parenthèses.
     let echeance = ECHEANCE
         .captures_iter(contenu)
         .filter(|c| NaiveDate::parse_from_str(&c[1], "%Y-%m-%d").is_ok())
         .last();
-    let (texte, date) = match echeance {
+    let (texte, echeance) = match echeance {
         Some(c) => {
             let tout = c.get(0).unwrap();
             let texte = format!("{}{}", &contenu[..tout.start()], &contenu[tout.end()..]);
@@ -57,17 +88,17 @@ fn analyser_ligne(ligne: &str) -> Option<(String, Vec<String>, Option<String>)> 
             personnes.push(nom);
         }
     }
-    Some((texte, personnes, date))
+    Some(Action { chemin: chemin.to_string(), ligne: numero, texte, personnes, echeance, etape: Etape::lire(&case[2]) })
 }
 
-/// Actions ouvertes d'une note. L'en-tête YAML et les blocs de code sont ignorés. Les étapes d'un
+/// Actions d'une note, faites ou non. L'en-tête YAML et les blocs de code sont ignorés. Les étapes d'un
 /// déroulement de procédure n'en sont pas : elles se suivent dans leur note.
 pub fn extraire(chemin: &str, texte: &str) -> Vec<Action> {
     let mut actions = Vec::new();
     if avancement(texte.lines()) != Avancement::Aucun {
         return actions;
     }
-    let mut cloture: Option<char> = None;
+    let mut code = SuiviCode::default();
     let mut entete = false;
     for (i, ligne) in texte.lines().enumerate() {
         let nue = ligne.trim();
@@ -79,22 +110,10 @@ pub fn extraire(chemin: &str, texte: &str) -> Vec<Action> {
             entete = nue != "---" && nue != "...";
             continue;
         }
-        let marque = ["```", "~~~"].iter().find(|m| nue.starts_with(**m)).map(|m| m.chars().next().unwrap());
-        match (cloture, marque) {
-            (None, Some(m)) => {
-                cloture = Some(m);
-                continue;
-            }
-            (Some(ouvert), Some(m)) if ouvert == m => {
-                cloture = None;
-                continue;
-            }
-            (Some(_), _) => continue,
-            (None, None) => {}
+        if code.avale(ligne) {
+            continue;
         }
-        if let Some((texte, personnes, echeance)) = analyser_ligne(ligne) {
-            actions.push(Action { chemin: chemin.to_string(), ligne: i + 1, texte, personnes, echeance });
-        }
+        actions.extend(analyser_ligne(chemin, i + 1, ligne));
     }
     actions
 }
@@ -129,11 +148,33 @@ fn parcourir(racine: &Path, dossier: &Path, actions: &mut Vec<Action>) -> Result
     Ok(())
 }
 
-/// Actions ouvertes de toutes les notes d'un espace.
-pub fn lister(racine: &Path) -> Resultat<Vec<Action>> {
+/// Actions de toutes les notes d'un espace, faites comprises.
+pub fn lister_toutes(racine: &Path) -> Resultat<Vec<Action>> {
     let mut actions = Vec::new();
     parcourir(racine, racine, &mut actions)?;
     Ok(actions)
+}
+
+/// Actions ouvertes de toutes les notes d'un espace.
+pub fn lister(racine: &Path) -> Resultat<Vec<Action>> {
+    let mut actions = lister_toutes(racine)?;
+    actions.retain(|a| a.etape != Etape::Faite);
+    Ok(actions)
+}
+
+/// Texte de la note, l'action passée à l'étape voulue. Seule la marque entre crochets change. La
+/// ligne doit toujours porter l'action attendue : la note a pu changer depuis le relevé.
+pub fn changer_etape(chemin: &str, contenu: &str, ligne: usize, texte: &str, etape: Etape) -> Resultat<String> {
+    let perimee = || Erreur::message("la note a changé depuis : actualisez la liste des actions");
+    if !extraire(chemin, contenu).iter().any(|a| a.ligne == ligne && a.texte == texte) {
+        return Err(perimee());
+    }
+    let mut lignes: Vec<&str> = contenu.split('\n').collect();
+    let visee = lignes.get(ligne - 1).copied().ok_or_else(perimee)?;
+    let marque = CASE.captures(visee).and_then(|c| c.get(2)).ok_or_else(perimee)?;
+    let nouvelle = format!("{}{}{}", &visee[..marque.start()], etape.marque(), &visee[marque.end()..]);
+    lignes[ligne - 1] = &nouvelle;
+    Ok(lignes.join("\n"))
 }
 
 #[cfg(test)]
@@ -142,6 +183,11 @@ mod tests {
 
     fn une(ligne: &str) -> Option<Action> {
         extraire("n.md", ligne).into_iter().next()
+    }
+
+    #[test]
+    fn un_bloc_ne_se_ferme_pas_sur_une_cloture_plus_courte() {
+        assert!(extraire("n.md", "````text\n```\n- [ ] @paul payer (2020-01-01)\n````\n").is_empty());
     }
 
     #[test]
@@ -163,13 +209,37 @@ mod tests {
     }
 
     #[test]
-    fn ignore_les_cases_cochees_et_les_cases_vides() {
-        assert!(une("- [x] fait").is_none());
-        assert!(une("- [X] fait").is_none());
+    fn ignore_les_cases_vides_et_les_marques_inconnues() {
+        assert!(une("- [-] abandonnée").is_none());
         assert!(une("- [ ] ").is_none());
         assert!(une("- [ ]").is_none());
         assert!(une("- [ ] (2026-12-15)").is_none());
         assert!(une("texte avec [ ] au milieu").is_none());
+    }
+
+    #[test]
+    fn lit_l_etape_de_chaque_action() {
+        for (marque, etape) in [(" ", Etape::Afaire), ("/", Etape::Encours), ("x", Etape::Faite), ("X", Etape::Faite)] {
+            assert_eq!(une(&format!("- [{marque}] tâche")).unwrap().etape, etape);
+        }
+    }
+
+    #[test]
+    fn change_l_etape_sans_toucher_au_reste() {
+        let note = "# Note\r\n\r\n> 1. [ ] @léa relire [x] (2026-12-15)  \r\nfin";
+        let change = |etape| changer_etape("n.md", note, 3, "@léa relire [x]", etape).unwrap();
+        assert_eq!(change(Etape::Encours), note.replace("1. [ ]", "1. [/]"));
+        assert_eq!(change(Etape::Faite), note.replace("1. [ ]", "1. [x]"));
+        assert_eq!(change(Etape::Afaire), note);
+    }
+
+    #[test]
+    fn refuse_de_changer_une_ligne_qui_n_est_plus_la_meme_action() {
+        for (ligne, texte) in [(1, "autre"), (2, "tâche"), (0, "tâche"), (99, "tâche")] {
+            assert!(changer_etape("n.md", "- [ ] tâche\n", ligne, texte, Etape::Faite).is_err());
+        }
+        // Dans un bloc de code, ce n'est pas une action.
+        assert!(changer_etape("n.md", "```\n- [ ] tâche\n```\n", 2, "tâche", Etape::Faite).is_err());
     }
 
     #[test]

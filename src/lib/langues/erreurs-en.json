@@ -301,6 +301,8 @@
       ["l'espace n'est sur aucune branche","the space is not on any branch"],
       ["envoi refusé par le dépôt distant : {0}","push refused by the remote repository: {0}"],
       ["le dépôt contient un nom de fichier illisible : renommez-le depuis un ordinateur","the repository contains an unreadable file name: rename it from a computer"],
+      ["ce fichier n'est pas une image","this file is not an image"],
+      ["la note a changé depuis : actualisez la liste des actions","the note has changed since: refresh the list of actions"],
       ["envoi refusé : {0} n'est pas chiffré","push refused: {0} is not encrypted"]
     ]
   }

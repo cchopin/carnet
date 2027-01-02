@@ -419,6 +419,12 @@ pub fn creer_deroulement(etat: State<'_, Etat>, espace: String, procedure: Strin
     Ok(chemin)
 }
 
+/// Crée les notes d'un import. Celles qui existent déjà ne sont pas touchées.
+#[tauri::command(async)]
+pub fn creer_notes(etat: State<'_, Etat>, espace: String, notes: Vec<fichiers::NoteNeuve>) -> Resultat<Vec<String>> {
+    fichiers::creer_notes(&etat.racine(&espace)?, &notes)
+}
+
 /// Renomme ou déplace, puis remet d'aplomb ce qui désignait l'ancien chemin : liens `[[...]]`
 /// vers une note, modèle par défaut d'un dossier.
 fn deplacer_en_suivant(
@@ -568,6 +574,12 @@ pub fn lire_image(etat: State<'_, Etat>, espace: String, chemin: String) -> Resu
         return Err(Erreur::message("image trop volumineuse pour être incluse"));
     }
     Ok(tauri::ipc::Response::new(std::fs::read(fichier)?))
+}
+
+/// Met à la corbeille une image remplacée par sa copie annotée, si plus aucune note ne s'en sert.
+#[tauri::command(async)]
+pub fn jeter_image(etat: State<'_, Etat>, espace: String, chemin: String) -> Resultat<bool> {
+    crate::images::jeter(&etat.racine(&espace)?, &chemin)
 }
 
 /// Exporte en PDF ce que l'interface a préparé pour l'impression, à l'emplacement choisi dans
@@ -1047,18 +1059,37 @@ pub struct ActionsEspace {
     pub actions: Vec<Action>,
 }
 
-/// Cases non cochées de toutes les notes de tous les espaces.
+/// Cases de toutes les notes de tous les espaces : les ouvertes, et les cochées si `faites`.
 #[tauri::command(async)]
-pub fn lister_actions(etat: State<'_, Etat>) -> Vec<ActionsEspace> {
+pub fn lister_actions(etat: State<'_, Etat>, faites: bool) -> Vec<ActionsEspace> {
+    let lister = if faites { crate::actions::lister_toutes } else { crate::actions::lister };
     let espaces = etat.config.lock().unwrap().espaces.clone();
     espaces
         .into_iter()
         .map(|e| ActionsEspace {
             // Un espace illisible (disque absent) ne masque pas les autres.
-            actions: crate::actions::lister(&e.chemin).unwrap_or_default(),
+            actions: lister(&e.chemin).unwrap_or_default(),
             espace: e.id,
         })
         .collect()
+}
+
+/// Passe une action à faire, en cours ou faite, dans sa note.
+#[tauri::command(async)]
+pub fn changer_etape_action(
+    etat: State<'_, Etat>,
+    espace: String,
+    chemin: String,
+    ligne: usize,
+    texte: String,
+    etape: crate::actions::Etape,
+) -> Resultat<()> {
+    // La note est lue puis réécrite : deux changements rapprochés se suivent, sans se perdre.
+    static UN_A_LA_FOIS: Mutex<()> = Mutex::new(());
+    let _tour = UN_A_LA_FOIS.lock().unwrap_or_else(|e| e.into_inner());
+    let contenu = fichiers::lire(&etat.racine(&espace)?, &chemin)?;
+    let nouveau = crate::actions::changer_etape(&chemin, &contenu, ligne, &texte, etape)?;
+    ecrire_note(etat, espace, chemin, nouveau)
 }
 
 // --- Recherche, journal et capture ---

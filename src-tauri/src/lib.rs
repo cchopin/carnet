@@ -32,6 +32,7 @@ pub mod liens;
 #[cfg_attr(mobile, allow(dead_code))]
 pub mod maj;
 pub mod modeles;
+pub mod images;
 pub mod obsidian;
 pub mod partage;
 mod pdf;
@@ -196,6 +197,7 @@ pub fn run() {
             commandes::lire_note,
             commandes::ecrire_note,
             commandes::creer_note,
+            commandes::creer_notes,
             commandes::creer_deroulement,
             commandes::creer_dossier,
             commandes::renommer,
@@ -224,6 +226,7 @@ pub fn run() {
             commandes::historique_note,
             commandes::enregistrer_version,
             commandes::lire_image,
+            commandes::jeter_image,
             commandes::exporter_pdf,
             commandes::version_note,
             commandes::etat_chiffrement,
@@ -235,6 +238,7 @@ pub fn run() {
             commandes::evenements_proches,
             commandes::creer_note_reunion,
             commandes::lister_actions,
+            commandes::changer_etape_action,
             commandes::rechercher,
             commandes::retroliens,
             commandes::mentions,

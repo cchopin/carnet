@@ -27,6 +27,13 @@ describe("corpsHtml", () => {
     expect(html).toContain("<td>2</td>");
   });
 
+  it("rend une action en cours par une case à moitié pleine, et laisse `[/]` ailleurs", async () => {
+    const html = await corpsHtml("- [/] migrer\n- voir [/] ici\n\n`- [/] code`\n", ressources);
+    expect(html).toContain('<li><span class="case-en-cours"></span>migrer</li>');
+    expect(html).toContain("<li>voir [/] ici</li>");
+    expect(html).toContain("<code>- [/] code</code>");
+  });
+
   it("inclut les images locales et laisse les images distantes", async () => {
     const html = await corpsHtml("![a](assets/a.png) ![b](https://exemple.fr/b.png)", ressources);
     expect(html).toContain('src="data:image/png;base64,AAAA#assets/a.png"');

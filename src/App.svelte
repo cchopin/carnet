@@ -6,6 +6,7 @@
   import BarreEcriture from "./lib/composants/BarreEcriture.svelte";
   import BarreEtat from "./lib/composants/BarreEtat.svelte";
   import BarreLaterale from "./lib/composants/BarreLaterale.svelte";
+  import DialogueAnnotation from "./lib/composants/DialogueAnnotation.svelte";
   import DialogueCompteRendu from "./lib/composants/DialogueCompteRendu.svelte";
   import DialogueConflits from "./lib/composants/DialogueConflits.svelte";
   import DialogueChiffrement from "./lib/composants/DialogueChiffrement.svelte";
@@ -14,6 +15,7 @@
   import DialogueHistorique from "./lib/composants/DialogueHistorique.svelte";
   import DialogueCapture from "./lib/composants/DialogueCapture.svelte";
   import DialogueEspace from "./lib/composants/DialogueEspace.svelte";
+  import DialogueNmap from "./lib/composants/DialogueNmap.svelte";
   import DialogueMiseAJour from "./lib/composants/DialogueMiseAJour.svelte";
   import DialogueObsidian from "./lib/composants/DialogueObsidian.svelte";
   import DialogueRaccourcis from "./lib/composants/DialogueRaccourcis.svelte";
@@ -115,6 +117,8 @@
 {#if etat.dialogueEspace}<DialogueEspace />{/if}
 {#if etat.dialogueCapture}<DialogueCapture />{/if}
 {#if etat.dialogueObsidian}<DialogueObsidian />{/if}
+{#if etat.annotation}<DialogueAnnotation image={etat.annotation} />{/if}
+{#if etat.dialogueNmap}<DialogueNmap />{/if}
 {#if etat.dialogueTableau}<DialogueTableau />{/if}
 {#if etat.dialogueRenommerEspace}<DialogueRenommerEspace />{/if}
 {#if etat.dialoguePartage}<DialoguePartage />{/if}

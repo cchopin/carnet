@@ -88,14 +88,14 @@ export function basculerMarque(etat: EditorState, marque: Marque): TransactionSp
   };
 }
 
-const CASE = /^(\s*(?:>\s*)*(?:[-*+]|\d+[.)])\s+)\[([ xX])\]/;
+const CASE = /^(\s*(?:>\s*)*(?:[-*+]|\d+[.)])\s+)\[([ /xX])\]/;
 const PUCE = /^(\s*(?:>\s*)*(?:[-*+]|\d+[.)])\s+)/;
 const RETRAIT = /^(\s*(?:>\s*)*)/;
 
 /** Ligne dont la case est cochée ou décochée ; une ligne sans case en reçoit une. */
 export function caseBasculee(ligne: string): string {
   const coche = CASE.exec(ligne);
-  if (coche) return ligne.replace(CASE, `$1[${coche[2] === " " ? "x" : " "}]`);
+  if (coche) return ligne.replace(CASE, `$1[${/x/i.test(coche[2]) ? " " : "x"}]`);
   if (PUCE.test(ligne)) return ligne.replace(PUCE, "$1[ ] ");
   return ligne.replace(RETRAIT, "$1- [ ] ");
 }
@@ -111,7 +111,7 @@ export function titreBascule(ligne: string): string {
 
 /** Ligne qui devient un élément de liste, ou cesse de l'être, case comprise. */
 export function puceBasculee(ligne: string): string {
-  if (PUCE.test(ligne)) return ligne.replace(/^(\s*(?:>\s*)*)(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?/, "$1");
+  if (PUCE.test(ligne)) return ligne.replace(/^(\s*(?:>\s*)*)(?:[-*+]|\d+[.)])\s+(?:\[[ /xX]\]\s+)?/, "$1");
   return ligne.replace(RETRAIT, "$1- ");
 }
 
