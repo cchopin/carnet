@@ -48,6 +48,8 @@
   }
 
   function menuDuBouton(e: MouseEvent, action: ActionSituee) {
+    // Ce même clic, arrivé à la fenêtre, refermerait le menu à peine ouvert.
+    e.stopPropagation();
     const { left, bottom } = (e.currentTarget as HTMLElement).getBoundingClientRect();
     menu(left, bottom + 4, action);
   }

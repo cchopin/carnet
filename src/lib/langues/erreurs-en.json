@@ -56,9 +56,7 @@
       ["image vide ou trop volumineuse","empty or oversized image"],
       ["image trop volumineuse pour être incluse","image too large to be included"],
       ["pièce jointe trop volumineuse (50 Mo au plus)","attachment too large (50 MB at most)"],
-      ["image attendue en données brutes","image expected as raw data"],
-      ["fichier attendu en données brutes","file expected as raw data"],
-      ["contenu attendu en données brutes","content expected as raw data"]
+      ["contenu du fichier illisible","unreadable file content"]
     ]
   },
   {

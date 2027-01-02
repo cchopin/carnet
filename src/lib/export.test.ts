@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { markdownAutonome, markdownPartage } from "./export";
-import { adresseSure, corpsHtml, enBase64, pageHtml, preparerRepliables, repliableHtml, sansEntete, titreDocument, typeImage, type Ressources } from "./export";
+import { enBase64 } from "./base64";
+import { adresseSure, corpsHtml, pageHtml, preparerRepliables, repliableHtml, sansEntete, titreDocument, typeImage, type Ressources } from "./export";
 
 const ressources: Ressources = {
   image: async (src) => (src.startsWith("http") ? null : `data:image/png;base64,AAAA#${src}`),

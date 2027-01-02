@@ -1,11 +1,16 @@
 import { invoke as appeler, type InvokeArgs, type InvokeOptions } from "@tauri-apps/api/core";
+import { enBase64 } from "./base64";
 import { traduireErreur, type Langue, type ReglageLangue } from "./langue";
+import { android } from "./plateforme";
 
 /** Appel d'une commande Rust. Les messages d'erreur, écrits en français, sont mis dans la langue de l'interface. */
 const invoke = <T>(commande: string, arguments_?: InvokeArgs, options?: InvokeOptions): Promise<T> =>
   appeler<T>(commande, arguments_, options).catch((e: unknown) => {
     throw typeof e === "string" ? traduireErreur(e) : e;
   });
+
+/** Octets confiés à une commande Rust. Android ne transmet que du texte. */
+const corps = (octets: Uint8Array): InvokeArgs => (android ? { base64: enBase64(octets) } : octets);
 
 export interface Espace {
   id: string;
@@ -356,14 +361,14 @@ export const supprimer = (espace: string, chemin: string) => invoke<void>("suppr
  * du système, côté Rust : l'interface ne fournit jamais de chemin. Renvoie `null` si annulé.
  */
 export const exporterFichier = (nom: string, octets: Uint8Array) =>
-  invoke<string | null>("exporter_fichier", octets, { headers: { "x-nom": encodeURIComponent(nom) } });
+  invoke<string | null>("exporter_fichier", corps(octets), { headers: { "x-nom": encodeURIComponent(nom) } });
 
 /** Exporte en PDF ce qui est préparé pour l'impression. Renvoie le chemin, ou `null` si annulé. */
 export const exporterPdf = (nom: string) => invoke<string | null>("exporter_pdf", { nom });
 
-/** Octets d'une image de l'espace. */
 /** Met une image à la corbeille, sauf si une note s'en sert encore : renvoie alors faux. */
 export const jeterImage = (espace: string, chemin: string) => invoke<boolean>("jeter_image", { espace, chemin });
+/** Octets d'une image de l'espace. */
 export const lireImage = (espace: string, chemin: string) => invoke<ArrayBuffer>("lire_image", { espace, chemin });
 
 /** Notes favorites de l'espace, dans l'ordre d'ajout. */
@@ -414,10 +419,9 @@ export const versionNote = (espace: string, commit: string, chemin: string) =>
 /** Enregistre l'état actuel de l'espace dans son historique local. */
 export const enregistrerVersion = (espace: string) => invoke<void>("enregistrer_version", { espace });
 
-/** Enregistre une image dans `assets/` à côté de la note. Renvoie le chemin relatif à la note. */
 /** Enregistre une pièce jointe dans `assets/`, à côté de la note. Renvoie son chemin relatif. */
 export const enregistrerPiece = (espace: string, dossier: string, nom: string, octets: Uint8Array) =>
-  invoke<string>("enregistrer_piece", octets, {
+  invoke<string>("enregistrer_piece", corps(octets), {
     headers: {
       "x-espace": encodeURIComponent(espace),
       "x-dossier": encodeURIComponent(dossier),
@@ -428,8 +432,9 @@ export const enregistrerPiece = (espace: string, dossier: string, nom: string, o
 /** Ouvre une pièce jointe dans son application habituelle. */
 export const ouvrirPiece = (espace: string, chemin: string) => invoke<void>("ouvrir_piece", { espace, chemin });
 
+/** Enregistre une image dans `assets/` à côté de la note. Renvoie le chemin relatif à la note. */
 export const enregistrerImage = (espace: string, dossier: string, nom: string, octets: Uint8Array) =>
-  invoke<string>("enregistrer_image", octets, {
+  invoke<string>("enregistrer_image", corps(octets), {
     headers: {
       "x-espace": encodeURIComponent(espace),
       "x-dossier": encodeURIComponent(dossier),

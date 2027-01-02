@@ -23,6 +23,9 @@ export const SYSTEME: Systeme =
 /** Vrai dans l'application pour téléphone et tablette. */
 export const mobile = SYSTEME === "mobile";
 
+/** Vrai dans l'application Android, dont la vue web ne transmet pas d'octets bruts à Rust. */
+export const android = typeof navigator !== "undefined" && /Android/.test(navigator.userAgent);
+
 /** Hors d'un Mac, Ctrl tient le rôle de Cmd et le système dessine sa propre barre de titre. */
 export const horsMac = SYSTEME === "windows" || SYSTEME === "linux";
 

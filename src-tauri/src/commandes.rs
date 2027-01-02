@@ -1,9 +1,11 @@
 //! Commandes exposées à l'interface.
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, RwLock};
 
+use base64::prelude::{Engine, BASE64_STANDARD};
 use percent_encoding::percent_decode_str;
 use tauri::ipc::{InvokeBody, Request};
 use tauri::{AppHandle, Emitter, Manager, State};
@@ -492,25 +494,35 @@ fn entete(requete: &Request<'_>, nom: &str) -> Resultat<String> {
         .map_err(|_| Erreur::message(format!("en-tête invalide : {nom}")))
 }
 
-/// Reçoit les octets de l'image en corps brut ; l'espace, le dossier de la note
+/// Octets envoyés par l'interface : en corps brut, ou en base64 depuis Android, dont la vue web
+/// ne transmet que du texte.
+fn octets_recus(corps: &InvokeBody) -> Resultat<Cow<'_, [u8]>> {
+    match corps {
+        InvokeBody::Raw(octets) => Ok(Cow::Borrowed(octets)),
+        InvokeBody::Json(valeur) => valeur
+            .get("base64")
+            .and_then(|v| v.as_str())
+            .and_then(|texte| BASE64_STANDARD.decode(texte).ok())
+            .map(Cow::Owned)
+            .ok_or_else(|| Erreur::message("contenu du fichier illisible")),
+    }
+}
+
+/// Reçoit les octets de l'image (voir `octets_recus`) ; l'espace, le dossier de la note
 /// et le nom du fichier passent par des en-têtes encodés.
 #[tauri::command]
 pub fn enregistrer_image(etat: State<'_, Etat>, requete: Request<'_>) -> Resultat<String> {
-    let InvokeBody::Raw(octets) = requete.body() else {
-        return Err(Erreur::message("image attendue en données brutes"));
-    };
+    let octets = octets_recus(requete.body())?;
     let racine = etat.racine(&entete(&requete, "x-espace")?)?;
-    fichiers::enregistrer_image(&racine, &entete(&requete, "x-dossier")?, &entete(&requete, "x-nom")?, octets)
+    fichiers::enregistrer_image(&racine, &entete(&requete, "x-dossier")?, &entete(&requete, "x-nom")?, &octets)
 }
 
 /// Reçoit une pièce jointe déposée dans une note, comme `enregistrer_image`.
 #[tauri::command]
 pub fn enregistrer_piece(etat: State<'_, Etat>, requete: Request<'_>) -> Resultat<String> {
-    let InvokeBody::Raw(octets) = requete.body() else {
-        return Err(Erreur::message("fichier attendu en données brutes"));
-    };
+    let octets = octets_recus(requete.body())?;
     let racine = etat.racine(&entete(&requete, "x-espace")?)?;
-    fichiers::enregistrer_piece(&racine, &entete(&requete, "x-dossier")?, &entete(&requete, "x-nom")?, octets)
+    fichiers::enregistrer_piece(&racine, &entete(&requete, "x-dossier")?, &entete(&requete, "x-nom")?, &octets)
 }
 
 /// Ouvre une pièce jointe de l'espace dans son application habituelle. Un fichier que macOS
@@ -555,13 +567,11 @@ fn emplacement_export(app: &AppHandle, propose: &str) -> Resultat<Option<PathBuf
 /// Renvoie le chemin retenu, ou `None` si l'utilisateur a annulé.
 #[tauri::command(async)]
 pub fn exporter_fichier(app: AppHandle, requete: Request<'_>) -> Resultat<Option<String>> {
-    let InvokeBody::Raw(octets) = requete.body() else {
-        return Err(Erreur::message("contenu attendu en données brutes"));
-    };
+    let octets = octets_recus(requete.body())?;
     let Some(chemin) = emplacement_export(&app, &entete(&requete, "x-nom")?)? else {
         return Ok(None);
     };
-    std::fs::write(&chemin, octets)?;
+    std::fs::write(&chemin, &octets)?;
     Ok(Some(chemin.display().to_string()))
 }
 
@@ -1233,4 +1243,20 @@ pub fn renommer_modele(etat: State<'_, Etat>, espace: String, nom: String, nouve
 #[tauri::command(async)]
 pub fn preparer_modele(etat: State<'_, Etat>, espace: String, nom: String) -> Resultat<modeles::Emplacement> {
     modeles::preparer(&etat.racine(&espace)?, &nom)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn octets_recus_bruts_ou_en_base64() {
+        let brut = InvokeBody::Raw(vec![0, 159, 255]);
+        assert_eq!(octets_recus(&brut).unwrap().as_ref(), [0, 159, 255]);
+        let texte = InvokeBody::Json(serde_json::json!({ "base64": "AJ//" }));
+        assert_eq!(octets_recus(&texte).unwrap().as_ref(), [0, 159, 255]);
+        for refuse in [serde_json::json!({ "base64": "pas du base64" }), serde_json::json!([1, 2]), serde_json::json!(null)] {
+            assert!(octets_recus(&InvokeBody::Json(refuse)).is_err());
+        }
+    }
 }

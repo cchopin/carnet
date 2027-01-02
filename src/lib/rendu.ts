@@ -2,12 +2,13 @@
 
 import { highlightTree } from "@lezer/highlight";
 import * as api from "./api";
+import { enBase64 } from "./base64";
 import { dossierParent } from "./chemins";
 import { langageDuBloc } from "./editeur/langages";
 import { cheminImage } from "./editeur/liens";
 import { rendre } from "./editeur/mermaid";
 import { couleurs } from "./editeur/theme";
-import { corpsHtml, enBase64, typeImage, type Ressources } from "./export";
+import { corpsHtml, typeImage, type Ressources } from "./export";
 
 /** Images et diagrammes d'une note. `clair` impose un fond blanc, pour un document à imprimer. */
 export function ressources(espace: string, chemin: string, clair = true): Ressources {

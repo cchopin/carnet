@@ -590,6 +590,7 @@ version = "0.12.0"
 dependencies = [
  "age",
  "android-native-keyring-store",
+ "base64 0.22.1",
  "block2",
  "chrono",
  "git2",
