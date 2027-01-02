@@ -49,6 +49,8 @@
   }
 
   function afficherEn(colonnes: boolean) {
+    // Le filtre posé d'office pour la liste cacherait des cartes ; il se remet à la main.
+    if (colonnes && !enColonnes && filtres.echeance === "afaire") filtres.echeance = "toutes";
     enColonnes = colonnes;
     localStorage.setItem(CLE_AFFICHAGE, colonnes ? "colonnes" : "liste");
   }
@@ -165,6 +167,8 @@
     font-size: 16px;
   }
   .compte {
+    flex-shrink: 0;
+    white-space: nowrap;
     padding: 1px 7px;
     border-radius: 9px;
     background: var(--fond-survol);
